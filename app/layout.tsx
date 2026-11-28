@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Navbar } from "@/components/navbar";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -79,7 +81,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
