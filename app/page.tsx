@@ -1,10 +1,25 @@
+import { Axes } from "@/components/home/axes";
+import { CataloguePreview } from "@/components/home/catalogue-preview";
+import { CtaBand } from "@/components/home/cta-band";
+import { FaqSection } from "@/components/home/faq-section";
+import { Parascolaire } from "@/components/home/parascolaire";
+import { PricingPreview } from "@/components/home/pricing-preview";
+import { SurMesure } from "@/components/home/sur-mesure";
+import { CycleStrip } from "@/components/cycle-strip";
+import { Hero } from "@/components/hero";
+
 export default function HomePage() {
   return (
-    <main id="contenu" className="shell py-32">
-      <p className="text-micro uppercase tracking-[0.2em] text-ink-3">EdiScolaire</p>
-      <h1 className="mt-6 text-display">
-        Partenaire de l&apos;enseignant(e) et de l&apos;école
-      </h1>
+    <main id="contenu">
+      <Hero />
+      <CycleStrip />
+      <Axes />
+      <Parascolaire />
+      <CataloguePreview />
+      <PricingPreview />
+      <SurMesure />
+      <FaqSection />
+      <CtaBand />
     </main>
   );
 }
