@@ -1,0 +1,242 @@
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Check,
+  FileText,
+  Layers,
+  MessageCircle,
+} from "lucide-react";
+import { BookCover } from "@/components/book-cover";
+import { ResourceCard } from "@/components/resource-card";
+import { Reveal } from "@/components/reveal";
+import { ButtonLink } from "@/components/ui/button";
+import { cycles, kinds, matieres } from "@/content/taxonomy";
+import type { Resource } from "@/content/types";
+import { formatDate, priceLabel, related } from "@/lib/catalogue";
+import { whatsappLink } from "@/lib/site";
+
+export function ResourceDetail({
+  resource,
+  backHref,
+  backLabel,
+}: {
+  resource: Resource;
+  backHref: string;
+  backLabel: string;
+}) {
+  const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
+  const kindLabel = kinds[resource.kind].label;
+  const isPurchasable = !resource.free && typeof resource.price === "number";
+  const isIncluded = !resource.free && typeof resource.price !== "number";
+  const suggestions = related(resource, 3);
+
+  const orderMessage = `Bonjour EdiScolaire, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
+
+  return (
+    <main id="contenu">
+      <div className="shell pt-6">
+        <nav aria-label="Fil d'Ariane" className="text-[0.78rem] text-ink-3">
+          <Link href="/" className="hover:text-ink">
+            Accueil
+          </Link>
+          <span aria-hidden="true" className="px-2">
+            /
+          </span>
+          <Link href={backHref} className="hover:text-ink">
+            {backLabel}
+          </Link>
+          <span aria-hidden="true" className="px-2">
+            /
+          </span>
+          <span className="text-ink-2">{resource.title}</span>
+        </nav>
+      </div>
+
+      <section className="shell grid gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12">
+        <div className="lg:col-span-5">
+          <div className="mx-auto w-full max-w-[21rem] lg:sticky lg:top-28">
+            <Reveal>
+              <BookCover resource={resource} size="lg" />
+              <p className="mt-4 text-center text-[0.72rem] text-ink-3">
+                PDF · {resource.pages} pages · prêt à imprimer
+              </p>
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <Reveal delay={0.05}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-ink px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-paper">
+                {kindLabel}
+              </span>
+              <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.1em] text-ink-2">
+                {cycleLabel}
+              </span>
+              <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.1em] text-ink-2">
+                {resource.niveau}
+              </span>
+            </div>
+
+            <h1 className="mt-6 text-h1 text-ink">{resource.title}</h1>
+            <p className="mt-5 max-w-2xl text-lead text-ink-2">{resource.summary}</p>
+
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
+              <div>
+                <dt className="text-micro uppercase text-ink-3">Matière</dt>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">{matieres[resource.matiere]}</dd>
+              </div>
+              <div>
+                <dt className="text-micro uppercase text-ink-3">Niveau</dt>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">{resource.niveau}</dd>
+              </div>
+              <div>
+                <dt className="text-micro uppercase text-ink-3">Pages</dt>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">{resource.pages}</dd>
+              </div>
+              <div>
+                <dt className="text-micro uppercase text-ink-3">Parution</dt>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">{formatDate(resource.publishedAt)}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 rounded-card border border-line bg-paper-2/60 p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <p className="font-display text-[2.1rem] leading-none tracking-[-0.03em] text-ink">
+                  {priceLabel(resource)}
+                </p>
+                <p className="text-[0.75rem] text-ink-3">
+                  {isIncluded ? "Avec un abonnement actif" : "TVA incluse"}
+                </p>
+              </div>
+
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                <ButtonLink
+                  href={whatsappLink(orderMessage)}
+                  external
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  {resource.free ? "Recevoir la fiche" : "Commander"}
+                </ButtonLink>
+                <ButtonLink
+                  href={`/contact?ressource=${resource.slug}`}
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  Poser une question
+                </ButtonLink>
+              </div>
+
+              <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
+                <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Envoi en PDF par WhatsApp ou e-mail sous 24 h ouvrées.
+              </p>
+
+              {isIncluded ? (
+                <Link
+                  href="/abonnement"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                >
+                  Voir l&apos;abonnement
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {resource.objectifs || resource.sommaire ? (
+        <section className="border-t border-line">
+          <div className="shell grid gap-12 py-14 md:grid-cols-12 md:py-20">
+            {resource.objectifs ? (
+              <div className="md:col-span-5">
+                <h2 className="text-h3 text-ink">Objectifs d&apos;apprentissage</h2>
+                <ul className="mt-5 space-y-3">
+                  {resource.objectifs.map((objectif) => (
+                    <li key={objectif} className="flex items-start gap-3 text-[0.9rem] text-ink-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
+                      {objectif}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {resource.sommaire ? (
+              <div className={resource.objectifs ? "md:col-span-6 md:col-start-7" : "md:col-span-6"}>
+                <h2 className="text-h3 text-ink">Ce que contient le document</h2>
+                <ol className="mt-5 border-t border-line">
+                  {resource.sommaire.map((item, index) => (
+                    <li
+                      key={item}
+                      className="flex items-baseline gap-4 border-b border-line py-3 text-[0.9rem] text-ink-2"
+                    >
+                      <span className="font-sans text-micro text-ink-3 tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="border-t border-line">
+        <div className="shell grid gap-4 py-10 md:grid-cols-3">
+          <div className="flex items-start gap-3">
+            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
+            <p className="text-[0.85rem] text-ink-2">
+              Un support conçu par cycle, matière et niveau — utilisable dès la prochaine séance.
+            </p>
+          </div>
+          <div className="flex items-start gap-3">
+            <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
+            <p className="text-[0.85rem] text-ink-2">
+              De nouveaux supports sont publiés chaque mois, sans supplément.
+            </p>
+          </div>
+          <div className="flex items-start gap-3">
+            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
+            <p className="text-[0.85rem] text-ink-2">
+              Fichiers PDF haute définition, pensés pour l&apos;impression noir et blanc.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {suggestions.length ? (
+        <section className="shell py-14 md:py-20">
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="text-h2 text-ink">À découvrir aussi</h2>
+            <Link
+              href={backHref}
+              className="group inline-flex items-center gap-2 text-[0.85rem] font-medium text-ink"
+            >
+              <ArrowLeft
+                className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+              {backLabel}
+            </Link>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-6">
+            {suggestions.map((item, index) => (
+              <Reveal key={item.slug} delay={index * 0.06}>
+                <ResourceCard resource={item} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </main>
+  );
+}
