@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BookCover } from "@/components/book-cover";
+import { cycles, kinds } from "@/content/taxonomy";
+import type { Resource } from "@/content/types";
+import { priceLabel, resourceHref } from "@/lib/catalogue";
+import { cn } from "@/lib/utils";
+
+export function ResourceCard({
+  resource,
+  size = "md",
+  className,
+}: {
+  resource: Resource;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const cycle = cycles.find((item) => item.id === resource.cycle)?.label ?? "";
+  const kind = kinds[resource.kind].label;
+
+  return (
+    <article className={cn("group relative flex flex-col", className)}>
+      <Link href={resourceHref(resource)} className="flex h-full flex-col focus-visible:outline-none">
+        <div className="relative transition-transform duration-500 ease-out-quart group-hover:-translate-y-1.5">
+          <BookCover resource={resource} size={size} />
+          {resource.free ? (
+            <span className="absolute -top-2.5 -end-2 rounded-full bg-saffron px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm">
+              Extrait gratuit
+            </span>
+          ) : null}
+        </div>
+
+        <div className="mt-4 flex items-center gap-2 text-micro uppercase text-ink-3">
+          <span>{kind}</span>
+          <span aria-hidden="true">·</span>
+          <span>{cycle}</span>
+        </div>
+
+        <h3 className="mt-2 font-display text-[1.06rem] leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
+          {resource.title}
+        </h3>
+
+        <p className="mt-1.5 line-clamp-2 text-[0.85rem] leading-relaxed text-ink-2">
+          {resource.summary}
+        </p>
+
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-3 text-[0.8rem]">
+          <span className="font-medium text-ink">{priceLabel(resource)}</span>
+          <span className="inline-flex items-center gap-1.5 text-ink-2 transition-colors group-hover:text-ink">
+            {resource.free ? "Télécharger" : "Découvrir"}
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </Link>
+    </article>
+  );
+}
