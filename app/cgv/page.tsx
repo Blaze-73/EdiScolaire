@@ -55,7 +55,7 @@ export default function CgvPage() {
           body: [
             "L’achat d’un support ou la souscription d’un abonnement confère un droit d’usage personnel, non exclusif et non transférable.",
             "L’enseignant peut imprimer et utiliser les documents pour ses propres classes. La revente, la diffusion publique, le partage sur des plateformes ou la modification suivie d’une rediffusion sont interdits.",
-            "Un abonnement école couvre les enseignants rattachés à l’établissement, dans la limite du nombre de comptes prévu par l’offre.",
+            "Un abonnement école couvre les enseignants rattachés à l’établissement, dans la limite du nombre d’enseignants prévu par l’offre.",
           ],
         },
         {

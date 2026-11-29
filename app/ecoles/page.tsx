@@ -35,17 +35,17 @@ const steps = [
   },
   {
     title: "Une proposition écrite",
-    text: "Le périmètre, le nombre de comptes, le calendrier et le tarif. Sans surprise.",
+    text: "Le périmètre, le nombre d’enseignants couverts, le calendrier et le tarif. Sans surprise.",
   },
   {
     title: "La mise en route",
-    text: "Ouverture des comptes, présentation à l’équipe, premiers supports disponibles la semaine suivante.",
+    text: "Présentation à l’équipe, premiers supports transmis la semaine suivante.",
   },
 ];
 
 const included = [
   "Toutes les ressources de la bibliothèque",
-  "Jusqu'à 10 comptes enseignants",
+  "Jusqu’à 10 enseignants couverts",
   "1 livret sur mesure par mois",
   "Une réunion pédagogique par an",
   "Facture au nom de l’établissement",
@@ -90,7 +90,7 @@ export default function EcolesPage() {
               </h2>
               <p className="mt-4 max-w-md text-[0.92rem] leading-relaxed text-ink-2">
                 Un tarif unique pour l’établissement, quel que soit le nombre de classes.
-                Le nombre de comptes et le périmètre sont ajustés ensemble.
+                Le nombre d’enseignants couverts et le périmètre sont ajustés ensemble.
               </p>
 
               <ul className="mt-8 space-y-2.5">

@@ -9,12 +9,12 @@ const plans = [
   {
     id: "enseignant",
     name: "Enseignant",
-    tagline: "Pour un enseignant, toutes matières.",
+    tagline: "Pour un enseignant, tous les domaines du français.",
     price: { monthly: site.pricing.teacher, yearly: site.pricing.teacherYearly },
     features: [
       "Accès à toutes les ressources PDF",
       "Nouveautés publiées chaque mois",
-      "Extraits et fiches téléchargeables sans limite",
+      "Fiches de leçons et documents d’exploitation sans limite",
       "2 commandes sur mesure par mois",
       "Assistance par WhatsApp",
     ],
@@ -28,7 +28,7 @@ const plans = [
     price: { monthly: site.pricing.school, yearly: site.pricing.schoolYearly },
     features: [
       "Tout l’abonnement enseignant",
-      "Jusqu'à 10 comptes enseignants",
+      "Jusqu’à 10 enseignants",
       "1 livret sur mesure par mois",
       "Une réunion pédagogique par an",
       "Facture au nom de l’établissement",

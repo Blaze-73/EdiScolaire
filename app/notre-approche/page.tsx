@@ -57,8 +57,9 @@ export default function NotreApprochePage() {
                 besoin de plus de ressources. Ils ont besoin des bonnes ressources, au bon
                 moment, dans un format qu’ils peuvent utiliser immédiatement. Nous
                 accompagnons les enseignants et les écoles dans leur engagement pour la
-                réussite des apprentissages — avec des livrets, des fiches, des séquences et
-                des formations qui s’insèrent dans la réalité de la classe marocaine.
+                réussite des apprentissages — avec des livrets, des documents d’exploitation,
+                des fiches de leçons et des formations qui s’insèrent dans la réalité de la
+                classe marocaine.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Notre travail se situe au carrefour du parascolaire et de la formation continue.
@@ -87,8 +88,8 @@ export default function NotreApprochePage() {
               <p className="mt-3 text-[0.92rem] leading-relaxed text-paper/70">
                 Mettre à la disposition de l’enseignant(e) des supports et des outils
                 didactiques ciblés, adaptés à ses besoins et à ses pratiques de classe. Livrets
-                de soutien, fiches méthode, évaluations, séquences de découverte et de
-                conceptualisation.
+                de soutien, fiches de leçons, posters éducatifs, cartes et documents
+                d’exploitation.
               </p>
             </div>
             <div>
@@ -98,8 +99,8 @@ export default function NotreApprochePage() {
               </h3>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-paper/70">
                 Proposer des documents et des ressources de formation ciblés pour développer,
-                renforcer et enrichir les compétences pédagogiques de l’enseignant(e) :
-                différenciation, évaluation formative, gestion de classe.
+                renforcer et enrichir les compétences pédagogiques de l’enseignant(e) : deux
+                parcours structurés, quatorze modules, exploitables seuls ou en groupe.
               </p>
             </div>
           </div>

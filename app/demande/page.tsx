@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Vous décrivez", text: "Cycle, matière, niveau, difficulté observée, délai." },
+  { title: "Vous décrivez", text: "Cycle, domaine du français, niveau, difficulté observée, délai." },
   { title: "Nous confirmons", text: "Faisabilité, format, tarif et date de livraison." },
   { title: "Nous produisons", text: "Conception, relecture pédagogique, mise en page." },
   { title: "Vous recevez", text: "PDF prêt à imprimer, avec corrigés si utile." },
@@ -87,17 +87,15 @@ export default function DemandePage() {
                     required: true,
                   },
                   {
-                    name: "matiere",
-                    label: "Matière",
+                    name: "domaine",
+                    label: "Domaine du français",
                     type: "select",
                     options: [
-                      "Français",
-                      "Mathématiques",
-                      "Arabe",
-                      "Éveil scientifique",
-                      "Histoire-Géographie",
-                      "Éducation islamique",
-                      "Anglais",
+                      "Lecture & compréhension",
+                      "Expression écrite",
+                      "Étude de la langue",
+                      "Oral",
+                      "Littérature",
                       "Autre",
                     ],
                     required: true,
@@ -107,7 +105,7 @@ export default function DemandePage() {
                     name: "type",
                     label: "Type de support",
                     type: "select",
-                    options: ["Livret de soutien", "Fiche méthode", "Évaluation", "Séquence de cours", "Autre"],
+                    options: ["Livret de soutien", "Fiche de leçon", "Document d’exploitation", "Évaluation", "Autre"],
                   },
                   {
                     name: "delai",

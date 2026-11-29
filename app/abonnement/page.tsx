@@ -11,17 +11,17 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Abonnement & tarifs",
   description:
-    "Abonnement enseignant à 150 DH/mois, abonnement école à 500 DH/mois. Accès à tous les livrets, fiches, séquences et formations, sans engagement.",
+    "Abonnement enseignant à 150 DH/mois, abonnement école à 500 DH/mois. Accès à tous les livrets, fiches de leçons, documents d’exploitation et formations, sans engagement.",
   alternates: { canonical: "/abonnement" },
 };
 
 const comparison = [
   ["Livrets de soutien en PDF", "Tous", "Tous"],
-  ["Fiches, évaluations et corrigés", "Tous", "Tous"],
-  ["Séquences de cours", "Toutes", "Toutes"],
+  ["Fiches de leçons, posters et cartes", "Tous", "Tous"],
+  ["Documents d’exploitation", "Tous", "Tous"],
   ["Formations pédagogiques", "Toutes", "Toutes"],
   ["Nouveautés mensuelles", "Incluses", "Incluses"],
-  ["Comptes enseignants", "1", "Jusqu'à 10"],
+  ["Enseignants couverts", "1", "Jusqu’à 10"],
   ["Commandes sur mesure", "2 / mois", "1 livret / mois"],
   ["Réunion pédagogique annuelle", "—", "1 / an"],
   ["Facturation", "Nom propre", "Établissement"],
@@ -30,7 +30,7 @@ const comparison = [
 const included = [
   {
     title: "La bibliothèque complète",
-    text: "Tous les livrets, toutes les fiches, toutes les séquences — sans compter les téléchargements.",
+    text: "Tous les livrets, toutes les fiches de leçons, tous les documents d’exploitation — sans compter les téléchargements.",
   },
   {
     title: "Les nouveautés, chaque mois",
@@ -42,7 +42,7 @@ const included = [
   },
   {
     title: "Un accès simple",
-    text: "Un espace, des filtres par cycle et par matière, des fichiers prêts à imprimer.",
+    text: "Pas de compte, pas de mot de passe : vous commandez par WhatsApp ou par e-mail, et vous recevez des fichiers prêts à imprimer.",
   },
 ];
 
@@ -60,8 +60,8 @@ export default function AbonnementPage() {
           <PlansSwitch />
         </Reveal>
         <p className="mt-8 text-center text-[0.78rem] text-ink-3">
-          Tarifs de lancement, susceptibles d’évoluer. Paiement par virement, espèces à{" "}
-          {site.city} ou carte bancaire.
+          Tarifs de lancement, susceptibles d’évoluer. Paiement par virement ou en espèces à{" "}
+          {site.city}. Facture remise sur demande.
         </p>
       </section>
 
@@ -71,7 +71,7 @@ export default function AbonnementPage() {
             <SectionHeading
               eyebrow="Comparer"
               title="Ce que chaque offre couvre."
-              lead="Les deux offres donnent accès aux mêmes ressources. L’offre école ajoute des comptes, du sur mesure et un accompagnement d’équipe."
+              lead="Les deux offres donnent accès aux mêmes ressources. L’offre école ajoute des enseignants couverts, du sur mesure et un accompagnement d’équipe."
             />
           </Reveal>
 

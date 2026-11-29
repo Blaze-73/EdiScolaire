@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "EdiScolaire, maison d’édition pédagogique à Asilah : livrets, fiches, cours et formations pour les enseignants et les écoles du Maroc.",
+    "EdiScolaire, structure pédagogique à Asilah : livrets de soutien scolaire, documents d’exploitation, fiches de leçons et formations, en français, pour les enseignants et les écoles du Maroc.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -45,9 +45,9 @@ export default function AProposPage() {
             <Reveal delay={0.08}>
               <p className="text-lead text-ink-2">
                 EdiScolaire est une structure pédagogique basée à {site.city}. Nous produisons
-                des livrets de soutien scolaire, des fiches, des séquences de cours et des
-                ressources de formation, pour le préscolaire, le primaire, le collège et le
-                lycée.
+                des livrets de soutien scolaire, des documents d’exploitation, des fiches de
+                leçons et des ressources de formation — exclusivement en français, pour le
+                préscolaire, le primaire, le collège et le lycée.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Notre travail part toujours de la même question : qu’est-ce qui manque
