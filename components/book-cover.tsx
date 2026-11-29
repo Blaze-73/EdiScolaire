@@ -1,5 +1,5 @@
 import type { CoverTone, Resource } from "@/content/types";
-import { cycles, matieres } from "@/content/taxonomy";
+import { cycles, domaines } from "@/content/taxonomy";
 import { cn, titleText } from "@/lib/utils";
 
 const tones: Record<
@@ -54,7 +54,7 @@ export function BookCover({
   size = "md",
   className,
 }: {
-  resource: Pick<Resource, "title" | "cycle" | "matiere" | "niveau" | "pages" | "tone">;
+  resource: Pick<Resource, "title" | "cycle" | "domaine" | "niveau" | "pages" | "tone">;
   size?: keyof typeof sizes;
   className?: string;
 }) {
@@ -109,7 +109,7 @@ export function BookCover({
 
         <div className={cn("flex flex-col", scale.gap)}>
           <span className={cn("uppercase tracking-[0.2em] opacity-60", scale.meta)}>
-            {matieres[resource.matiere]}
+            {resource.domaine ? domaines[resource.domaine] : "Formation"}
           </span>
           <p className={cn("font-display leading-[1.1] font-medium tracking-[-0.02em]", scale.title)}>
             {titleText(resource.title)}

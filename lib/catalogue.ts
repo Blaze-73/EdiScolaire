@@ -1,5 +1,5 @@
 import { resources } from "@/content/resources";
-import type { Cycle, Resource, ResourceKind } from "@/content/types";
+import type { Cycle, Domaine, Resource, ResourceKind } from "@/content/types";
 
 export const allResources = resources;
 
@@ -29,14 +29,14 @@ export function featured(kind?: ResourceKind, limit = 4) {
 export function filterResources(options: {
   kind?: ResourceKind;
   cycle?: Cycle;
-  matiere?: string;
+  domaine?: Domaine;
   free?: boolean;
 }): Resource[] {
   return resources
     .filter((resource) => {
       if (options.kind && resource.kind !== options.kind) return false;
       if (options.cycle && resource.cycle !== options.cycle) return false;
-      if (options.matiere && resource.matiere !== options.matiere) return false;
+      if (options.domaine && resource.domaine !== options.domaine) return false;
       if (options.free && !resource.free) return false;
       return true;
     })
@@ -48,11 +48,12 @@ export function related(resource: Resource, limit = 3) {
     .filter(
       (item) =>
         item.slug !== resource.slug &&
-        (item.cycle === resource.cycle || item.matiere === resource.matiere),
+        (item.cycle === resource.cycle ||
+          (item.domaine && item.domaine === resource.domaine)),
     )
     .sort((a, b) => {
       const score = (candidate: Resource) =>
-        (candidate.matiere === resource.matiere ? 2 : 0) +
+        (candidate.domaine && candidate.domaine === resource.domaine ? 2 : 0) +
         (candidate.cycle === resource.cycle ? 1 : 0);
       return score(b) - score(a);
     })
@@ -67,9 +68,12 @@ export function countByCycle(kind?: ResourceKind) {
   }, {});
 }
 
-export function uniqueMatieres(kind?: ResourceKind) {
+export function uniqueDomaines(kind?: ResourceKind) {
   const set = new Set(
-    resources.filter((r) => !kind || r.kind === kind).map((resource) => resource.matiere),
+    resources
+      .filter((resource) => !kind || resource.kind === kind)
+      .map((resource) => resource.domaine)
+      .filter((domaine): domaine is Domaine => Boolean(domaine)),
   );
   return Array.from(set);
 }
@@ -84,8 +88,8 @@ export function formatDate(value: string) {
 
 const basePaths: Record<ResourceKind, string> = {
   livret: "/librairie",
-  fiche: "/fiches",
   cours: "/cours",
+  fiche: "/fiches",
   formation: "/formation",
 };
 
@@ -96,5 +100,5 @@ export function resourceHref(resource: Pick<Resource, "kind" | "slug">) {
 export function priceLabel(resource: Pick<Resource, "free" | "price">) {
   if (resource.free) return "Gratuit";
   if (typeof resource.price === "number") return `${resource.price} DH`;
-  return "Inclus dans l’abonnement";
+  return "Inclus dans l'abonnement";
 }

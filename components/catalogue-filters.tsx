@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { cycles, matieres } from "@/content/taxonomy";
-import type { Cycle, Matiere } from "@/content/types";
+import { cycles, domaines } from "@/content/taxonomy";
+import type { Cycle, Domaine } from "@/content/types";
 import { cn, withParams } from "@/lib/utils";
 
 function Pill({
@@ -31,15 +31,15 @@ function Pill({
 export function CatalogueFilters({
   basePath,
   cycle,
-  matiere,
-  availableMatieres,
-  showMatieres = true,
+  domaine,
+  availableDomaines,
+  showDomaines = true,
 }: {
   basePath: string;
   cycle?: string;
-  matiere?: string;
-  availableMatieres: Matiere[];
-  showMatieres?: boolean;
+  domaine?: string;
+  availableDomaines: Domaine[];
+  showDomaines?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -51,14 +51,16 @@ export function CatalogueFilters({
         }}
       >
         <div className="flex items-center gap-2">
-          <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">Cycle</span>
-          <Pill href={withParams(basePath, { matiere })} active={!cycle}>
+          <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">
+            Cycle
+          </span>
+          <Pill href={withParams(basePath, { domaine })} active={!cycle}>
             Tous
           </Pill>
           {cycles.map((item) => (
             <Pill
               key={item.id}
-              href={withParams(basePath, { cycle: item.id as Cycle, matiere })}
+              href={withParams(basePath, { cycle: item.id as Cycle, domaine })}
               active={cycle === item.id}
             >
               {item.label}
@@ -67,7 +69,7 @@ export function CatalogueFilters({
         </div>
       </div>
 
-      {showMatieres ? (
+      {showDomaines && availableDomaines.length ? (
         <div
           className="-my-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{
@@ -76,17 +78,19 @@ export function CatalogueFilters({
           }}
         >
           <div className="flex items-center gap-2">
-            <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">Matière</span>
-            <Pill href={withParams(basePath, { cycle })} active={!matiere}>
-              Toutes
+            <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">
+              Domaine
+            </span>
+            <Pill href={withParams(basePath, { cycle })} active={!domaine}>
+              Tous
             </Pill>
-            {availableMatieres.map((item) => (
+            {availableDomaines.map((item) => (
               <Pill
                 key={item}
-                href={withParams(basePath, { cycle, matiere: item })}
-                active={matiere === item}
+                href={withParams(basePath, { cycle, domaine: item })}
+                active={domaine === item}
               >
-                {matieres[item]}
+                {domaines[item]}
               </Pill>
             ))}
           </div>

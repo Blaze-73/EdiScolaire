@@ -1,15 +1,9 @@
 export type Cycle = "prescolaire" | "primaire" | "college" | "lycee";
 
-export type Matiere =
-  | "francais"
-  | "mathematiques"
-  | "arabe"
-  | "eveil-scientifique"
-  | "histoire-geographie"
-  | "education-islamique"
-  | "anglais";
+/** EdiScolaire travaille exclusivement sur le français : les domaines remplacent les matières. */
+export type Domaine = "lecture" | "ecriture" | "langue" | "oral" | "litterature";
 
-export type ResourceKind = "livret" | "fiche" | "cours" | "formation";
+export type ResourceKind = "livret" | "cours" | "fiche" | "formation";
 
 export type CoverTone = "paper" | "sage" | "saffron" | "clay" | "ink";
 
@@ -18,7 +12,8 @@ export interface Resource {
   title: string;
   kind: ResourceKind;
   cycle: Cycle;
-  matiere: Matiere;
+  /** Absent pour les formations, qui ne portent pas sur un domaine précis. */
+  domaine?: Domaine;
   niveau: string;
   summary: string;
   pages: number;

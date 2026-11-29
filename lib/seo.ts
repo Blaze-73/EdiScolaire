@@ -1,5 +1,5 @@
 import type { Resource } from "@/content/types";
-import { cycles, kinds, matieres } from "@/content/taxonomy";
+import { cycles, domaines, kinds } from "@/content/taxonomy";
 import { resourceHref } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
@@ -38,7 +38,7 @@ export function websiteJsonLd() {
 
 export function resourceJsonLd(resource: Resource) {
   const url = `${site.url}${resourceHref(resource)}`;
-  const category = `${matieres[resource.matiere]} · ${
+  const category = `${resource.domaine ? domaines[resource.domaine] : "Français"} · ${
     cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? ""
   }`;
 
@@ -72,7 +72,7 @@ export function resourceJsonLd(resource: Resource) {
     educationalLevel: resource.niveau,
     inLanguage: "fr",
     isAccessibleForFree: Boolean(resource.free),
-    about: matieres[resource.matiere],
+    about: resource.domaine ? domaines[resource.domaine] : "Français",
     provider: {
       "@type": "EducationalOrganization",
       name: site.name,

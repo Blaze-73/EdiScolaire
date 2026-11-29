@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cycles, kinds, matieres } from "@/content/taxonomy";
+import { cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
 import { formatDate, priceLabel, related, resourceHref } from "@/lib/catalogue";
 import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
@@ -98,8 +98,10 @@ export function ResourceDetail({
 
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
               <div>
-                <dt className="text-micro uppercase text-ink-3">Matière</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">{matieres[resource.matiere]}</dd>
+                <dt className="text-micro uppercase text-ink-3">Domaine</dt>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">
+                  {resource.domaine ? domaines[resource.domaine] : "Formation"}
+                </dd>
               </div>
               <div>
                 <dt className="text-micro uppercase text-ink-3">Niveau</dt>
@@ -208,7 +210,7 @@ export function ResourceDetail({
           <div className="flex items-start gap-3">
             <Layers className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
             <p className="text-[0.85rem] text-ink-2">
-              Un support conçu par cycle, matière et niveau — utilisable dès la prochaine séance.
+              Un support conçu par cycle, domaine et niveau — utilisable dès la prochaine séance.
             </p>
           </div>
           <div className="flex items-start gap-3">

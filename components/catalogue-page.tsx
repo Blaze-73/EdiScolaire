@@ -4,9 +4,9 @@ import { PageHeader } from "@/components/page-header";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cycles, kinds, matieres } from "@/content/taxonomy";
-import type { Cycle, Matiere, ResourceKind } from "@/content/types";
-import { filterResources, uniqueMatieres } from "@/lib/catalogue";
+import { cycles, domaines, kinds } from "@/content/taxonomy";
+import type { Cycle, Domaine, ResourceKind } from "@/content/types";
+import { filterResources, uniqueDomaines } from "@/lib/catalogue";
 
 export function CataloguePage({
   kind,
@@ -15,7 +15,7 @@ export function CataloguePage({
   lead,
   basePath,
   cycle,
-  matiere,
+  domaine,
   footer,
 }: {
   kind: ResourceKind;
@@ -24,11 +24,12 @@ export function CataloguePage({
   lead: string;
   basePath: string;
   cycle?: Cycle;
-  matiere?: Matiere;
+  domaine?: Domaine;
   footer?: ReactNode;
 }) {
-  const items = filterResources({ kind, cycle, matiere });
+  const items = filterResources({ kind, cycle, domaine });
   const label = kinds[kind].plural.toLowerCase();
+  const available = uniqueDomaines(kind);
 
   return (
     <main id="contenu">
@@ -36,8 +37,9 @@ export function CataloguePage({
         <CatalogueFilters
           basePath={basePath}
           cycle={cycle}
-          matiere={matiere}
-          availableMatieres={uniqueMatieres(kind)}
+          domaine={domaine}
+          availableDomaines={available}
+          showDomaines={available.length > 0}
         />
       </PageHeader>
 
@@ -45,7 +47,7 @@ export function CataloguePage({
         <p className="text-[0.8rem] text-ink-3">
           {items.length} {label}
           {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
-          {matiere ? ` · ${matieres[matiere]}` : ""}
+          {domaine ? ` · ${domaines[domaine]}` : ""}
         </p>
 
         {items.length ? (

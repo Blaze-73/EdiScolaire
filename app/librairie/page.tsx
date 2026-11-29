@@ -6,14 +6,14 @@ import { PageHeader } from "@/components/page-header";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cycles } from "@/content/taxonomy";
-import type { Cycle, Matiere } from "@/content/types";
-import { byKind, filterResources, uniqueMatieres } from "@/lib/catalogue";
+import { cycles, domaines } from "@/content/taxonomy";
+import type { Cycle, Domaine } from "@/content/types";
+import { byKind, filterResources, uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Librairie — livrets de soutien scolaire",
+  title: "Librairie — livrets de soutien scolaire en français",
   description:
-    "Livrets de soutien scolaire en PDF, à l’unité, du préscolaire au lycée : lecture, calcul, expression écrite, méthodes. Prêts à imprimer.",
+    "Des livrets de soutien scolaire en français, exploitables en classe comme à la maison, en travail collectif ou individuel. Du préscolaire au collège, en PDF prêts à imprimer.",
   alternates: { canonical: "/librairie" },
 };
 
@@ -27,30 +27,30 @@ export default async function LibrairiePage({
 }) {
   const params = await searchParams;
   const cycleParam = first(params.cycle);
-  const matiereParam = first(params.matiere);
+  const domaineParam = first(params.domaine);
 
   const cycle = cycles.some((item) => item.id === cycleParam)
     ? (cycleParam as Cycle)
     : undefined;
-  const matiere = uniqueMatieres("livret").includes(matiereParam as Matiere)
-    ? (matiereParam as Matiere)
+  const domaine = uniqueDomaines("livret").includes(domaineParam as Domaine)
+    ? (domaineParam as Domaine)
     : undefined;
 
-  const items = filterResources({ kind: "livret", cycle, matiere });
+  const items = filterResources({ kind: "livret", cycle, domaine });
   const total = byKind("livret").length;
 
   return (
     <main id="contenu">
       <PageHeader
         eyebrow="Librairie"
-        title="Des livrets à l’unité, prêts à imprimer."
-        lead="Chaque livret est une séquence complète : objectifs, activités, corrigés. Achetez celui dont vous avez besoin, ou accédez à tout avec l’abonnement."
+        title="Des livrets de soutien scolaire, prêts à imprimer."
+        lead="Des livrets exploitables en classe comme à la maison, en travail collectif ou individuel. Chaque livret est une séquence complète : objectifs, activités, corrigés."
       >
         <CatalogueFilters
           basePath="/librairie"
           cycle={cycle}
-          matiere={matiere}
-          availableMatieres={uniqueMatieres("livret")}
+          domaine={domaine}
+          availableDomaines={uniqueDomaines("livret")}
         />
       </PageHeader>
 
@@ -59,13 +59,13 @@ export default async function LibrairiePage({
           <p className="text-[0.8rem] text-ink-3">
             {items.length} livret{items.length > 1 ? "s" : ""}
             {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
-            {matiere ? ` · ${matiere}` : ""}
+            {domaine ? ` · ${domaines[domaine]}` : ""}
           </p>
           <Link
             href="/fiches"
             className="group inline-flex items-center gap-2 text-[0.82rem] font-medium text-ink"
           >
-            Essayer un extrait gratuit
+            Essayer une fiche gratuite
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-1"
               aria-hidden="true"
@@ -103,7 +103,11 @@ export default async function LibrairiePage({
           <div>
             <p className="text-micro uppercase text-paper/50">Abonnement</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em]">
-              Tous les livrets, toutes les fiches, {total} supports et les nouveautés.
+              Votre abonnement vous donne accès à nos diverses ressources
+              d’enseignement et de formation.
+            </p>
+            <p className="mt-2 text-[0.85rem] text-paper/65">
+              {total} livrets déjà disponibles, et les nouveautés chaque mois.
             </p>
           </div>
           <ButtonLink href="/abonnement" variant="light" size="lg" className="shrink-0">
