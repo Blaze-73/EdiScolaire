@@ -36,8 +36,15 @@ export function Hero() {
 
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-lead text-ink-2">
-              Livrets de soutien scolaire, fiches et séquences prêtes à l’emploi — du
-              préscolaire au lycée. Conçus avec des enseignants, pour les enseignants.
+              Le parascolaire est au cœur de notre mission. Nous accompagnons les
+              enseignants et les écoles dans leur engagement pour la réussite des
+              apprentissages — en français, du préscolaire au lycée.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <p className="mt-5 max-w-xl border-s-2 border-saffron-2/70 ps-4 font-display text-[1.02rem] leading-snug tracking-[-0.01em] text-ink italic">
+              Nous sommes à vos côtés. Nous sommes à votre écoute.
             </p>
           </Reveal>
 
@@ -58,9 +65,9 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.32}>
-            <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.78rem] text-ink-3">
+            <ul className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.78rem] text-ink-3">
               <li className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-saffron-2" aria-hidden="true" />
+                <MapPin className="h-3.5 w-3.5 text-ochre" aria-hidden="true" />
                 Asilah, Maroc
               </li>
               <li aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
