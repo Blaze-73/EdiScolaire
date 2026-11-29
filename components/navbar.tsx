@@ -48,7 +48,7 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300 ease-out-quart",
         scrolled || open
-          ? "border-b border-line bg-paper/90 backdrop-blur-md"
+          ? "border-b border-line bg-paper"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -94,13 +94,6 @@ export function Navbar() {
             <span className="sr-only">Appeler EdiScolaire au </span>
             {site.phone}
           </a>
-
-          <Link
-            href="/connexion"
-            className="hidden rounded-full px-3.5 py-2 text-[0.9rem] text-ink-2 transition-colors hover:text-ink md:inline-flex"
-          >
-            Espace enseignant
-          </Link>
 
           <Link
             href="/abonnement"
