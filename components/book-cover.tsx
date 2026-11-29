@@ -1,6 +1,6 @@
 import type { CoverTone, Resource } from "@/content/types";
 import { cycles, matieres } from "@/content/taxonomy";
-import { cn } from "@/lib/utils";
+import { cn, titleText } from "@/lib/utils";
 
 const tones: Record<
   CoverTone,
@@ -112,7 +112,7 @@ export function BookCover({
             {matieres[resource.matiere]}
           </span>
           <p className={cn("font-display leading-[1.1] font-medium tracking-[-0.02em]", scale.title)}>
-            {resource.title}
+            {titleText(resource.title)}
           </p>
         </div>
 

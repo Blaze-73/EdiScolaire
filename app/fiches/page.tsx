@@ -9,7 +9,7 @@ import { uniqueMatieres } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Fiches — extraits gratuits et fiches méthode",
   description:
-    "Fiches pédagogiques prêtes à imprimer : méthode, évaluations, jeux de révision. Des extraits gratuits pour juger la qualité avant de s'abonner.",
+    "Fiches pédagogiques prêtes à imprimer : méthode, évaluations, jeux de révision. Des extraits gratuits pour juger la qualité avant de s’abonner.",
   alternates: { canonical: "/fiches" },
 };
 
@@ -49,12 +49,12 @@ export default async function FichesPage({
               Envie de la bibliothèque complète ?
             </p>
             <p className="mt-2 max-w-lg text-[0.9rem] text-ink-2">
-              L&apos;abonnement ouvre les livrets complets, les séquences et les formations.
+              L’abonnement ouvre les livrets complets, les séquences et les formations.
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <ButtonLink href="/abonnement" size="lg">
-              S&apos;abonner
+              S’abonner
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/librairie" variant="outline" size="lg">

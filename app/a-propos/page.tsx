@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "EdiScolaire, maison d'édition pédagogique à Asilah : livrets, fiches, cours et formations pour les enseignants et les écoles du Maroc.",
+    "EdiScolaire, maison d’édition pédagogique à Asilah : livrets, fiches, cours et formations pour les enseignants et les écoles du Maroc.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -25,7 +25,7 @@ export default function AProposPage() {
     <main id="contenu">
       <PageHeader
         eyebrow="À propos"
-        title="Une maison d'édition pédagogique, à taille humaine."
+        title="Une maison d’édition pédagogique, à taille humaine."
         lead="EdiScolaire conçoit des supports pour la classe — et accompagne ceux qui les utilisent."
       />
 
@@ -35,8 +35,8 @@ export default function AProposPage() {
             <Reveal>
               <Eyebrow>Notre histoire</Eyebrow>
               <p className="mt-4 font-display text-[1.5rem] leading-tight tracking-[-0.02em] text-ink">
-                « Partenaire de l&apos;enseignant(e) et de l&apos;école » n&apos;est pas un
-                slogan. C&apos;est une définition du métier.
+                « Partenaire de l’enseignant(e) et de l’école » n’est pas un
+                slogan. C’est une définition du métier.
               </p>
             </Reveal>
           </div>
@@ -50,15 +50,15 @@ export default function AProposPage() {
                 lycée.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
-                Notre travail part toujours de la même question : qu&apos;est-ce qui manque
-                réellement à l&apos;enseignant, lundi matin, devant sa classe ? C&apos;est cette
+                Notre travail part toujours de la même question : qu’est-ce qui manque
+                réellement à l’enseignant, lundi matin, devant sa classe ? C’est cette
                 question qui détermine ce que nous écrivons — et ce que nous refusons
-                d&apos;écrire.
+                d’écrire.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Nous travaillons avec des enseignants en exercice, relisons chaque support avant
                 publication, et ajustons le catalogue en fonction des retours reçus. Un livret
-                n&apos;est jamais terminé : il s&apos;améliore à chaque utilisation.
+                n’est jamais terminé : il s’améliore à chaque utilisation.
               </p>
             </Reveal>
 

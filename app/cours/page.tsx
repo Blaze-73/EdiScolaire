@@ -46,11 +46,11 @@ export default async function CoursPage({
           <div>
             <p className="text-micro uppercase text-paper/50">Abonnement</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em]">
-              Toutes les séquences sont incluses dans l&apos;abonnement.
+              Toutes les séquences sont incluses dans l’abonnement.
             </p>
           </div>
           <ButtonLink href="/abonnement" variant="light" size="lg" className="shrink-0">
-            Voir l&apos;abonnement
+            Voir l’abonnement
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>
         </div>

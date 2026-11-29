@@ -25,7 +25,7 @@ export default function DemandePage() {
       <PageHeader
         eyebrow="Sur mesure"
         title="Un support qui correspond exactement à votre classe."
-        lead="La bibliothèque couvre beaucoup de situations — pas toutes. Quand il manque quelque chose, nous l'écrivons."
+        lead="La bibliothèque couvre beaucoup de situations — pas toutes. Quand il manque quelque chose, nous l’écrivons."
       />
 
       <section className="shell py-14 md:py-20">
@@ -38,7 +38,7 @@ export default function DemandePage() {
                   <li key={step.title} className="flex gap-4">
                     <span
                       aria-hidden="true"
-                      className="w-7 shrink-0 font-display text-[1.15rem] leading-none text-saffron-2"
+                      className="w-7 shrink-0 font-display text-[1.15rem] leading-none text-ochre"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -58,7 +58,7 @@ export default function DemandePage() {
                   commandes incluses chaque mois.
                 </p>
                 <a
-                  href={whatsappLink("Bonjour EdiScolaire, j'ai une demande de support sur mesure.")}
+                  href={whatsappLink("Bonjour EdiScolaire, j’ai une demande de support sur mesure.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-block text-[0.85rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
@@ -124,7 +124,7 @@ export default function DemandePage() {
                     type: "textarea",
                     span: 2,
                     required: true,
-                    placeholder: "Notion travaillée, difficultés observées, nombre d'élèves, format attendu…",
+                    placeholder: "Notion travaillée, difficultés observées, nombre d’élèves, format attendu…",
                   },
                 ]}
               />

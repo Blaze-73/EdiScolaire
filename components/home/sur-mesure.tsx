@@ -24,7 +24,7 @@ export function SurMesure() {
                 <span className="mark-saffron">Nous écrivons le livret.</span>
               </h2>
               <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink-2">
-                Un niveau, une notion, un profil d&apos;élèves : décrivez votre besoin, nous
+                Un niveau, une notion, un profil d’élèves : décrivez votre besoin, nous
                 concevons le support et vous le recevez en PDF, prêt à imprimer.
               </p>
             </div>

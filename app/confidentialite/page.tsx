@@ -19,7 +19,7 @@ export default function ConfidentialitePage() {
           heading: "1. Données collectées",
           body: [
             "Nous collectons uniquement les données nécessaires au traitement de votre demande ou de votre abonnement : nom, adresse e-mail, numéro de téléphone, établissement, cycles et niveaux enseignés, contenu des messages envoyés.",
-            "Aucune donnée sensible n'est demandée ni conservée.",
+            "Aucune donnée sensible n’est demandée ni conservée.",
           ],
         },
         {
@@ -31,7 +31,7 @@ export default function ConfidentialitePage() {
         {
           heading: "3. Base légale",
           body: [
-            "Le traitement repose sur l'exécution du contrat (abonnement, commande), sur votre consentement (communications) et sur l'intérêt légitime d'EdiScolaire (amélioration des contenus).",
+            "Le traitement repose sur l’exécution du contrat (abonnement, commande), sur votre consentement (communications) et sur l’intérêt légitime d’EdiScolaire (amélioration des contenus).",
           ],
         },
         {
@@ -44,19 +44,19 @@ export default function ConfidentialitePage() {
         {
           heading: "5. Destinataires",
           body: [
-            "Vos données ne sont ni vendues ni louées. Elles peuvent être traitées par nos prestataires techniques (hébergement, envoi d'e-mails, paiement) dans la limite de leurs missions.",
+            "Vos données ne sont ni vendues ni louées. Elles peuvent être traitées par nos prestataires techniques (hébergement, envoi d’e-mails, paiement) dans la limite de leurs missions.",
           ],
         },
         {
           heading: "6. Cookies",
           body: [
-            "Le site n'utilise pas de cookies publicitaires. Seuls des cookies techniques nécessaires au fonctionnement de l'espace personnel peuvent être déposés. Une mesure d'audience anonymisée peut être utilisée pour améliorer le site.",
+            "Le site n’utilise pas de cookies publicitaires. Seuls des cookies techniques nécessaires au fonctionnement de l’espace personnel peuvent être déposés. Une mesure d’audience anonymisée peut être utilisée pour améliorer le site.",
           ],
         },
         {
           heading: "7. Vos droits",
           body: [
-            "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition sur vos données.",
+            "Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition sur vos données.",
             `Pour exercer ces droits, écrivez-nous à ${site.email} ou appelez le ${site.phone}. Nous répondons dans un délai de 30 jours.`,
           ],
         },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -55,8 +55,8 @@ export function LeadForm({
           Votre demande est prête.
         </h2>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
-          WhatsApp devrait s&apos;être ouvert avec votre message. S&apos;il ne l&apos;est pas,
-          utilisez l&apos;un des liens ci-dessous — nous répondons sous 24 h ouvrées.
+          WhatsApp devrait s’être ouvert avec votre message. S’il ne l’est pas,
+          utilisez l’un des liens ci-dessous — nous répondons sous 24 h ouvrées.
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <a
@@ -119,22 +119,28 @@ export function LeadForm({
                 className="mt-2 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3/70 focus:border-saffron-2 focus:bg-paper focus:outline-none"
               />
             ) : field.type === "select" ? (
-              <select
-                id={`field-${field.name}`}
-                name={field.name}
-                required={field.required}
-                defaultValue=""
-                className="mt-2 w-full appearance-none rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink focus:border-saffron-2 focus:bg-paper focus:outline-none"
-              >
-                <option value="" disabled>
-                  Choisir…
-                </option>
-                {field.options?.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+              <div className="relative mt-2">
+                <select
+                  id={`field-${field.name}`}
+                  name={field.name}
+                  required={field.required}
+                  defaultValue=""
+                  className="w-full appearance-none rounded-lg border border-line bg-paper-2/40 py-3 ps-3.5 pe-10 text-[0.92rem] text-ink focus:border-saffron-2 focus:bg-paper focus:outline-none"
+                >
+                  <option value="" disabled>
+                    Choisir…
                   </option>
-                ))}
-              </select>
+                  {field.options?.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3"
+                  aria-hidden="true"
+                />
+              </div>
             ) : (
               <input
                 id={`field-${field.name}`}

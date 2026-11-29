@@ -7,10 +7,13 @@ import { PricingPreview } from "@/components/home/pricing-preview";
 import { SurMesure } from "@/components/home/sur-mesure";
 import { CycleStrip } from "@/components/cycle-strip";
 import { Hero } from "@/components/hero";
+import { JsonLd } from "@/components/json-ld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <main id="contenu">
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <Hero />
       <CycleStrip />
       <Axes />

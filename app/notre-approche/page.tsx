@@ -8,17 +8,17 @@ import { Eyebrow, SectionHeading } from "@/components/ui/section";
 export const metadata: Metadata = {
   title: "Notre approche",
   description:
-    "Accompagner l'enseignant, pas le remplacer : enrichir le dispositif didactique et développer les compétences pédagogiques, deux axes complémentaires.",
+    "Accompagner l’enseignant, pas le remplacer : enrichir le dispositif didactique et développer les compétences pédagogiques, deux axes complémentaires.",
   alternates: { canonical: "/notre-approche" },
 };
 
 const principles = [
   {
-    title: "La classe d'abord",
+    title: "La classe d’abord",
     text: "Un support qui ne tient pas dans une séance de 45 minutes ne sert à rien. Chaque document est calibré pour le temps réel dont vous disposez.",
   },
   {
-    title: "Rien d'inutile",
+    title: "Rien d’inutile",
     text: "Pas de page de remplissage, pas de théorie décorative. Si une activité ne fait pas apprendre, elle ne reste pas dans le livret.",
   },
   {
@@ -27,7 +27,7 @@ const principles = [
   },
   {
     title: "Un partenariat, pas une vente",
-    text: "Vos retours orientent ce que nous produisons le mois suivant. C'est ainsi qu'un catalogue reste utile.",
+    text: "Vos retours orientent ce que nous produisons le mois suivant. C’est ainsi qu'un catalogue reste utile.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function NotreApprochePage() {
     <main id="contenu">
       <PageHeader
         eyebrow="Notre approche"
-        title="Accompagner l'enseignant, pas le remplacer."
+        title="Accompagner l’enseignant, pas le remplacer."
         lead="Nous croyons qu'une prestation de qualité en classe repose sur deux choses : des supports ciblés, et des enseignants dont les compétences sont continuellement développées."
       />
 
@@ -53,18 +53,18 @@ export default function NotreApprochePage() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.08}>
               <p className="dropcap text-lead text-ink-2">
-                EdiScolaire est né d&apos;un constat simple : les enseignants n&apos;ont pas
+                EdiScolaire est né d’un constat simple : les enseignants n’ont pas
                 besoin de plus de ressources. Ils ont besoin des bonnes ressources, au bon
-                moment, dans un format qu&apos;ils peuvent utiliser immédiatement. Nous
+                moment, dans un format qu’ils peuvent utiliser immédiatement. Nous
                 accompagnons les enseignants et les écoles dans leur engagement pour la
                 réussite des apprentissages — avec des livrets, des fiches, des séquences et
-                des formations qui s&apos;insèrent dans la réalité de la classe marocaine.
+                des formations qui s’insèrent dans la réalité de la classe marocaine.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Notre travail se situe au carrefour du parascolaire et de la formation continue.
                 Le parascolaire consolide, remédie, réajuste. La formation continue outille
-                l&apos;enseignant pour qu&apos;il fasse mieux, avec moins d&apos;effort de
-                préparation. Les deux ensemble, c&apos;est ce qui fait bouger les résultats.
+                l’enseignant pour qu’il fasse mieux, avec moins d’effort de
+                préparation. Les deux ensemble, c’est ce qui fait bouger les résultats.
               </p>
             </Reveal>
           </div>
@@ -85,7 +85,7 @@ export default function NotreApprochePage() {
                 Enrichissement du dispositif didactique
               </h3>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-paper/70">
-                Mettre à la disposition de l&apos;enseignant(e) des supports et des outils
+                Mettre à la disposition de l’enseignant(e) des supports et des outils
                 didactiques ciblés, adaptés à ses besoins et à ses pratiques de classe. Livrets
                 de soutien, fiches méthode, évaluations, séquences de découverte et de
                 conceptualisation.
@@ -98,7 +98,7 @@ export default function NotreApprochePage() {
               </h3>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-paper/70">
                 Proposer des documents et des ressources de formation ciblés pour développer,
-                renforcer et enrichir les compétences pédagogiques de l&apos;enseignant(e) :
+                renforcer et enrichir les compétences pédagogiques de l’enseignant(e) :
                 différenciation, évaluation formative, gestion de classe.
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function NotreApprochePage() {
         <Reveal delay={0.08}>
           <div className="mt-14 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/abonnement" size="lg">
-              Voir l&apos;abonnement
+              Voir l’abonnement
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/fiches" variant="outline" size="lg">

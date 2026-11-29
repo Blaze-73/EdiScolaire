@@ -43,9 +43,15 @@ export function CatalogueFilters({
 }) {
   return (
     <div className="space-y-3">
-      <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0">
+      <div
+        className="-my-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{
+          marginInline: "calc(var(--gutter) * -1)",
+          paddingInline: "var(--gutter)",
+        }}
+      >
         <div className="flex items-center gap-2">
-          <span className="me-1 hidden text-micro uppercase text-ink-3 sm:block">Cycle</span>
+          <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">Cycle</span>
           <Pill href={withParams(basePath, { matiere })} active={!cycle}>
             Tous
           </Pill>
@@ -62,9 +68,15 @@ export function CatalogueFilters({
       </div>
 
       {showMatieres ? (
-        <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0">
+        <div
+          className="-my-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{
+            marginInline: "calc(var(--gutter) * -1)",
+            paddingInline: "var(--gutter)",
+          }}
+        >
           <div className="flex items-center gap-2">
-            <span className="me-1 hidden text-micro uppercase text-ink-3 sm:block">Matière</span>
+            <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">Matière</span>
             <Pill href={withParams(basePath, { cycle })} active={!matiere}>
               Toutes
             </Pill>

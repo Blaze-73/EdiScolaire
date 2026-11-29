@@ -14,10 +14,10 @@ export function LoginForm() {
           <Lock className="h-5 w-5" aria-hidden="true" />
         </span>
         <h2 className="mt-4 font-display text-[1.35rem] leading-tight tracking-[-0.02em] text-ink">
-          L&apos;espace membre ouvre bientôt.
+          L’espace membre ouvre bientôt.
         </h2>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
-          Les comptes sont créés à l&apos;ouverture de votre abonnement. En attendant, écrivez-nous :
+          Les comptes sont créés à l’ouverture de votre abonnement. En attendant, écrivez-nous :
           nous ouvrons les accès au fur et à mesure.
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
@@ -99,7 +99,7 @@ export function LoginForm() {
       </button>
 
       <p className="mt-4 text-[0.75rem] leading-relaxed text-ink-3">
-        L&apos;espace membre s&apos;ouvre avec les premiers abonnements. Pas encore de compte ?
+        L’espace membre s’ouvre avec les premiers abonnements. Pas encore de compte ?
         Demandez votre accès — nous créons les comptes manuellement.
       </p>
     </form>

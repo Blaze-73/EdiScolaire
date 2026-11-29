@@ -39,7 +39,7 @@ export function Parascolaire() {
           <Reveal delay={0.1}>
             <p className="text-lead text-paper/80">
               Le parascolaire constitue une dimension incontournable du processus
-              d&apos;enseignement-apprentissage. Il permet de consolider les acquis, de
+              d’enseignement-apprentissage. Il permet de consolider les acquis, de
               remédier aux difficultés et de réajuster les apprentissages en fonction des
               besoins des élèves.
             </p>

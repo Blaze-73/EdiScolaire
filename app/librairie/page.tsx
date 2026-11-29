@@ -13,7 +13,7 @@ import { byKind, filterResources, uniqueMatieres } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Librairie — livrets de soutien scolaire",
   description:
-    "Livrets de soutien scolaire en PDF, à l'unité, du préscolaire au lycée : lecture, calcul, expression écrite, méthodes. Prêts à imprimer.",
+    "Livrets de soutien scolaire en PDF, à l’unité, du préscolaire au lycée : lecture, calcul, expression écrite, méthodes. Prêts à imprimer.",
   alternates: { canonical: "/librairie" },
 };
 
@@ -43,8 +43,8 @@ export default async function LibrairiePage({
     <main id="contenu">
       <PageHeader
         eyebrow="Librairie"
-        title="Des livrets à l'unité, prêts à imprimer."
-        lead="Chaque livret est une séquence complète : objectifs, activités, corrigés. Achetez celui dont vous avez besoin, ou accédez à tout avec l'abonnement."
+        title="Des livrets à l’unité, prêts à imprimer."
+        lead="Chaque livret est une séquence complète : objectifs, activités, corrigés. Achetez celui dont vous avez besoin, ou accédez à tout avec l’abonnement."
       >
         <CatalogueFilters
           basePath="/librairie"
@@ -87,8 +87,8 @@ export default async function LibrairiePage({
               Aucun livret pour ce filtre, pour le moment.
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
-              Nous publions de nouveaux supports chaque mois. Dites-nous ce qu&apos;il vous
-              manque : c&apos;est peut-être le prochain.
+              Nous publions de nouveaux supports chaque mois. Dites-nous ce qu’il vous
+              manque : c’est peut-être le prochain.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <ButtonLink href="/librairie" variant="outline">
@@ -107,7 +107,7 @@ export default async function LibrairiePage({
             </p>
           </div>
           <ButtonLink href="/abonnement" variant="light" size="lg" className="shrink-0">
-            Voir l&apos;abonnement
+            Voir l’abonnement
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>
         </div>

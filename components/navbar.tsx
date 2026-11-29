@@ -43,7 +43,8 @@ export function Navbar() {
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header
+    <>
+      <header
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300 ease-out-quart",
         scrolled || open
@@ -105,7 +106,7 @@ export function Navbar() {
             href="/abonnement"
             className="group hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[0.875rem] font-medium text-paper transition-colors duration-200 hover:bg-sage md:inline-flex"
           >
-            S&apos;abonner
+            S’abonner
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -128,6 +129,7 @@ export function Navbar() {
           </button>
         </div>
       </div>
+      </header>
 
       <AnimatePresence>
         {open ? (
@@ -140,7 +142,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-paper px-5 pt-6 pb-10 lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-paper px-5 pt-6 pb-10 md:top-20 lg:hidden"
           >
             <motion.ul
               initial="hidden"
@@ -190,7 +192,7 @@ export function Navbar() {
                 href="/abonnement"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[0.95rem] font-medium text-paper"
               >
-                S&apos;abonner
+                S’abonner
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
@@ -221,6 +223,6 @@ export function Navbar() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

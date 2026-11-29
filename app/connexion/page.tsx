@@ -13,7 +13,7 @@ const benefits = [
   "Toutes vos ressources au même endroit",
   "Vos téléchargements, disponibles à tout moment",
   "Vos commandes sur mesure et leur suivi",
-  "Vos factures, prêtes à transmettre à l'établissement",
+  "Vos factures, prêtes à transmettre à l’établissement",
 ];
 
 export default function ConnexionPage() {

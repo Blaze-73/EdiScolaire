@@ -18,3 +18,11 @@ export function withParams(base: string, params: Record<string, string | undefin
   const query = search.toString();
   return query ? `${base}?${query}` : base;
 }
+
+/**
+ * Évite qu'un titre se coupe juste avant le séparateur « · »
+ * (ex. « Analyse de texte » / « · Tronc commun »).
+ */
+export function titleText(value: string) {
+  return value.replace(/\s·\s/g, "\u00A0· ");
+}

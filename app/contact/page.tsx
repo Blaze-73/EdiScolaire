@@ -9,7 +9,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Écrivez à EdiScolaire : abonnement, commande sur mesure, accompagnement d'école. Réponse sous 24 h ouvrées. Asilah, Maroc.",
+    "Écrivez à EdiScolaire : abonnement, commande sur mesure, accompagnement d’école. Réponse sous 24 h ouvrées. Asilah, Maroc.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Parlons de votre classe."
-        lead="Une question sur un support, un abonnement, un projet d'établissement : écrivez-nous, nous répondons sous 24 h ouvrées."
+        lead="Une question sur un support, un abonnement, un projet d’établissement : écrivez-nous, nous répondons sous 24 h ouvrées."
       />
 
       <section className="shell py-14 md:py-20">
@@ -42,7 +42,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href={whatsappLink("Bonjour EdiScolaire, j'ai une question.")}
+                  href={whatsappLink("Bonjour EdiScolaire, j’ai une question.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-start gap-3"
@@ -96,7 +96,7 @@ export default function ContactPage() {
 
               <div className="mt-10 rounded-card border border-line bg-paper-2/60 p-5">
                 <p className="text-[0.82rem] leading-relaxed text-ink-2">
-                  Vous êtes une école ? Indiquez le nom de l&apos;établissement et le nombre de
+                  Vous êtes une école ? Indiquez le nom de l’établissement et le nombre de
                   classes : nous préparons une proposition adaptée.
                 </p>
               </div>

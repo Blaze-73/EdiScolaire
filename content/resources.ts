@@ -3,7 +3,7 @@ import type { Resource } from "./types";
 /**
  * Catalogue de démonstration.
  * Chaque entrée sera remplacée par les PDF réels : seuls `slug`, `title`,
- * `summary`, `pages` et les métadonnées changeront — le reste du site s'adapte.
+ * `summary`, `pages` et les métadonnées changeront — le reste du site s’adapte.
  */
 export const resources: Resource[] = [
   // ── Livrets de soutien scolaire ────────────────────────────────────────────
@@ -23,14 +23,14 @@ export const resources: Resource[] = [
     publishedAt: "2026-09-12",
     objectifs: [
       "Lire à voix haute avec une prosodie correcte",
-      "Repérer les informations explicites d'un texte court",
-      "Justifier une réponse en s'appuyant sur le texte",
+      "Repérer les informations explicites d’un texte court",
+      "Justifier une réponse en s’appuyant sur le texte",
     ],
     sommaire: [
       "Évaluation diagnostique",
       "8 séances de fluence (30 à 60 mots/minute)",
       "Textes narratifs et documentaires",
-      "Grilles d'observation pour l'enseignant",
+      "Grilles d’observation pour l’enseignant",
       "Corrigés détachables",
     ],
   },
@@ -50,7 +50,7 @@ export const resources: Resource[] = [
     publishedAt: "2026-09-18",
     objectifs: [
       "Automatiser les tables et les compléments à 100",
-      "Choisir l'opération adaptée à un énoncé",
+      "Choisir l’opération adaptée à un énoncé",
       "Rédiger une phrase-réponse complète",
     ],
     sommaire: [
@@ -68,7 +68,7 @@ export const resources: Resource[] = [
     matiere: "francais",
     niveau: "CM1",
     summary:
-      "Un parcours en 6 séquences pour stabiliser le présent, l'imparfait et le futur, avec des exercices de transfert en production d'écrit.",
+      "Un parcours en 6 séquences pour stabiliser le présent, l’imparfait et le futur, avec des exercices de transfert en production d’écrit.",
     pages: 40,
     price: 30,
     tone: "saffron",
@@ -82,14 +82,14 @@ export const resources: Resource[] = [
     matiere: "mathematiques",
     niveau: "6e",
     summary:
-      "De la fraction décimale à l'écriture à virgule : un livret de remédiation construit pour les élèves qui décrochent en début de collège.",
+      "De la fraction décimale à l’écriture à virgule : un livret de remédiation construit pour les élèves qui décrochent en début de collège.",
     pages: 52,
     price: 35,
     featured: true,
     tone: "sage",
     publishedAt: "2026-10-02",
     objectifs: [
-      "Passer d'une fraction décimale à une écriture décimale",
+      "Passer d’une fraction décimale à une écriture décimale",
       "Comparer et ranger des nombres décimaux",
       "Résoudre des problèmes de mesure et de prix",
     ],
@@ -102,7 +102,7 @@ export const resources: Resource[] = [
     matiere: "francais",
     niveau: "3e année collège",
     summary:
-      "Préparer l'épreuve de production écrite : construire un plan, enrichir le lexique, réviser sa copie avec une grille critériée.",
+      "Préparer l’épreuve de production écrite : construire un plan, enrichir le lexique, réviser sa copie avec une grille critériée.",
     pages: 56,
     price: 40,
     tone: "clay",
@@ -128,10 +128,10 @@ export const resources: Resource[] = [
       "Organiser un commentaire en deux ou trois axes",
     ],
     sommaire: [
-      "Ce que l'examinateur attend",
-      "Grille d'analyse réutilisable",
+      "Ce que l’examinateur attend",
+      "Grille d’analyse réutilisable",
       "6 textes analysés pas à pas",
-      "Sujets d'entraînement corrigés",
+      "Sujets d’entraînement corrigés",
     ],
   },
   {
@@ -156,7 +156,7 @@ export const resources: Resource[] = [
     matiere: "francais",
     niveau: "Grande section",
     summary:
-      "Un cahier de 36 planches à reproduire pour travailler le geste, le sens du tracé et la tenue de l'outil avant l'entrée au primaire.",
+      "Un cahier de 36 planches à reproduire pour travailler le geste, le sens du tracé et la tenue de l’outil avant l’entrée au primaire.",
     pages: 36,
     price: 25,
     tone: "saffron",
@@ -170,7 +170,7 @@ export const resources: Resource[] = [
     matiere: "arabe",
     niveau: "5e année collège",
     summary:
-      "Des tableaux de conjugaison, des exercices d'application et des textes courts pour consolider les bases grammaticales.",
+      "Des tableaux de conjugaison, des exercices d’application et des textes courts pour consolider les bases grammaticales.",
     pages: 48,
     price: 35,
     tone: "saffron",
@@ -257,7 +257,7 @@ export const resources: Resource[] = [
     matiere: "francais",
     niveau: "1re – 2e Bac",
     summary:
-      "De l'analyse du sujet à la conclusion : la fiche que les élèves gardent jusqu'à l'examen.",
+      "De l’analyse du sujet à la conclusion : la fiche que les élèves gardent jusqu'à l’examen.",
     pages: 4,
     free: true,
     featured: true,
@@ -288,19 +288,19 @@ export const resources: Resource[] = [
     matiere: "mathematiques",
     niveau: "CM1",
     summary:
-      "Une séquence de découverte en 4 séances : du partage concret à l'écriture fractionnaire, avec le matériel à photocopier.",
+      "Une séquence de découverte en 4 séances : du partage concret à l’écriture fractionnaire, avec le matériel à photocopier.",
     pages: 18,
     featured: true,
     tone: "sage",
     publishedAt: "2026-10-03",
     objectifs: [
-      "Comprendre la fraction comme partage de l'unité",
+      "Comprendre la fraction comme partage de l’unité",
       "Lire et écrire une fraction simple",
       "Comparer deux fractions de même dénominateur",
     ],
     sommaire: [
       "Séance 1 — Le partage équitable",
-      "Séance 2 — Vers l'écriture a/b",
+      "Séance 2 — Vers l’écriture a/b",
       "Séance 3 — Fractions et droite graduée",
       "Séance 4 — Évaluation et remédiation",
     ],
@@ -313,20 +313,20 @@ export const resources: Resource[] = [
     matiere: "eveil-scientifique",
     niveau: "1re année collège",
     summary:
-      "Démarche d'investigation complète : hypothèses des élèves, expérience témoin, schéma bilan et évaluation.",
+      "Démarche d’investigation complète : hypothèses des élèves, expérience témoin, schéma bilan et évaluation.",
     pages: 16,
     tone: "sage",
     publishedAt: "2026-10-09",
   },
   {
     slug: "recit-aventure-6e",
-    title: "Le récit d'aventure · 6e",
+    title: "Le récit d’aventure · 6e",
     kind: "cours",
     cycle: "college",
     matiere: "francais",
     niveau: "6e",
     summary:
-      "Entrer dans le récit par la lecture, puis produire un épisode d'aventure en respectant le schéma narratif.",
+      "Entrer dans le récit par la lecture, puis produire un épisode d’aventure en respectant le schéma narratif.",
     pages: 20,
     tone: "clay",
     publishedAt: "2026-10-12",
@@ -339,20 +339,20 @@ export const resources: Resource[] = [
     matiere: "francais",
     niveau: "4e année collège",
     summary:
-      "Une séquence d'observation et de conceptualisation : reconnaître, nommer et réutiliser les figures dans sa propre écriture.",
+      "Une séquence d’observation et de conceptualisation : reconnaître, nommer et réutiliser les figures dans sa propre écriture.",
     pages: 14,
     tone: "saffron",
     publishedAt: "2026-10-18",
   },
   {
     slug: "algorithmique-tronc-commun",
-    title: "Initiation à l'algorithmique · Tronc commun",
+    title: "Initiation à l’algorithmique · Tronc commun",
     kind: "cours",
     cycle: "lycee",
     matiere: "mathematiques",
     niveau: "Tronc commun",
     summary:
-      "Sans ordinateur d'abord : comprendre une boucle, une condition, une variable, puis passer à l'écriture d'un algorithme simple.",
+      "Sans ordinateur d’abord : comprendre une boucle, une condition, une variable, puis passer à l’écriture d’un algorithme simple.",
     pages: 22,
     tone: "ink",
     publishedAt: "2026-10-24",
@@ -365,7 +365,7 @@ export const resources: Resource[] = [
     matiere: "education-islamique",
     niveau: "Moyenne et grande section",
     summary:
-      "Des rituels et des albums supports pour installer les règles du groupe, la coopération et le respect de l'autre.",
+      "Des rituels et des albums supports pour installer les règles du groupe, la coopération et le respect de l’autre.",
     pages: 12,
     tone: "paper",
     publishedAt: "2026-09-15",
@@ -386,9 +386,9 @@ export const resources: Resource[] = [
     tone: "ink",
     publishedAt: "2026-10-20",
     objectifs: [
-      "Identifier les profils d'apprentissage dans sa classe",
+      "Identifier les profils d’apprentissage dans sa classe",
       "Construire une tâche commune à plusieurs niveaux",
-      "Organiser un temps d'atelier autonome",
+      "Organiser un temps d’atelier autonome",
     ],
   },
   {

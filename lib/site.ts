@@ -1,9 +1,9 @@
 export const site = {
   name: "EdiScolaire",
   legalName: "EdiScolaire",
-  tagline: "Partenaire de l'enseignant(e) et de l'école",
+  tagline: "Partenaire de l’enseignant(e) et de l’école",
   description:
-    "EdiScolaire accompagne les enseignants et les écoles du préscolaire au lycée : livrets de soutien scolaire, fiches pédagogiques, cours et formations, en PDF, prêts à l'emploi.",
+    "EdiScolaire accompagne les enseignants et les écoles du préscolaire au lycée : livrets de soutien scolaire, fiches pédagogiques, cours et formations, en PDF, prêts à l’emploi.",
   url: "https://ediscolaire.ma",
   locale: "fr_MA",
   city: "Asilah",

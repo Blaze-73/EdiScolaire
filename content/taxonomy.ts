@@ -6,7 +6,7 @@ export const cycles: CycleInfo[] = [
     label: "Préscolaire",
     ages: "3 – 5 ans",
     description:
-      "Langage, graphisme, motricité fine et premières notions : des supports qui installent le goût d'apprendre.",
+      "Langage, graphisme, motricité fine et premières notions : des supports qui installent le goût d’apprendre.",
   },
   {
     id: "primaire",

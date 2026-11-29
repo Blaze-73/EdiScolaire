@@ -24,14 +24,14 @@ const plans = [
   {
     id: "ecole",
     name: "École",
-    tagline: "Pour l'établissement et son équipe.",
+    tagline: "Pour l’établissement et son équipe.",
     price: { monthly: site.pricing.school, yearly: site.pricing.schoolYearly },
     features: [
-      "Tout l'abonnement enseignant",
+      "Tout l’abonnement enseignant",
       "Jusqu'à 10 comptes enseignants",
       "1 livret sur mesure par mois",
       "Une réunion pédagogique par an",
-      "Facture au nom de l'établissement",
+      "Facture au nom de l’établissement",
     ],
     cta: { label: "Demander un devis", href: "/ecoles" },
     featured: true,
@@ -115,7 +115,7 @@ export function Plans({
               <p
                 className={cn(
                   "mt-1.5 text-[0.75rem]",
-                  plan.featured ? "text-saffron" : "text-saffron-2",
+                  plan.featured ? "text-saffron" : "text-ochre",
                 )}
               >
                 Deux mois offerts

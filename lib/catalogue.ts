@@ -96,5 +96,5 @@ export function resourceHref(resource: Pick<Resource, "kind" | "slug">) {
 export function priceLabel(resource: Pick<Resource, "free" | "price">) {
   if (resource.free) return "Gratuit";
   if (typeof resource.price === "number") return `${resource.price} DH`;
-  return "Inclus dans l'abonnement";
+  return "Inclus dans l’abonnement";
 }

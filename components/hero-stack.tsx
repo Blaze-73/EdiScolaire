@@ -15,16 +15,16 @@ export function HeroStack() {
   const layers = [
     {
       resource: items[1],
-      className: "absolute start-0 top-[15%] z-10 w-[52%]",
-      rotate: -7,
-      from: { x: -12, y: 18, rotate: -12 },
+      className: "absolute start-[-3%] top-[16%] z-10 w-[48%]",
+      rotate: -8,
+      from: { x: -12, y: 18, rotate: -13 },
       delay: 0.18,
     },
     {
       resource: items[2],
-      className: "absolute end-0 top-[7%] z-10 w-[52%]",
-      rotate: 6,
-      from: { x: 12, y: 18, rotate: 11 },
+      className: "absolute end-[-3%] top-[8%] z-10 w-[48%]",
+      rotate: 7,
+      from: { x: 12, y: 18, rotate: 12 },
       delay: 0.26,
     },
   ];

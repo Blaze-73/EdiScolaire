@@ -9,13 +9,16 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { BookCover } from "@/components/book-cover";
+import { JsonLd } from "@/components/json-ld";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cycles, kinds, matieres } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
-import { formatDate, priceLabel, related } from "@/lib/catalogue";
+import { formatDate, priceLabel, related, resourceHref } from "@/lib/catalogue";
+import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
+import { titleText } from "@/lib/utils";
 
 export function ResourceDetail({
   resource,
@@ -36,8 +39,18 @@ export function ResourceDetail({
 
   return (
     <main id="contenu">
+      <JsonLd
+        data={[
+          resourceJsonLd(resource),
+          breadcrumbJsonLd([
+            { name: "Accueil", path: "/" },
+            { name: backLabel, path: backHref },
+            { name: resource.title, path: resourceHref(resource) },
+          ]),
+        ]}
+      />
       <div className="shell pt-6">
-        <nav aria-label="Fil d'Ariane" className="text-[0.78rem] text-ink-3">
+        <nav aria-label="Fil d’Ariane" className="text-[0.78rem] text-ink-3">
           <Link href="/" className="hover:text-ink">
             Accueil
           </Link>
@@ -80,7 +93,7 @@ export function ResourceDetail({
               </span>
             </div>
 
-            <h1 className="mt-6 text-h1 text-ink">{resource.title}</h1>
+            <h1 className="mt-6 text-h1 text-ink">{titleText(resource.title)}</h1>
             <p className="mt-5 max-w-2xl text-lead text-ink-2">{resource.summary}</p>
 
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
@@ -142,7 +155,7 @@ export function ResourceDetail({
                   href="/abonnement"
                   className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
                 >
-                  Voir l&apos;abonnement
+                  Voir l’abonnement
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               ) : null}
@@ -156,7 +169,7 @@ export function ResourceDetail({
           <div className="shell grid gap-12 py-14 md:grid-cols-12 md:py-20">
             {resource.objectifs ? (
               <div className="md:col-span-5">
-                <h2 className="text-h3 text-ink">Objectifs d&apos;apprentissage</h2>
+                <h2 className="text-h3 text-ink">Objectifs d’apprentissage</h2>
                 <ul className="mt-5 space-y-3">
                   {resource.objectifs.map((objectif) => (
                     <li key={objectif} className="flex items-start gap-3 text-[0.9rem] text-ink-2">
@@ -207,7 +220,7 @@ export function ResourceDetail({
           <div className="flex items-start gap-3">
             <FileText className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
             <p className="text-[0.85rem] text-ink-2">
-              Fichiers PDF haute définition, pensés pour l&apos;impression noir et blanc.
+              Fichiers PDF haute définition, pensés pour l’impression noir et blanc.
             </p>
           </div>
         </div>

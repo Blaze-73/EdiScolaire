@@ -52,7 +52,7 @@ export default function AbonnementPage() {
       <PageHeader
         eyebrow="Abonnement"
         title="Un abonnement, toutes les ressources."
-        lead="Pas de crédits, pas de compteur : l'accès complet à la bibliothèque, aux nouveautés et à l'accompagnement. Sans engagement."
+        lead="Pas de crédits, pas de compteur : l’accès complet à la bibliothèque, aux nouveautés et à l’accompagnement. Sans engagement."
       />
 
       <section className="shell py-14 md:py-20">
@@ -60,7 +60,7 @@ export default function AbonnementPage() {
           <PlansSwitch />
         </Reveal>
         <p className="mt-8 text-center text-[0.78rem] text-ink-3">
-          Tarifs de lancement, susceptibles d&apos;évoluer. Paiement par virement, espèces à{" "}
+          Tarifs de lancement, susceptibles d’évoluer. Paiement par virement, espèces à{" "}
           {site.city} ou carte bancaire.
         </p>
       </section>
@@ -71,7 +71,7 @@ export default function AbonnementPage() {
             <SectionHeading
               eyebrow="Comparer"
               title="Ce que chaque offre couvre."
-              lead="Les deux offres donnent accès aux mêmes ressources. L'offre école ajoute des comptes, du sur mesure et un accompagnement d'équipe."
+              lead="Les deux offres donnent accès aux mêmes ressources. L’offre école ajoute des comptes, du sur mesure et un accompagnement d’équipe."
             />
           </Reveal>
 
@@ -145,7 +145,7 @@ export default function AbonnementPage() {
               <Eyebrow>Ce qui est inclus</Eyebrow>
               <h2 className="mt-4 text-h2">Tout, vraiment tout.</h2>
               <p className="mt-4 text-[0.92rem] leading-relaxed text-ink-2">
-                L&apos;abonnement n&apos;est pas un échantillon. C&apos;est la bibliothèque
+                L’abonnement n’est pas un échantillon. C’est la bibliothèque
                 entière, mise à jour en continu.
               </p>
             </Reveal>
@@ -171,7 +171,7 @@ export default function AbonnementPage() {
       <section className="border-t border-line py-16 md:py-20">
         <div className="shell grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <h2 className="text-h2">Questions sur l&apos;abonnement.</h2>
+            <h2 className="text-h2">Questions sur l’abonnement.</h2>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <FaqList items={[faq[1], faq[2], faq[5], faq[6]]} />

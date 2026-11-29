@@ -49,7 +49,7 @@ export default async function FormationPage({
               Formez toute votre équipe, pas seulement un enseignant.
             </p>
             <p className="mt-2 max-w-lg text-[0.9rem] text-paper/65">
-              L&apos;abonnement école inclut les formations et une réunion pédagogique annuelle.
+              L’abonnement école inclut les formations et une réunion pédagogique annuelle.
             </p>
           </div>
           <ButtonLink href="/ecoles" variant="light" size="lg" className="shrink-0">

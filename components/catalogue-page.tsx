@@ -62,8 +62,8 @@ export function CataloguePage({
               Rien ici pour ce filtre, pour le moment.
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
-              Nous publions de nouveaux supports chaque mois. Dites-nous ce qu&apos;il vous
-              manque : c&apos;est peut-être le prochain.
+              Nous publions de nouveaux supports chaque mois. Dites-nous ce qu’il vous
+              manque : c’est peut-être le prochain.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <ButtonLink href={basePath} variant="outline">

@@ -11,7 +11,7 @@ export function PlansSwitch() {
     <div>
       <div
         role="group"
-        aria-label="Périodicité de l'abonnement"
+        aria-label="Périodicité de l’abonnement"
         className="mx-auto mb-10 flex w-fit items-center gap-1 rounded-full border border-line bg-paper p-1"
       >
         <button

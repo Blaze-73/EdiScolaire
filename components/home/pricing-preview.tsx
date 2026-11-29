@@ -11,7 +11,7 @@ export function PricingPreview() {
             align="center"
             eyebrow="Abonnement"
             title={<span id="tarifs-titre">Un tarif simple, par mois.</span>}
-            lead="L'abonnement ouvre l'accès à l'ensemble des ressources, aux nouveautés et à l'accompagnement. Pour un enseignant comme pour un établissement."
+            lead="L’abonnement ouvre l’accès à l’ensemble des ressources, aux nouveautés et à l’accompagnement. Pour un enseignant comme pour un établissement."
           />
         </Reveal>
 

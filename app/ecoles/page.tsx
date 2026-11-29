@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pour les écoles — abonnement établissement",
   description:
-    "Équipez votre établissement : accès pour l'équipe enseignante, supports homogènes, formation et accompagnement pédagogique. 500 DH/mois, devis sur demande.",
+    "Équipez votre établissement : accès pour l’équipe enseignante, supports homogènes, formation et accompagnement pédagogique. 500 DH/mois, devis sur demande.",
   alternates: { canonical: "/ecoles" },
 };
 
@@ -39,7 +39,7 @@ const steps = [
   },
   {
     title: "La mise en route",
-    text: "Ouverture des comptes, présentation à l'équipe, premiers supports disponibles la semaine suivante.",
+    text: "Ouverture des comptes, présentation à l’équipe, premiers supports disponibles la semaine suivante.",
   },
 ];
 
@@ -48,7 +48,7 @@ const included = [
   "Jusqu'à 10 comptes enseignants",
   "1 livret sur mesure par mois",
   "Une réunion pédagogique par an",
-  "Facture au nom de l'établissement",
+  "Facture au nom de l’établissement",
   "Assistance par WhatsApp et par téléphone",
 ];
 
@@ -58,7 +58,7 @@ export default function EcolesPage() {
       <PageHeader
         eyebrow="Écoles"
         title="Équipez votre établissement, pas seulement vos enseignants."
-        lead="Un dispositif unique, partagé par toute l'équipe : les mêmes supports, les mêmes exigences, et un accompagnement qui tient compte de votre réalité."
+        lead="Un dispositif unique, partagé par toute l’équipe : les mêmes supports, les mêmes exigences, et un accompagnement qui tient compte de votre réalité."
       />
 
       <section className="py-16 md:py-20">
@@ -68,7 +68,7 @@ export default function EcolesPage() {
               <div className="border-t border-line pt-6">
                 <span
                   aria-hidden="true"
-                  className="font-display text-[1.6rem] leading-none text-saffron-3"
+                  className="font-display text-[1.6rem] leading-none text-ochre/80"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -89,7 +89,7 @@ export default function EcolesPage() {
                 {site.pricing.school} DH <span className="text-ink-3">/ mois</span>
               </h2>
               <p className="mt-4 max-w-md text-[0.92rem] leading-relaxed text-ink-2">
-                Un tarif unique pour l&apos;établissement, quel que soit le nombre de classes.
+                Un tarif unique pour l’établissement, quel que soit le nombre de classes.
                 Le nombre de comptes et le périmètre sont ajustés ensemble.
               </p>
 
@@ -123,7 +123,7 @@ export default function EcolesPage() {
                 intent="devis établissement"
                 submitLabel="Demander un devis"
                 fields={[
-                  { name: "etablissement", label: "Établissement", required: true, span: 2, placeholder: "Nom de l'école ou du groupe scolaire" },
+                  { name: "etablissement", label: "Établissement", required: true, span: 2, placeholder: "Nom de l’école ou du groupe scolaire" },
                   { name: "ville", label: "Ville", required: true },
                   { name: "nom", label: "Votre nom", required: true },
                   {
@@ -137,7 +137,7 @@ export default function EcolesPage() {
                   { name: "email", label: "E-mail", type: "email", placeholder: "nom@etablissement.ma" },
                   {
                     name: "enseignants",
-                    label: "Nombre d'enseignants",
+                    label: "Nombre d’enseignants",
                     type: "select",
                     options: ["1 – 5", "6 – 10", "11 – 20", "Plus de 20"],
                   },

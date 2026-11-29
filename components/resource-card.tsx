@@ -4,7 +4,7 @@ import { BookCover } from "@/components/book-cover";
 import { cycles, kinds } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
 import { priceLabel, resourceHref } from "@/lib/catalogue";
-import { cn } from "@/lib/utils";
+import { cn, titleText } from "@/lib/utils";
 
 export function ResourceCard({
   resource,
@@ -37,7 +37,7 @@ export function ResourceCard({
         </div>
 
         <h3 className="mt-2 font-display text-[1.06rem] leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
-          {resource.title}
+          {titleText(resource.title)}
         </h3>
 
         <p className="mt-1.5 line-clamp-2 text-[0.85rem] leading-relaxed text-ink-2">

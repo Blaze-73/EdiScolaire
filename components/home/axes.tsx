@@ -6,7 +6,7 @@ const axes = [
   {
     number: "01",
     title: "Enrichissement du dispositif didactique",
-    text: "Mettre à la disposition de l'enseignant(e) des supports et des outils didactiques ciblés, adaptés à ses besoins et à ses pratiques de classe.",
+    text: "Mettre à la disposition de l’enseignant(e) des supports et des outils didactiques ciblés, adaptés à ses besoins et à ses pratiques de classe.",
     items: [
       "Livrets de soutien par cycle et par matière",
       "Fiches méthode, évaluations et corrigés",
@@ -16,11 +16,11 @@ const axes = [
   {
     number: "02",
     title: "Accompagnement pédagogique et formation",
-    text: "Proposer des documents et des ressources de formation ciblés pour développer, renforcer et enrichir les compétences pédagogiques de l'enseignant(e).",
+    text: "Proposer des documents et des ressources de formation ciblés pour développer, renforcer et enrichir les compétences pédagogiques de l’enseignant(e).",
     items: [
       "Parcours de formation courts, applicables le lundi matin",
-      "Grilles d'évaluation et outils de suivi",
-      "Accompagnement de l'équipe pédagogique sur demande",
+      "Grilles d’évaluation et outils de suivi",
+      "Accompagnement de l’équipe pédagogique sur demande",
     ],
   },
 ];
@@ -38,7 +38,7 @@ export function Axes() {
                 <span className="italic">votre classe</span>.
               </>
             }
-            lead="Nous n'ajoutons pas une charge de travail. Nous retirons une partie de la préparation, pour vous laisser l'essentiel : enseigner."
+            lead="Nous n’ajoutons pas une charge de travail. Nous retirons une partie de la préparation, pour vous laisser l’essentiel : enseigner."
           />
         </Reveal>
 
@@ -57,7 +57,7 @@ export function Axes() {
               <div className="flex items-start gap-5">
                 <span
                   aria-hidden="true"
-                  className="font-display text-[2.6rem] leading-none font-medium tracking-[-0.04em] text-saffron-3"
+                  className="font-display text-[2.6rem] leading-none font-medium tracking-[-0.04em] text-ochre/80"
                 >
                   {axis.number}
                 </span>

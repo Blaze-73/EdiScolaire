@@ -18,7 +18,7 @@ export default function FaqPage() {
       <PageHeader
         eyebrow="FAQ"
         title="Les réponses, sans détour."
-        lead="Si votre question n'est pas ici, écrivez-nous : nous répondons personnellement, sous 24 h ouvrées."
+        lead="Si votre question n’est pas ici, écrivez-nous : nous répondons personnellement, sous 24 h ouvrées."
       />
 
       <section className="shell py-14 md:py-20">
