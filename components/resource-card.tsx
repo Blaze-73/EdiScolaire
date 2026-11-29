@@ -30,10 +30,10 @@ export function ResourceCard({
           ) : null}
         </div>
 
-        <div className="mt-4 flex items-center gap-2 text-micro uppercase text-ink-3">
-          <span>{kind}</span>
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-micro uppercase text-ink-3">
+          <span className="min-w-0">{kind}</span>
           <span aria-hidden="true">·</span>
-          <span>{cycle}</span>
+          <span className="min-w-0">{cycle}</span>
         </div>
 
         <h3 className="mt-2 font-display text-[1.06rem] leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
