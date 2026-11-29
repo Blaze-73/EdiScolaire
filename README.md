@@ -2,13 +2,13 @@
 
 **Partenaire de l'enseignant(e) et de l'école.**
 
-Plateforme d'accompagnement pédagogique : livrets de soutien scolaire, fiches, cours
-(découverte et conceptualisation) et formations, pour le préscolaire, le primaire,
-le collège et le lycée.
+Structure pédagogique basée à Asilah : livrets de soutien scolaire, documents
+d'exploitation, fiches de leçons et formations — **exclusivement en français**, du
+préscolaire au lycée.
 
 > Site vitrine + catalogue, en français, prêt à recevoir les PDF réels.
 > Le parcours de commande passe volontairement par WhatsApp / e-mail (phase de lancement) :
-> aucun paiement en ligne n'est encore branché.
+> aucun paiement en ligne, aucun compte utilisateur pour l'instant.
 
 ## Stack
 
@@ -30,14 +30,15 @@ npm run build    # build de production
 ```
 app/
   page.tsx                 accueil
-  librairie/               catalogue + fiche produit (achat à l'unité)
-  fiches/                  extraits gratuits
-  cours/                   séquences de découverte et conceptualisation
-  formation/               formations enseignants
+  librairie/               livrets de soutien scolaire (achat à l'unité)
+  cours/                   documents d'exploitation
+  fiches/                  fiches de leçons, posters et cartes (extraits gratuits)
+  formation/               programme de formation (2 parcours, 14 modules)
+  conseil/                 conseil & accompagnement pédagogique
   abonnement/              tarifs + comparatif
   ecoles/                  offre établissement + devis
   demande/                 commande sur mesure
-  notre-approche/ a-propos/ faq/ contact/ connexion/
+  notre-approche/ a-propos/ faq/ contact/
   cgv/ mentions-legales/ confidentialite/
   sitemap.ts robots.ts manifest.ts opengraph-image.tsx
 components/
@@ -46,8 +47,8 @@ components/
   forms/                   formulaire de contact / devis (WhatsApp)
   navbar.tsx footer.tsx hero.tsx book-cover.tsx resource-card.tsx
 content/
-  resources.ts             catalogue (25 entrées de démonstration)
-  taxonomy.ts              cycles, matières, types
+  resources.ts             catalogue (démonstration, à remplacer par les PDF réels)
+  taxonomy.ts              cycles, domaines du français, pôles
   faq.ts
 lib/
   site.ts                  coordonnées, navigation, tarifs
@@ -55,16 +56,29 @@ lib/
   seo.ts                   JSON-LD
 ```
 
+## Le contenu suit le document de cadrage
+
+Les textes de positionnement viennent du document **« NOM SITE »** fourni par le client :
+
+- « Le parascolaire : au cœur de notre mission »
+- « Nous sommes à vos côtés. Nous sommes à votre écoute. »
+- Les deux axes : enrichissement du dispositif didactique · accompagnement
+  pédagogique et formation.
+- Les quatre pôles (fiches de leçons · documents d'exploitation · librairie ·
+  formation) et le cinquième espace (conseil & accompagnement).
+- Le programme de formation : parcours 1 « Accompagner l'enfant » (9 modules),
+  parcours 2 « Animer la leçon » (5 modules).
+
 ## À personnaliser avant mise en ligne
 
-1. **Numéro de téléphone** — `lib/site.ts` → `phone`, `phoneHref`, `whatsapp`.
-   La valeur actuelle (`+212 6 XX XX XX XX`) est un **placeholder**.
-2. **Domaine** — `lib/site.ts` → `url` (utilisé par le sitemap, les OG et les canoniques).
-3. **Tarifs** — `lib/site.ts` → `pricing` (150 DH enseignant / 500 DH école, mensuel).
-4. **Catalogue** — remplacer `content/resources.ts` par les vrais titres et métadonnées
+1. **Domaine** — `lib/site.ts` → `url` (utilisé par le sitemap, les OG et les canoniques).
+2. **Tarifs** — `lib/site.ts` → `pricing` (150 DH enseignant / 500 DH école, mensuel).
+3. **Catalogue** — remplacer `content/resources.ts` par les vrais titres et métadonnées
    quand les PDF arrivent ; ajouter `file` (URL Supabase) le moment venu.
-5. **Pages légales** — `app/cgv`, `app/mentions-legales`, `app/confidentialite`
+4. **Pages légales** — `app/cgv`, `app/mentions-legales`, `app/confidentialite`
    sont des modèles à faire relire avant publication.
+
+Coordonnées actuelles : `+212 621 01 09 78` · Asilah, Maroc (`lib/site.ts`).
 
 ## Accessibilité & SEO
 
@@ -75,11 +89,11 @@ lib/
   `robots.txt`, JSON-LD (`EducationalOrganization`, `WebSite`, `Product`,
   `LearningResource`, `BreadcrumbList`).
 
-## Prochaines étapes (fullstack)
+## Prochaines étapes (fullstack, plus tard)
 
 1. Supabase : `profiles`, `schools`, `resources`, `orders`, `subscriptions`,
    `entitlements`, `requests`, `downloads_log` + RLS.
-2. Auth enseignant / école, comptes multiples par établissement.
+2. Auth enseignant / école, plusieurs enseignants par établissement.
 3. Stockage privé + URLs signées + filigrane nominatif sur les PDF.
 4. Paiement (CMI / Stripe) et facturation ; en attendant : virement + activation manuelle.
 5. Espace membre réel (bibliothèque, téléchargements, demandes, factures) et back-office.
