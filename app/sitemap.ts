@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/fiches", priority: 0.9, frequency: "weekly" },
     { path: "/cours", priority: 0.9, frequency: "weekly" },
     { path: "/formation", priority: 0.8, frequency: "weekly" },
+    { path: "/conseil", priority: 0.8, frequency: "monthly" },
     { path: "/abonnement", priority: 0.9, frequency: "monthly" },
     { path: "/ecoles", priority: 0.8, frequency: "monthly" },
     { path: "/notre-approche", priority: 0.7, frequency: "monthly" },
