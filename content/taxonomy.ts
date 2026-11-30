@@ -6,7 +6,7 @@ export const cycles: CycleInfo[] = [
     label: "Préscolaire",
     ages: "3 – 5 ans",
     description:
-      "Langage, graphisme, conscience phonologique : des supports qui installent le goût d'apprendre et préparent l'entrée au primaire.",
+      "Langage, graphisme, conscience phonologique : des supports qui installent le goût d’apprendre et préparent l’entrée au primaire.",
   },
   {
     id: "primaire",
@@ -20,14 +20,14 @@ export const cycles: CycleInfo[] = [
     label: "Collège",
     ages: "12 – 15 ans",
     description:
-      "Compréhension, production d'écrit, méthode : des livrets qui préparent aux exigences du lycée.",
+      "Compréhension, production d’écrit, méthode : des livrets qui préparent aux exigences du lycée.",
   },
   {
     id: "lycee",
     label: "Lycée",
     ages: "16 – 18 ans",
     description:
-      "Analyse littéraire, dissertation, commentaire : des supports ciblés pour réussir l'examen du baccalauréat.",
+      "Analyse littéraire, dissertation, commentaire : des supports ciblés pour réussir l’examen du baccalauréat.",
   },
 ];
 
@@ -47,38 +47,56 @@ export const kinds: Record<ResourceKind, { label: string; plural: string; href: 
   formation: { label: "Formation", plural: "Formations", href: "/formation" },
 };
 
-/** Les quatre pôles de ressources + le conseil, tels que présentés par EdiScolaire. */
+export type PillId = "prescolaire" | "primaire" | "college" | "lycee";
+
+/**
+ * Les cinq pôles, dans l’ordre de la plaquette « NOM SITE ».
+ * Textes et intitulés repris de la plaquette ; couleurs et icônes également.
+ */
 export const poles = [
   {
-    id: "fiches",
-    href: "/fiches",
-    label: "Fiches de leçons",
+    id: "librairie",
+    href: "/librairie",
+    label: "Librairie",
+    accent: "librairie",
     description:
-      "Fiches de leçons, posters éducatifs et cartes à exploiter en leçon ou en séance de consolidation.",
-    cycles: "Préscolaire · Primaire · Collège",
+      "Des livrets de soutien scolaire, exploitables en classe comme à la maison, en travail collectif.",
+    pills: ["prescolaire", "primaire", "college"],
   },
   {
     id: "cours",
     href: "/cours",
     label: "Documents d’exploitation",
+    accent: "documents",
     description:
       "Des supports variés pour les activités d’entraînement et les projets, exploitables en classe comme à la maison.",
-    cycles: "Préscolaire → Lycée",
+    pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
-    id: "librairie",
-    href: "/librairie",
-    label: "Librairie",
+    id: "fiches",
+    href: "/fiches",
+    label: "Fiches de leçons",
+    accent: "fiches",
     description:
-      "Des livrets de soutien scolaire, exploitables en classe comme à la maison, en travail collectif ou individuel.",
-    cycles: "Préscolaire · Primaire · Collège",
+      "Fiches de leçons, posters éducatifs et cartes à exploiter en leçon ou en séance de consolidation.",
+    pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
     id: "formation",
     href: "/formation",
     label: "Formation",
+    accent: "formation",
     description:
-      "Des leçons pour actualiser, consolider et enrichir vos connaissances théoriques et pratiques. Exploitables individuellement ou utilisables comme supports de formation en groupe.",
-    cycles: "Préscolaire · Primaire · Collège",
+      "Des leçons pour actualiser, consolider et enrichir vos connaissances théoriques et pratiques — exploitables individuellement ou comme supports de formation en groupe.",
+    pills: ["prescolaire", "primaire", "college"],
+  },
+  {
+    id: "conseil",
+    href: "/conseil",
+    label: "Conseil & accompagnement",
+    accent: "conseil",
+    description:
+      "Un espace dédié à l’évaluation de vos travaux, aux conseils personnalisés et à l’accompagnement pédagogique.",
+    pills: ["prescolaire", "primaire", "college"],
   },
 ] as const;
