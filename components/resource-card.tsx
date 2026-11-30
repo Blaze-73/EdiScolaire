@@ -44,7 +44,7 @@ export function ResourceCard({
           {resource.summary}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-3 text-[0.8rem]">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem]">
           <span className="font-medium text-ink">{priceLabel(resource)}</span>
           <span className="inline-flex items-center gap-1.5 text-ink-2 transition-colors group-hover:text-ink">
             {resource.free ? "Télécharger" : "Découvrir"}
