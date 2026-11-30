@@ -53,7 +53,7 @@ export function Navbar() {
       )}
     >
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
-        <Logo />
+        <Logo size="lg" />
 
         <nav aria-label="Navigation principale" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -94,6 +94,14 @@ export function Navbar() {
             <span className="sr-only">Appeler EdiScolaire au </span>
             {site.phone}
           </a>
+
+          <Link
+            href="/abonnement"
+            className="group hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage min-[381px]:inline-flex md:hidden"
+          >
+            S’abonner
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
 
           <Link
             href="/abonnement"

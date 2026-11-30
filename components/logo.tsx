@@ -26,25 +26,40 @@ export function Logo({
   href = "/",
   showWordmark = true,
   inverted = false,
+  size = "default",
 }: {
   className?: string;
   href?: string;
   showWordmark?: boolean;
   inverted?: boolean;
+  size?: "default" | "lg";
 }) {
+  const large = size === "lg";
+
   return (
     <Link
       href={href}
       aria-label="EdiScolaire — accueil"
       className={cn(
         "group inline-flex items-center gap-2.5 transition-opacity hover:opacity-85",
+        large && "gap-2.5 sm:gap-3",
         inverted ? "text-paper" : "text-ink",
         className,
       )}
     >
-      <LogoMark className="h-8 w-8 shrink-0 transition-transform duration-500 ease-out-quart group-hover:-rotate-3" />
+      <LogoMark
+        className={cn(
+          "shrink-0 transition-transform duration-500 ease-out-quart group-hover:-rotate-3",
+          large ? "h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10" : "h-8 w-8",
+        )}
+      />
       {showWordmark ? (
-        <span className="font-display text-[1.32rem] leading-none font-semibold tracking-[-0.035em]">
+        <span
+          className={cn(
+            "font-display leading-none font-semibold tracking-[-0.035em]",
+            large ? "text-[1.32rem] sm:text-[1.5rem] md:text-[1.65rem]" : "text-[1.32rem]",
+          )}
+        >
           EdiScolaire<span className="text-saffron-2">.</span>
         </span>
       ) : null}
