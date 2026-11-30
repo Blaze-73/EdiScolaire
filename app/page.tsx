@@ -1,8 +1,8 @@
+import { Abonnement } from "@/components/home/abonnement";
 import { Axes } from "@/components/home/axes";
 import { CataloguePreview } from "@/components/home/catalogue-preview";
 import { CtaBand } from "@/components/home/cta-band";
 import { FaqSection } from "@/components/home/faq-section";
-import { Parascolaire } from "@/components/home/parascolaire";
 import { Poles } from "@/components/home/poles";
 import { PricingPreview } from "@/components/home/pricing-preview";
 import { SurMesure } from "@/components/home/sur-mesure";
@@ -17,7 +17,7 @@ export default function HomePage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <Hero />
       <CycleStrip />
-      <Parascolaire />
+      <Abonnement />
       <Poles />
       <Axes />
       <CataloguePreview />
