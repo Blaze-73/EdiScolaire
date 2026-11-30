@@ -44,13 +44,13 @@ export default function ConfidentialitePage() {
         {
           heading: "5. Destinataires",
           body: [
-            "Vos données ne sont ni vendues ni louées. Elles peuvent être traitées par nos prestataires techniques (hébergement, envoi d’e-mails, paiement) dans la limite de leurs missions.",
+            "Vos données ne sont ni vendues ni louées. Elles peuvent être traitées par nos prestataires techniques (hébergement, envoi d’e-mails) dans la limite de leurs missions.",
           ],
         },
         {
           heading: "6. Cookies",
           body: [
-            "Le site n’utilise pas de cookies publicitaires. Seuls des cookies techniques nécessaires au fonctionnement de l’espace personnel peuvent être déposés. Une mesure d’audience anonymisée peut être utilisée pour améliorer le site.",
+            "Le site n’utilise pas de cookies publicitaires. Seuls des cookies techniques nécessaires à son fonctionnement peuvent être déposés. Une mesure d’audience anonymisée peut être utilisée pour améliorer le site.",
           ],
         },
         {
@@ -63,7 +63,7 @@ export default function ConfidentialitePage() {
         {
           heading: "8. Sécurité",
           body: [
-            "Les accès sont protégés par authentification, les fichiers sont stockés sur des espaces privés et les liens de téléchargement sont temporaires et nominatifs.",
+            "Les fichiers sont transmis par des canaux privés et ne sont jamais exposés publiquement. Les échanges sont conservés le temps strictement nécessaire au traitement de la demande.",
           ],
         },
       ]}

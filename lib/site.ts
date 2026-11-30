@@ -4,7 +4,7 @@ export const site = {
   tagline: "Partenaire de l’enseignant(e) et de l’école",
   signature: "Nous sommes à vos côtés. Nous sommes à votre écoute.",
   description:
-    "EdiScolaire accompagne les enseignants et les écoles dans leur engagement pour la réussite des apprentissages : livrets de soutien scolaire, documents d’exploitation, fiches de leçons et formations, en français, du préscolaire au lycée.",
+    "Livrets de soutien, fiches de leçons, documents d’exploitation et formations en français, pour les enseignants et les écoles, à Asilah comme partout au Maroc.",
   url: "https://ediscolaire.ma",
   locale: "fr_MA",
   city: "Asilah",
@@ -16,7 +16,7 @@ export const site = {
   phoneHref: "tel:+212621010978",
   whatsapp: "212621010978",
   email: "contact@ediscolaire.ma",
-  hours: "Lun – Sam · 9h00 – 18h00",
+  hours: "Lun. – Sam. · 9\u00A0h\u00A000 – 18\u00A0h\u00A000",
   pricing: {
     currency: "DH",
     teacher: 150,

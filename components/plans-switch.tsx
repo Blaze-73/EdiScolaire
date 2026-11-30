@@ -41,7 +41,7 @@ export function PlansSwitch() {
               period === "yearly" ? "bg-saffron text-ink" : "bg-saffron-3 text-ink",
             )}
           >
-            −17 %
+            −17{"\u00A0"}%
           </span>
         </button>
       </div>

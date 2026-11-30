@@ -18,16 +18,16 @@ export default function CgvPage() {
         {
           heading: "1. Objet",
           body: [
-            "Les présentes conditions régissent la vente de contenus pédagogiques numériques (livrets, fiches, séquences, formations) et la souscription aux abonnements proposés par EdiScolaire.",
+            "Les présentes conditions régissent la vente de contenus pédagogiques numériques (livrets, fiches, documents d’exploitation, formations) et la souscription aux abonnements proposés par EdiScolaire.",
             "Toute commande implique l’acceptation sans réserve des présentes conditions.",
           ],
         },
         {
           heading: "2. Offres et prix",
           body: [
-            `L’abonnement enseignant est proposé à ${site.pricing.teacher} DH par mois et l’abonnement école à ${site.pricing.school} DH par mois, au tarif de lancement en vigueur.`,
+            `L’abonnement enseignant est proposé à ${site.pricing.teacher}\u00A0DH par mois et l’abonnement école à ${site.pricing.school}\u00A0DH par mois, au tarif de lancement en vigueur.`,
             "Les livrets peuvent également être achetés à l’unité, au prix indiqué sur leur fiche.",
-            "Les prix sont exprimés en dirhams marocains. EdiScolaire se réserve le droit de modifier ses tarifs, les abonnements en cours restant au prix souscrit jusqu'à leur prochaine échéance.",
+            "Les prix sont exprimés en dirhams marocains. EdiScolaire se réserve le droit de modifier ses tarifs, les abonnements en cours restant au prix souscrit jusqu’à leur prochaine échéance.",
           ],
         },
         {
@@ -39,14 +39,14 @@ export default function CgvPage() {
         {
           heading: "4. Paiement",
           body: [
-            "Les moyens de paiement acceptés sont le virement bancaire, le paiement en espèces auprès de nos bureaux et, lorsque disponible, le paiement par carte bancaire.",
+            "Les moyens de paiement acceptés sont le virement bancaire et le paiement en espèces auprès de nos bureaux. Une facture est remise sur demande.",
             "Les abonnements écoles font l’objet d’une facture établie au nom de l’établissement.",
           ],
         },
         {
           heading: "5. Livraison des contenus numériques",
           body: [
-            "Les contenus sont fournis au format PDF. Ils sont accessibles depuis l’espace personnel de l’abonné ou envoyés par WhatsApp ou par e-mail dans un délai de 24 heures ouvrées après confirmation du paiement.",
+            "Les contenus sont fournis au format PDF. Ils sont envoyés par WhatsApp ou par e-mail dans un délai de 24 heures ouvrées après confirmation du règlement.",
             "Aucun support physique n’est expédié.",
           ],
         },

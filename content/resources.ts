@@ -23,14 +23,14 @@ export const resources: Resource[] = [
     publishedAt: "2026-09-12",
     objectifs: [
       "Lire à voix haute avec une prosodie correcte",
-      "Repérer les informations explicites d'un texte court",
-      "Justifier une réponse en s'appuyant sur le texte",
+      "Repérer les informations explicites d’un texte court",
+      "Justifier une réponse en s’appuyant sur le texte",
     ],
     sommaire: [
       "Évaluation diagnostique",
       "8 séances de fluence (30 à 60 mots/minute)",
       "Textes narratifs et documentaires",
-      "Grilles d'observation pour l'enseignant",
+      "Grilles d’observation pour l’enseignant",
       "Corrigés détachables",
     ],
   },
@@ -49,7 +49,7 @@ export const resources: Resource[] = [
     tone: "sage",
     publishedAt: "2026-09-18",
     objectifs: [
-      "Atteindre 90 mots par minute en fin d'année",
+      "Atteindre 90 mots par minute en fin d’année",
       "Respecter la ponctuation et les groupes de souffle",
       "Comprendre un texte lu à voix haute",
     ],
@@ -62,7 +62,7 @@ export const resources: Resource[] = [
     domaine: "langue",
     niveau: "CM1",
     summary:
-      "Un parcours en 6 séquences pour stabiliser le présent, l'imparfait et le futur, avec des exercices de transfert en production d'écrit.",
+      "Un parcours en 6 séquences pour stabiliser le présent, l’imparfait et le futur, avec des exercices de transfert en production d’écrit.",
     pages: 44,
     price: 30,
     tone: "saffron",
@@ -76,7 +76,7 @@ export const resources: Resource[] = [
     domaine: "langue",
     niveau: "CM2",
     summary:
-      "Accord du verbe, du nom, de l'adjectif : un livret de remédiation construit autour des erreurs les plus fréquentes.",
+      "Accord du verbe, du nom, de l’adjectif : un livret de remédiation construit autour des erreurs les plus fréquentes.",
     pages: 46,
     price: 30,
     tone: "ink",
@@ -90,7 +90,7 @@ export const resources: Resource[] = [
     domaine: "ecriture",
     niveau: "6e",
     summary:
-      "De l'idée au texte final : plans guidés, banques de mots, grilles de relecture et exemples annotés pour débloquer l'écriture.",
+      "De l’idée au texte final : plans guidés, banques de mots, grilles de relecture et exemples annotés pour débloquer l’écriture.",
     pages: 52,
     price: 35,
     featured: true,
@@ -124,7 +124,7 @@ export const resources: Resource[] = [
     domaine: "ecriture",
     niveau: "3e année collège",
     summary:
-      "Préparer l'épreuve de production écrite : construire un plan, enrichir le lexique, réviser sa copie avec une grille critériée.",
+      "Préparer l’épreuve de production écrite : construire un plan, enrichir le lexique, réviser sa copie avec une grille critériée.",
     pages: 56,
     price: 40,
     tone: "clay",
@@ -150,10 +150,10 @@ export const resources: Resource[] = [
       "Organiser un commentaire en deux ou trois axes",
     ],
     sommaire: [
-      "Ce que l'examinateur attend",
-      "Grille d'analyse réutilisable",
+      "Ce que l’examinateur attend",
+      "Grille d’analyse réutilisable",
       "6 textes analysés pas à pas",
-      "Sujets d'entraînement corrigés",
+      "Sujets d’entraînement corrigés",
     ],
   },
   {
@@ -164,7 +164,7 @@ export const resources: Resource[] = [
     domaine: "ecriture",
     niveau: "1re année Bac",
     summary:
-      "Les deux épreuves d'écriture traitées en parallèle : méthode, sujets guidés et copies annotées.",
+      "Les deux épreuves d’écriture traitées en parallèle : méthode, sujets guidés et copies annotées.",
     pages: 72,
     price: 45,
     tone: "sage",
@@ -178,14 +178,14 @@ export const resources: Resource[] = [
     domaine: "lecture",
     niveau: "Grande section",
     summary:
-      "Un cahier de 36 planches pour travailler le geste, le sens du tracé et la conscience phonologique avant l'entrée au primaire.",
+      "Un cahier de 36 planches pour travailler le geste, le sens du tracé et la conscience phonologique avant l’entrée au primaire.",
     pages: 36,
     price: 25,
     tone: "saffron",
     publishedAt: "2026-09-05",
   },
 
-  // ── Cours : documents d'exploitation (entraînement, projets, ateliers) ─────
+  // ── Cours : documents d’exploitation (entraînement, projets, ateliers) ─────
   {
     slug: "entrainement-la-phrase-cp",
     title: "Entraînement : la phrase · CP",
@@ -315,7 +315,7 @@ export const resources: Resource[] = [
     domaine: "ecriture",
     niveau: "1re – 2e Bac",
     summary:
-      "De l'analyse du sujet à la conclusion : la fiche que les élèves gardent jusqu'à l'examen.",
+      "De l’analyse du sujet à la conclusion : la fiche que les élèves gardent jusqu’à l’examen.",
     pages: 4,
     free: true,
     featured: true,
@@ -330,7 +330,7 @@ export const resources: Resource[] = [
     domaine: "langue",
     niveau: "CM2 – 6e",
     summary:
-      "Les trois cas à connaître, avec les questions à se poser et quinze phrases d'entraînement corrigées.",
+      "Les trois cas à connaître, avec les questions à se poser et quinze phrases d’entraînement corrigées.",
     pages: 2,
     free: true,
     tone: "paper",
@@ -368,25 +368,25 @@ export const resources: Resource[] = [
   // ── Formation : programme de formation ─────────────────────────────────────
   {
     slug: "parcours-accompagner-l-enfant",
-    title: "Parcours 1 — Accompagner l'enfant",
+    title: "Parcours 1 — Accompagner l’enfant",
     kind: "formation",
     cycle: "prescolaire",
     niveau: "Préscolaire · 9 modules",
     summary:
-      "Neuf modules pour comprendre l'enfant, ses besoins et ses moteurs, et ajuster sa posture d'éducatrice au quotidien.",
+      "Neuf modules pour comprendre l’enfant, ses besoins et ses moteurs, et ajuster sa posture d’éducatrice au quotidien.",
     pages: 32,
     featured: true,
     tone: "ink",
     publishedAt: "2026-10-20",
     objectifs: [
       "Identifier les besoins et les profils des enfants accueillis",
-      "Comprendre les trois moteurs de l'enfant et les activités associées",
+      "Comprendre les trois moteurs de l’enfant et les activités associées",
       "Ajuster ses comportements professionnels en situation",
     ],
     sommaire: [
       "Environnement enfant",
       "Besoins enfant",
-      "Rôles de l'adulte : parents, éducatrice",
+      "Rôles de l’adulte : parents, éducatrice",
       "Profils enfant",
       "Les 3 moteurs enfant",
       "Activités // moteurs enfant",
@@ -402,14 +402,14 @@ export const resources: Resource[] = [
     cycle: "primaire",
     niveau: "Tous niveaux · 5 modules",
     summary:
-      "Cinq modules pour structurer une leçon, animer une activité et vérifier que l'apprentissage a réellement eu lieu.",
+      "Cinq modules pour structurer une leçon, animer une activité et vérifier que l’apprentissage a réellement eu lieu.",
     pages: 20,
     tone: "sage",
     publishedAt: "2026-10-26",
     objectifs: [
       "Construire une leçon en trois étapes",
       "Choisir des tâches en fonction de leur valeur pédagogique",
-      "Distinguer acquisition d'un savoir et d'une compétence",
+      "Distinguer acquisition d’un savoir et d’une compétence",
     ],
     sommaire: [
       "Les 3 étapes leçon",
