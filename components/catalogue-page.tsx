@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { filterResources, uniqueDomaines } from "@/lib/catalogue";
+import { plural } from "@/lib/utils";
 
 export function CataloguePage({
   kind,
@@ -28,7 +29,7 @@ export function CataloguePage({
   footer?: ReactNode;
 }) {
   const items = filterResources({ kind, cycle, domaine });
-  const label = kinds[kind].plural.toLowerCase();
+  const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
   const available = uniqueDomaines(kind);
 
   return (

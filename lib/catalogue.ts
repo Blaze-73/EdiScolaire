@@ -1,5 +1,6 @@
 import { resources } from "@/content/resources";
 import type { Cycle, Domaine, Resource, ResourceKind } from "@/content/types";
+import { formatPrice } from "@/lib/utils";
 
 export const allResources = resources;
 
@@ -99,6 +100,6 @@ export function resourceHref(resource: Pick<Resource, "kind" | "slug">) {
 
 export function priceLabel(resource: Pick<Resource, "free" | "price">) {
   if (resource.free) return "Gratuit";
-  if (typeof resource.price === "number") return `${resource.price} DH`;
-  return "Inclus dans l'abonnement";
+  if (typeof resource.price === "number") return formatPrice(resource.price);
+  return "Inclus dans l’abonnement";
 }

@@ -3,7 +3,16 @@ export function cn(...values: Array<string | false | null | undefined>) {
 }
 
 export function formatPrice(amount: number, currency = "DH") {
-  return `${amount} ${currency}`;
+  // Espace insécable : le montant ne se sépare jamais de sa devise.
+  return `${amount}\u00A0${currency}`;
+}
+
+/**
+ * Accorde un nom selon le nombre, à la française :
+ * 0 et 1 restent au singulier, 2 et plus au pluriel.
+ */
+export function plural(count: number, singular: string, pluralForm?: string) {
+  return count > 1 ? (pluralForm ?? `${singular}s`) : singular;
 }
 
 export function slugToLabel(slug: string) {
@@ -20,8 +29,8 @@ export function withParams(base: string, params: Record<string, string | undefin
 }
 
 /**
- * Évite qu'un titre se coupe juste avant le séparateur « · »
- * (ex. « Analyse de texte » / « · Tronc commun »).
+ * Évite qu’un titre se coupe juste avant le séparateur « · »
+ * (ex. « Analyse de texte » / « · Tronc commun »).
  */
 export function titleText(value: string) {
   return value.replace(/\s·\s/g, "\u00A0· ");
