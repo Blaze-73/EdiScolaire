@@ -12,8 +12,7 @@ export function Footer() {
         <div className="md:col-span-5 lg:col-span-4">
           <Logo inverted />
           <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-paper/70">
-            Nous accompagnons les enseignants et les écoles dans leur engagement pour la
-            réussite des apprentissages.
+            Écrit pour la classe, avec celles et ceux qui la font vivre.
           </p>
 
           <address className="mt-8 space-y-3 text-[0.9rem] not-italic text-paper/75">

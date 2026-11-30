@@ -3,16 +3,16 @@ import { Eyebrow } from "@/components/ui/section";
 
 const pillars = [
   {
-    title: "Consolider les acquis",
-    text: "Des exercices qui reprennent la notion autrement, pour ancrer ce qui a été vu en classe.",
+    title: "Reprendre autrement",
+    text: "Des exercices qui abordent la même notion sous un autre angle, pour que l’acquis tienne au-delà de la séance.",
   },
   {
-    title: "Remédier aux difficultés",
-    text: "Des supports ciblés sur les erreurs fréquentes, avec une progression pensée pour rattraper sans décrocher.",
+    title: "Cibler l’obstacle",
+    text: "Des supports construits sur les erreurs fréquentes, avec une progression qui rattrape sans décrocher.",
   },
   {
-    title: "Réajuster les apprentissages",
-    text: "Des évaluations courtes qui montrent ce qui est acquis, ce qui résiste, et ce qu'il faut reprendre.",
+    title: "Vérifier le transfert",
+    text: "Des évaluations courtes qui montrent ce qui est acquis, ce qui résiste et ce qu’il reste à reprendre.",
   },
 ];
 
@@ -28,10 +28,19 @@ export function Parascolaire() {
               mission.
             </h2>
             <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-paper/65">
-              Une prestation de qualité en classe repose sur des supports ciblés, riches et
-              variés — et sur des enseignants dont les compétences sont continuellement
-              développées et renforcées.
+              Une classe tient sur deux jambes : des supports justes, et des enseignants qui
+              continuent d’apprendre. Le reste suit.
             </p>
+
+            <div className="mt-10 max-w-md border-t border-paper/15 pt-6">
+              <p className="text-[0.88rem] leading-relaxed text-paper/55">
+                Tout est écrit en français, relu par des enseignants en exercice et mis en page
+                pour l’impression. Rien n’est traduit, rien n’est laissé au hasard.
+              </p>
+              <p className="mt-4 text-micro uppercase tracking-[0.16em] text-paper/40">
+                Asilah, Maroc — depuis 2026
+              </p>
+            </div>
           </Reveal>
         </div>
 

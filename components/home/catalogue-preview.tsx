@@ -16,10 +16,10 @@ export function CataloguePreview() {
             eyebrow="La librairie"
             title={
               <span id="catalogue-titre">
-                Des supports prêts à être utilisés <span className="italic">demain matin</span>.
+                De quoi enseigner <span className="italic">dès demain matin</span>.
               </span>
             }
-            lead="Chaque livret est une séquence complète : objectifs, activités, corrigés. Vous imprimez, vous enseignez."
+            lead="Chaque livret couvre une notion, du premier exercice au corrigé. Rien à assembler, rien à compléter."
             action={
               <Link
                 href="/librairie"

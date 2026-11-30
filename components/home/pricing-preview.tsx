@@ -11,7 +11,7 @@ export function PricingPreview() {
             align="center"
             eyebrow="Abonnement"
             title={<span id="tarifs-titre">Un tarif simple, par mois.</span>}
-            lead="L’abonnement ouvre l’accès à l’ensemble des ressources, aux nouveautés et à l’accompagnement. Pour un enseignant comme pour un établissement."
+            lead="Un seul abonnement, deux publics : l’enseignant seul ou l’établissement entier. Sans engagement, résiliable à tout moment."
           />
         </Reveal>
 
@@ -21,7 +21,7 @@ export function PricingPreview() {
 
         <Reveal delay={0.15}>
           <p className="mx-auto mt-6 max-w-4xl text-center text-[0.78rem] text-ink-3">
-            Tarifs de lancement. Paiement par virement, espèces à Asilah ou carte bancaire.
+            Tarifs de lancement. Paiement par virement ou en espèces à Asilah.
           </p>
         </Reveal>
       </div>

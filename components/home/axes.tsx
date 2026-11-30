@@ -6,17 +6,17 @@ const axes = [
   {
     number: "01",
     title: "L’enrichissement du dispositif didactique",
-    text: "Pour une prestation de qualité en classe : mettre à la disposition de l’enseignant(e) des supports et des outils didactiques ciblés, adaptés à ses besoins et à ses pratiques.",
+    text: "Des documents ciblés, prêts à l’emploi, qui épousent un niveau et un domaine précis plutôt que de rester dans le général.",
     items: [
       "Livrets de soutien par cycle et par domaine du français",
-      "Fiches de leçons, posters éducatifs et cartes",
+      "Posters, cartes et fiches à photocopier",
       "Documents d’exploitation pour l’entraînement et les projets",
     ],
   },
   {
     number: "02",
     title: "L’accompagnement pédagogique et la formation",
-    text: "Pour des enseignants aux compétences continuellement développées et renforcées : des documents et des ressources de formation ciblés.",
+    text: "Pour des enseignants qui continuent d’apprendre : des ressources de formation ciblées, à lire seul ou à travailler en groupe.",
     items: [
       "Parcours de formation structurés, applicables dès la semaine suivante",
       "Grilles d’évaluation et outils de suivi",
@@ -38,7 +38,7 @@ export function Axes() {
                 <span className="italic">votre classe</span>.
               </span>
             }
-            lead="Notre objectif : accompagner l’enseignant pour optimiser ses prestations en classe. Nous n’ajoutons pas une charge de travail — nous retirons une partie de la préparation."
+            lead="Nous n’ajoutons pas une charge de travail : nous en retirons une partie — celle de la préparation. C’est du temps rendu à vos élèves."
           />
         </Reveal>
 
@@ -78,13 +78,6 @@ export function Axes() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.2}>
-          <p className="mt-16 max-w-2xl border-t border-line pt-8 font-display text-[1.15rem] leading-snug tracking-[-0.01em] text-ink md:text-[1.3rem]">
-            « Nous accompagnons les enseignants et les écoles dans leur engagement pour la
-            réussite des apprentissages. »
-          </p>
-        </Reveal>
       </div>
     </section>
   );
