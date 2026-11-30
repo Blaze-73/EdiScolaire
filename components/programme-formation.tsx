@@ -43,7 +43,7 @@ export function ProgrammeFormation() {
               Deux parcours, <span className="italic">quatorze modules</span>.
             </span>
           }
-          lead="Des leçons pour actualiser, consolider et enrichir vos connaissances théoriques et pratiques. Chaque module se lit seul, et s’utilise aussi comme support de formation en groupe."
+          lead="Quatorze modules, une même exigence : chacun doit pouvoir servir la semaine suivante. Chaque module se lit seul et s’anime aussi en groupe."
         />
       </Reveal>
 

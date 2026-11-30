@@ -56,7 +56,7 @@ export function LeadForm({
         </h2>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
           WhatsApp devrait s’être ouvert avec votre message. S’il ne l’est pas,
-          utilisez l’un des liens ci-dessous — nous répondons sous 24 h ouvrées.
+          utilisez l’un des liens ci-dessous.
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <a

@@ -35,7 +35,7 @@ export function ResourceDetail({
   const isIncluded = !resource.free && typeof resource.price !== "number";
   const suggestions = related(resource, 3);
 
-  const orderMessage = `Bonjour EdiScolaire, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
+  const orderMessage = `Bonjour EdiScolaire, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
 
   return (
     <main id="contenu">
@@ -149,7 +149,7 @@ export function ResourceDetail({
 
               <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
                 <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Envoi en PDF par WhatsApp ou e-mail sous 24 h ouvrées.
+                Envoi en PDF par WhatsApp ou par e-mail, dès la commande confirmée.
               </p>
 
               {isIncluded ? (
@@ -210,7 +210,7 @@ export function ResourceDetail({
           <div className="flex items-start gap-3">
             <Layers className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
             <p className="text-[0.85rem] text-ink-2">
-              Un support conçu par cycle, domaine et niveau — utilisable dès la prochaine séance.
+              Un support conçu par cycle, domaine et niveau — utilisable tel quel.
             </p>
           </div>
           <div className="flex items-start gap-3">
