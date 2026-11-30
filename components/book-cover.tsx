@@ -52,10 +52,13 @@ const sizes = {
 export function BookCover({
   resource,
   size = "md",
+  quiet = false,
   className,
 }: {
   resource: Pick<Resource, "title" | "cycle" | "domaine" | "niveau" | "pages" | "tone">;
   size?: keyof typeof sizes;
+  /** Couverture d’arrière-plan : on masque le titre, qui serait coupé par la pile. */
+  quiet?: boolean;
   className?: string;
 }) {
   const tone = tones[resource.tone];
@@ -107,14 +110,18 @@ export function BookCover({
           <span>{cycleLabel}</span>
         </div>
 
-        <div className={cn("flex flex-col", scale.gap)}>
-          <span className={cn("uppercase tracking-[0.2em] opacity-60", scale.meta)}>
-            {resource.domaine ? domaines[resource.domaine] : "Formation"}
-          </span>
-          <p className={cn("font-display leading-[1.1] font-medium tracking-[-0.02em]", scale.title)}>
-            {titleText(resource.title)}
-          </p>
-        </div>
+        {quiet ? (
+          <div aria-hidden="true" />
+        ) : (
+          <div className={cn("flex flex-col", scale.gap)}>
+            <span className={cn("uppercase tracking-[0.2em] opacity-60", scale.meta)}>
+              {resource.domaine ? domaines[resource.domaine] : "Formation"}
+            </span>
+            <p className={cn("font-display leading-[1.1] font-medium tracking-[-0.02em]", scale.title)}>
+              {titleText(resource.title)}
+            </p>
+          </div>
+        )}
 
         <div
           className={cn(

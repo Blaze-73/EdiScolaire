@@ -48,7 +48,7 @@ export function HeroStack() {
               animate={{ opacity: 1, x: 0, y: 0, rotate: layer.rotate }}
               transition={{ duration: 1, delay: layer.delay, ease }}
             >
-              <BookCover resource={layer.resource} size="md" />
+              <BookCover resource={layer.resource} size="md" quiet />
             </motion.div>
           ) : null,
         )}
