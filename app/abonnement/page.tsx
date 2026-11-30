@@ -7,11 +7,12 @@ import { Reveal } from "@/components/reveal";
 import { Eyebrow, SectionHeading } from "@/components/ui/section";
 import { faq } from "@/content/faq";
 import { site } from "@/lib/site";
+import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Abonnement & tarifs",
   description:
-    "Abonnement enseignant à 150 DH/mois, abonnement école à 500 DH/mois. Accès à tous les livrets, fiches de leçons, documents d’exploitation et formations, sans engagement.",
+    "150\u00A0DH par mois pour un enseignant, 500\u00A0DH pour une école : tous les livrets, fiches et documents d’exploitation, sans engagement.",
   alternates: { canonical: "/abonnement" },
 };
 
@@ -24,25 +25,25 @@ const comparison = [
   ["Enseignants couverts", "1", "Jusqu’à 10"],
   ["Commandes sur mesure", "2 / mois", "1 livret / mois"],
   ["Réunion pédagogique annuelle", "—", "1 / an"],
-  ["Facturation", "Nom propre", "Établissement"],
+  ["Facturation", "Au nom de l’enseignant", "Au nom de l’établissement"],
 ];
 
 const included = [
   {
     title: "La bibliothèque complète",
-    text: "Tous les livrets, toutes les fiches de leçons, tous les documents d’exploitation — sans compter les téléchargements.",
+    text: "Livrets, fiches de leçons et documents d’exploitation : tout est ouvert, sans compter les téléchargements.",
   },
   {
     title: "Les nouveautés, chaque mois",
-    text: "De nouveaux supports rejoignent la bibliothèque en continu. Votre abonnement les inclut automatiquement.",
+    text: "Chaque nouveau support rejoint la bibliothèque dès sa publication. Votre abonnement le couvre, sans démarche de votre part.",
   },
   {
     title: "Les commandes sur mesure",
-    text: "Un besoin que la bibliothèque ne couvre pas ? Vous décrivez, nous produisons.",
+    text: "Un besoin que la bibliothèque ne couvre pas\u00A0? Vous décrivez, nous produisons.",
   },
   {
     title: "Un accès simple",
-    text: "Pas de compte, pas de mot de passe : vous commandez par WhatsApp ou par e-mail, et vous recevez des fichiers prêts à imprimer.",
+    text: "Aucun compte à créer, aucun mot de passe : vous commandez sur WhatsApp ou par e-mail, et vous recevez les fichiers en PDF.",
   },
 ];
 
@@ -120,13 +121,13 @@ export default function AbonnementPage() {
                     Tarif
                   </th>
                   <td className="py-4 text-center font-display text-[1.1rem] text-ink">
-                    {site.pricing.teacher} DH
+                    {formatPrice(site.pricing.teacher)}
                     <span className="block font-sans text-[0.65rem] uppercase tracking-[0.1em] text-ink-3">
                       / mois
                     </span>
                   </td>
                   <td className="py-4 text-center font-display text-[1.1rem] text-ink">
-                    {site.pricing.school} DH
+                    {formatPrice(site.pricing.school)}
                     <span className="block font-sans text-[0.65rem] uppercase tracking-[0.1em] text-ink-3">
                       / mois
                     </span>
@@ -143,7 +144,7 @@ export default function AbonnementPage() {
           <div className="md:col-span-4">
             <Reveal>
               <Eyebrow>Ce qui est inclus</Eyebrow>
-              <h2 className="mt-4 text-h2">Tout, vraiment tout.</h2>
+              <h2 className="mt-4 text-h2">Rien au compte-gouttes.</h2>
               <p className="mt-4 text-[0.92rem] leading-relaxed text-ink-2">
                 L’abonnement n’est pas un échantillon. C’est la bibliothèque
                 entière, mise à jour en continu.

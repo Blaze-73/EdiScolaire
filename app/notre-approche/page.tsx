@@ -27,7 +27,7 @@ const principles = [
   },
   {
     title: "Un partenariat, pas une vente",
-    text: "Vos retours orientent ce que nous produisons le mois suivant. C’est ainsi qu'un catalogue reste utile.",
+    text: "Vos retours orientent ce que nous produisons le mois suivant. C’est ainsi qu’un catalogue reste utile.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function NotreApprochePage() {
       <PageHeader
         eyebrow="Notre approche"
         title="Accompagner l’enseignant, pas le remplacer."
-        lead="Nous croyons qu'une prestation de qualité en classe repose sur deux choses : des supports ciblés, et des enseignants dont les compétences sont continuellement développées."
+        lead="Deux convictions nous tiennent : un support n’a de valeur que s’il est calé sur une classe réelle, et un enseignant progresse tant qu’il continue d’apprendre."
       />
 
       <section className="shell py-16 md:py-24">
@@ -46,7 +46,7 @@ export default function NotreApprochePage() {
             <Reveal>
               <Eyebrow>Notre objectif</Eyebrow>
               <p className="mt-4 font-display text-[1.6rem] leading-tight tracking-[-0.02em] text-ink">
-                Optimiser vos prestations en classe, sans alourdir votre travail.
+                Gagner du temps de préparation, sans rien céder sur l’exigence.
               </p>
             </Reveal>
           </div>
@@ -55,17 +55,15 @@ export default function NotreApprochePage() {
               <p className="dropcap text-lead text-ink-2">
                 EdiScolaire est né d’un constat simple : les enseignants n’ont pas
                 besoin de plus de ressources. Ils ont besoin des bonnes ressources, au bon
-                moment, dans un format qu’ils peuvent utiliser immédiatement. Nous
-                accompagnons les enseignants et les écoles dans leur engagement pour la
-                réussite des apprentissages — avec des livrets, des documents d’exploitation,
-                des fiches de leçons et des formations qui s’insèrent dans la réalité de la
-                classe marocaine.
+                moment, dans un format qu’ils peuvent utiliser immédiatement. Notre travail
+                s’insère dans la réalité de la classe marocaine — livrets, documents
+                d’exploitation, fiches et formations, tous en français.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
-                Notre travail se situe au carrefour du parascolaire et de la formation continue.
-                Le parascolaire consolide, remédie, réajuste. La formation continue outille
-                l’enseignant pour qu’il fasse mieux, avec moins d’effort de
-                préparation. Les deux ensemble, c’est ce qui fait bouger les résultats.
+                EdiScolaire se situe au carrefour du parascolaire et de la formation continue.
+                Le parascolaire reprend ce qui n’est pas passé. La formation continue outille
+                l’enseignant pour qu’il fasse mieux, avec moins d’effort de préparation. Les
+                deux ensemble, c’est ce qui fait bouger les résultats.
               </p>
             </Reveal>
           </div>
@@ -86,10 +84,9 @@ export default function NotreApprochePage() {
                 Enrichissement du dispositif didactique
               </h3>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-paper/70">
-                Mettre à la disposition de l’enseignant(e) des supports et des outils
+                Mettre à la disposition de l’enseignant(e) des ressources et des outils
                 didactiques ciblés, adaptés à ses besoins et à ses pratiques de classe. Livrets
-                de soutien, fiches de leçons, posters éducatifs, cartes et documents
-                d’exploitation.
+                de soutien, posters, cartes à découper et documents d’exploitation.
               </p>
             </div>
             <div>
@@ -135,8 +132,8 @@ export default function NotreApprochePage() {
         <Reveal>
           <figure className="border-s-2 border-saffron ps-6 md:ps-10">
             <blockquote className="font-display text-[1.5rem] leading-snug tracking-[-0.02em] text-ink md:text-[2rem]">
-              « Un enseignant bien outillé ne travaille pas plus. Il travaille mieux — et ses
-              élèves le sentent dès la première séance. »
+              « Un enseignant bien outillé ne travaille pas plus. Il travaille mieux — et ses
+              élèves le sentent dès la première séance. »
             </blockquote>
             <figcaption className="mt-4 text-[0.8rem] uppercase tracking-[0.12em] text-ink-3">
               La direction pédagogique — EdiScolaire

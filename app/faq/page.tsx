@@ -18,7 +18,7 @@ export default function FaqPage() {
       <PageHeader
         eyebrow="FAQ"
         title="Les réponses, sans détour."
-        lead="Si votre question n’est pas ici, écrivez-nous : nous répondons personnellement, sous 24 h ouvrées."
+        lead="Si votre question n’est pas ici, écrivez-nous : la réponse vient d’une personne, pas d’un formulaire."
       />
 
       <section className="shell py-14 md:py-20">
@@ -32,7 +32,7 @@ export default function FaqPage() {
             <Reveal delay={0.08}>
               <div className="sticky top-28 rounded-card border border-line bg-paper-2/60 p-6">
                 <p className="font-display text-[1.2rem] leading-tight tracking-[-0.02em] text-ink">
-                  Une question précise ?
+                  Une question précise{"\u00A0"}?
                 </p>
                 <p className="mt-2 text-[0.86rem] leading-relaxed text-ink-2">
                   Nous préférons une conversation à une page de conditions générales.

@@ -7,9 +7,9 @@ import { Eyebrow, SectionHeading } from "@/components/ui/section";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Conseil & accompagnement — rencontrer votre consultant pédagogique",
+  title: "Conseil & accompagnement",
   description:
-    "Un espace dédié à l’évaluation de vos travaux, aux conseils personnalisés et à l’accompagnement pédagogique. Du préscolaire au lycée, à Asilah et à distance.",
+    "Faire relire une progression, préparer une inspection, repenser une séance : un consultant pédagogique regarde votre travail avec vous, à Asilah ou à distance.",
   alternates: { canonical: "/conseil" },
 };
 
@@ -44,7 +44,7 @@ export default function ConseilPage() {
       <PageHeader
         eyebrow="Conseil & accompagnement"
         title="Un espace dédié à vos travaux et à vos pratiques."
-        lead="Un espace dédié à l’évaluation de vos travaux, aux conseils personnalisés et à l’accompagnement pédagogique — du préscolaire au lycée."
+        lead="Faire relire une progression, préparer une inspection, repenser une séance qui coince : nous regardons votre travail avec vous, à Asilah ou à distance."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <ButtonLink
@@ -140,7 +140,7 @@ export default function ConseilPage() {
                   {site.city} · {site.country}
                 </p>
                 <p className="mt-3 max-w-xl font-display text-[1.5rem] leading-tight tracking-[-0.02em] md:text-[1.75rem]">
-                  Nous sommes à vos côtés. Nous sommes à votre écoute.
+                  Parlons de votre situation, pas de nos brochures.
                 </p>
                 <p className="mt-2 text-[0.85rem] text-paper/65">
                   {site.hours} — sur rendez-vous, à Asilah ou à distance.

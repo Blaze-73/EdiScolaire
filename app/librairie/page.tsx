@@ -9,11 +9,12 @@ import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines } from "@/content/taxonomy";
 import type { Cycle, Domaine } from "@/content/types";
 import { byKind, filterResources, uniqueDomaines } from "@/lib/catalogue";
+import { plural } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Librairie — livrets de soutien scolaire en français",
   description:
-    "Des livrets de soutien scolaire en français, exploitables en classe comme à la maison, en travail collectif ou individuel. Du préscolaire au collège, en PDF prêts à imprimer.",
+    "Des livrets de soutien en français, du préscolaire au collège : une notion par livret, une progression claire, des exercices et leurs corrigés, en PDF.",
   alternates: { canonical: "/librairie" },
 };
 
@@ -44,7 +45,7 @@ export default async function LibrairiePage({
       <PageHeader
         eyebrow="Librairie"
         title="Des livrets de soutien scolaire, prêts à imprimer."
-        lead="Des livrets exploitables en classe comme à la maison, en travail collectif ou individuel. Chaque livret est une séquence complète : objectifs, activités, corrigés."
+        lead="Une notion par livret : objectifs, activités, prolongements, corrigés. Vous imprimez, vous enseignez."
       >
         <CatalogueFilters
           basePath="/librairie"
@@ -57,7 +58,7 @@ export default async function LibrairiePage({
       <section className="shell py-10 md:py-14">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <p className="text-[0.8rem] text-ink-3">
-            {items.length} livret{items.length > 1 ? "s" : ""}
+            {items.length} {plural(items.length, "livret")}
             {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
             {domaine ? ` · ${domaines[domaine]}` : ""}
           </p>
@@ -84,11 +85,10 @@ export default async function LibrairiePage({
         ) : (
           <div className="mt-10 rounded-card border border-line bg-paper-2/50 px-6 py-14 text-center">
             <p className="font-display text-[1.3rem] text-ink">
-              Aucun livret pour ce filtre, pour le moment.
+              Aucun livret ne correspond à ce filtre.
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
-              Nous publions de nouveaux supports chaque mois. Dites-nous ce qu’il vous
-              manque : c’est peut-être le prochain.
+              Dites-nous la notion qui manque : elle est peut-être déjà en préparation.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <ButtonLink href="/librairie" variant="outline">
@@ -103,11 +103,12 @@ export default async function LibrairiePage({
           <div>
             <p className="text-micro uppercase text-paper/50">Abonnement</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em]">
-              Votre abonnement vous donne accès à nos diverses ressources
-              d’enseignement et de formation.
+              Tous les livrets, toutes les fiches, tous les documents d’exploitation — et les
+              nouveautés, chaque mois.
             </p>
             <p className="mt-2 text-[0.85rem] text-paper/65">
-              {total} livrets déjà disponibles, et les nouveautés chaque mois.
+              {total} {plural(total, "livret déjà disponible", "livrets déjà disponibles")}, du
+              préscolaire au collège.
             </p>
           </div>
           <ButtonLink href="/abonnement" variant="light" size="lg" className="shrink-0">

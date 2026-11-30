@@ -9,7 +9,7 @@ import { uniqueDomaines } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Cours — documents d’exploitation pour la classe",
   description:
-    "Des supports variés pour les activités d’entraînement et les projets, exploitables en classe comme à la maison. En français, du préscolaire au lycée.",
+    "Entraînement, projets, ateliers : des documents prêts à photocopier pour faire travailler le français autrement, en classe ou en autonomie.",
   alternates: { canonical: "/cours" },
 };
 
@@ -36,8 +36,8 @@ export default async function CoursPage({
     <CataloguePage
       kind="cours"
       eyebrow="Cours · Documents d’exploitation"
-      title="Des supports à exploiter, en classe comme à la maison."
-      lead="Des documents variés pour les activités d’entraînement et les projets : situations de départ, exercices gradués, grilles de relecture. Vous adaptez à votre classe, sans repartir de zéro."
+      title="Faire travailler le français autrement."
+      lead="Situations de départ, exercices gradués, grilles de relecture : vous adaptez à votre classe sans repartir de zéro."
       basePath="/cours"
       cycle={cycle}
       domaine={domaine}

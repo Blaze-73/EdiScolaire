@@ -7,7 +7,7 @@ import { ProgrammeFormation } from "@/components/programme-formation";
 export const metadata: Metadata = {
   title: "Formation — actualiser et enrichir vos pratiques",
   description:
-    "Des leçons pour actualiser, consolider et enrichir vos connaissances théoriques et pratiques. Exploitables individuellement ou comme supports de formation en groupe.",
+    "Des parcours à lire seul ou à animer en équipe : actualiser ses connaissances et affiner ses gestes professionnels, du préscolaire au lycée.",
   alternates: { canonical: "/formation" },
 };
 
@@ -16,8 +16,8 @@ export default function FormationPage() {
     <CataloguePage
       kind="formation"
       eyebrow="Formation"
-      title="Des leçons pour actualiser, consolider et enrichir vos pratiques."
-      lead="Des leçons exploitables individuellement, ou utilisables comme supports de formation en groupe. Deux parcours structurés, pensés pour l’enseignant(e) et l’école."
+      title="Des leçons pour la pratique, pas pour la théorie."
+      lead="Des leçons qui se lisent seules et s’animent aussi en groupe, du préscolaire au lycée."
       basePath="/formation"
       footer={
         <>

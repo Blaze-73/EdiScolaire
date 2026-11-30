@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Parlons de votre classe."
-        lead="Une question sur un support, un abonnement, un projet d’établissement : écrivez-nous, nous répondons sous 24 h ouvrées."
+        lead="Une question sur un support, un abonnement, un projet d’établissement : écrivez-nous. Nous lisons tout, et nous répondons personnellement."
       />
 
       <section className="shell py-14 md:py-20">
@@ -96,7 +96,7 @@ export default function ContactPage() {
 
               <div className="mt-10 rounded-card border border-line bg-paper-2/60 p-5">
                 <p className="text-[0.82rem] leading-relaxed text-ink-2">
-                  Vous êtes une école ? Indiquez le nom de l’établissement et le nombre de
+                  Vous êtes une école{"\u00A0"}? Indiquez le nom de l’établissement et le nombre de
                   classes : nous préparons une proposition adaptée.
                 </p>
               </div>

@@ -9,14 +9,14 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "EdiScolaire, structure pédagogique à Asilah : livrets de soutien scolaire, documents d’exploitation, fiches de leçons et formations, en français, pour les enseignants et les écoles du Maroc.",
+    "Qui sommes-nous : une structure éditoriale installée à Asilah, qui écrit pour les enseignants de français et les établissements marocains, du préscolaire au lycée.",
   alternates: { canonical: "/a-propos" },
 };
 
 const facts = [
   { label: "Implantation", value: "Asilah, Maroc" },
   { label: "Cycles couverts", value: "Préscolaire → Lycée" },
-  { label: "Formats", value: "PDF prêts à imprimer" },
+  { label: "Formats", value: "PDF, un fichier par support" },
   { label: "Public", value: "Enseignants & écoles" },
 ];
 
@@ -35,7 +35,7 @@ export default function AProposPage() {
             <Reveal>
               <Eyebrow>Notre histoire</Eyebrow>
               <p className="mt-4 font-display text-[1.5rem] leading-tight tracking-[-0.02em] text-ink">
-                « Partenaire de l’enseignant(e) et de l’école » n’est pas un
+                « Partenaire de l’enseignant(e) et de l’école » n’est pas un
                 slogan. C’est une définition du métier.
               </p>
             </Reveal>
@@ -44,21 +44,21 @@ export default function AProposPage() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.08}>
               <p className="text-lead text-ink-2">
-                EdiScolaire est une structure pédagogique basée à {site.city}. Nous produisons
-                des livrets de soutien scolaire, des documents d’exploitation, des fiches de
-                leçons et des ressources de formation — exclusivement en français, pour le
-                préscolaire, le primaire, le collège et le lycée.
+                Nous sommes installés à {site.city}, et nous écrivons pour la classe
+                marocaine. Notre catalogue tient en quatre objets : le livret, la fiche, le
+                document d’exploitation, la formation. Aucun ne sort sans avoir été relu, ni
+                sans avoir été testé sur le terrain.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Notre travail part toujours de la même question : qu’est-ce qui manque
-                réellement à l’enseignant, lundi matin, devant sa classe ? C’est cette
+                réellement à l’enseignant, lundi matin, devant sa classe{"\u00A0"}? C’est cette
                 question qui détermine ce que nous écrivons — et ce que nous refusons
                 d’écrire.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
-                Nous travaillons avec des enseignants en exercice, relisons chaque support avant
-                publication, et ajustons le catalogue en fonction des retours reçus. Un livret
-                n’est jamais terminé : il s’améliore à chaque utilisation.
+                Nous écrivons avec des enseignants en exercice et ajustons le catalogue à
+                partir de leurs retours. Un livret n’est jamais terminé : il s’améliore à
+                chaque utilisation.
               </p>
             </Reveal>
 

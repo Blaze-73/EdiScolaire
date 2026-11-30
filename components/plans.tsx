@@ -14,7 +14,7 @@ const plans = [
     features: [
       "Accès à toutes les ressources PDF",
       "Nouveautés publiées chaque mois",
-      "Fiches de leçons et documents d’exploitation sans limite",
+      "Aucune limite de téléchargement",
       "2 commandes sur mesure par mois",
       "Assistance par WhatsApp",
     ],
@@ -93,7 +93,7 @@ export function Plans({
               {plan.tagline}
             </p>
 
-            <p className="mt-6 flex items-baseline gap-1.5">
+            <p className="mt-6 flex items-baseline gap-0">
               <span
                 className={cn(
                   "font-display text-[3rem] leading-none tracking-[-0.04em]",
@@ -108,7 +108,7 @@ export function Plans({
                   plan.featured ? "text-paper/60" : "text-ink-3",
                 )}
               >
-                DH / {period === "monthly" ? "mois" : "an"}
+                {"\u00A0"}DH / {period === "monthly" ? "mois" : "an"}
               </span>
             </p>
             {period === "yearly" ? (

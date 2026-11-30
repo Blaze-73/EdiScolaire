@@ -8,7 +8,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Commande sur mesure",
   description:
-    "Un livret, une fiche ou une séquence adaptée à votre classe : décrivez votre besoin, nous concevons le support et vous le recevez en PDF.",
+    "Un livret, une fiche ou un document d’exploitation adapté à votre classe : décrivez votre besoin, nous concevons le support et vous le recevez en PDF.",
   alternates: { canonical: "/demande" },
 };
 
@@ -16,7 +16,7 @@ const steps = [
   { title: "Vous décrivez", text: "Cycle, domaine du français, niveau, difficulté observée, délai." },
   { title: "Nous confirmons", text: "Faisabilité, format, tarif et date de livraison." },
   { title: "Nous produisons", text: "Conception, relecture pédagogique, mise en page." },
-  { title: "Vous recevez", text: "PDF prêt à imprimer, avec corrigés si utile." },
+  { title: "Vous recevez", text: "Un PDF net, paginé, avec ses corrigés quand la notion s’y prête." },
 ];
 
 export default function DemandePage() {

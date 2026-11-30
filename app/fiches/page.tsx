@@ -9,7 +9,7 @@ import { uniqueDomaines } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Fiches — fiches de leçons, posters et cartes",
   description:
-    "Fiches de leçons, posters éducatifs et cartes à exploiter en leçon ou en séance de consolidation. Des fiches complètes, gratuites, prêtes à imprimer.",
+    "Une fiche complète et gratuite, à télécharger : objectifs, exercices et corrigés. Posters pour la classe et cartes à découper pour consolider une notion.",
   alternates: { canonical: "/fiches" },
 };
 
@@ -37,7 +37,7 @@ export default async function FichesPage({
       kind="fiche"
       eyebrow="Fiches de leçons"
       title="Des fiches à exploiter en leçon ou en consolidation."
-      lead="Fiches de leçons, posters éducatifs et cartes à découper. Pas un aperçu publicitaire : une fiche complète, avec ses exercices et ses corrigés. Prenez-en trois, testez-les avec vos élèves, puis décidez."
+      lead="Fiches de leçons, posters pour la classe et cartes à découper. Pas un aperçu publicitaire : une fiche complète, avec ses exercices et ses corrigés. Prenez-en trois, testez-les avec vos élèves, puis décidez."
       basePath="/fiches"
       cycle={cycle}
       domaine={domaine}
@@ -46,7 +46,7 @@ export default async function FichesPage({
           <div>
             <p className="text-micro uppercase text-ink-3">Extraits gratuits</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em] text-ink">
-              Envie de la bibliothèque complète ?
+              Envie de la bibliothèque complète{"\u00A0"}?
             </p>
             <p className="mt-2 max-w-lg text-[0.9rem] text-ink-2">
               L’abonnement ouvre les livrets, les documents d’exploitation et les

@@ -5,11 +5,12 @@ import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow, SectionHeading } from "@/components/ui/section";
 import { site } from "@/lib/site";
+import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Pour les écoles — abonnement établissement",
   description:
-    "Équipez votre établissement : accès pour l’équipe enseignante, supports homogènes, formation et accompagnement pédagogique. 500 DH/mois, devis sur demande.",
+    "Un abonnement pour toute l’équipe : supports communs, formation et accompagnement pédagogique. 500\u00A0DH par mois, devis établi selon le nombre de classes.",
   alternates: { canonical: "/ecoles" },
 };
 
@@ -58,7 +59,7 @@ export default function EcolesPage() {
       <PageHeader
         eyebrow="Écoles"
         title="Équipez votre établissement, pas seulement vos enseignants."
-        lead="Un dispositif unique, partagé par toute l’équipe : les mêmes supports, les mêmes exigences, et un accompagnement qui tient compte de votre réalité."
+        lead="Une seule bibliothèque pour toute l’équipe, et un accompagnement qui tient compte de votre réalité : effectifs, cycles, calendrier."
       />
 
       <section className="py-16 md:py-20">
@@ -86,11 +87,11 @@ export default function EcolesPage() {
             <Reveal>
               <Eyebrow>Offre établissement</Eyebrow>
               <h2 className="mt-4 text-h2">
-                {site.pricing.school} DH <span className="text-ink-3">/ mois</span>
+                {formatPrice(site.pricing.school)} <span className="text-ink-3">/ mois</span>
               </h2>
               <p className="mt-4 max-w-md text-[0.92rem] leading-relaxed text-ink-2">
                 Un tarif unique pour l’établissement, quel que soit le nombre de classes.
-                Le nombre d’enseignants couverts et le périmètre sont ajustés ensemble.
+                Le périmètre et les enseignants couverts sont ajustés ensemble.
               </p>
 
               <ul className="mt-8 space-y-2.5">
