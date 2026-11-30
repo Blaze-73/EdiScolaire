@@ -9,9 +9,10 @@
   --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-paper: oklch(0.974 0.012 88);
-  --color-paper-2: oklch(0.955 0.017 86);
-  --color-paper-3: oklch(0.922 0.021 84);
+  /* Papier : crème soutenu, qui glisse vers le brun clair. */
+  --color-paper: oklch(0.931 0.033 78);
+  --color-paper-2: oklch(0.902 0.039 76);
+  --color-paper-3: oklch(0.862 0.043 74);
   --color-ink: oklch(0.238 0.017 166);
   --color-ink-2: oklch(0.395 0.016 166);
   --color-ink-3: oklch(0.53 0.012 160);
@@ -25,6 +26,24 @@
   --color-clay-3: oklch(0.906 0.036 52);
   /* Ocre : accent lisible sur fond crème (petits textes, chiffres). */
   --color-ochre: oklch(0.52 0.105 62);
+
+  /* Couleurs des pôles — reprises telles quelles de la plaquette. */
+  --color-pole-fiches: oklch(0.555 0.135 249);
+  --color-pole-fiches-tint: oklch(0.918 0.034 249);
+  --color-pole-documents: oklch(0.58 0.132 152);
+  --color-pole-documents-tint: oklch(0.925 0.038 148);
+  --color-pole-librairie: oklch(0.455 0.132 303);
+  --color-pole-librairie-tint: oklch(0.918 0.026 305);
+  --color-pole-formation: oklch(0.505 0.168 27);
+  --color-pole-formation-tint: oklch(0.925 0.028 27);
+  --color-pole-conseil: oklch(0.402 0.055 42);
+  --color-pole-conseil-tint: oklch(0.918 0.016 42);
+
+  /* Pastilles de cycle. */
+  --color-cycle-prescolaire: oklch(0.452 0.148 303);
+  --color-cycle-primaire: oklch(0.678 0.152 55);
+  --color-cycle-college: oklch(0.575 0.138 152);
+  --color-cycle-lycee: oklch(0.512 0.176 27);
   --color-line: oklch(0.238 0.017 166 / 0.14);
   --color-line-soft: oklch(0.238 0.017 166 / 0.07);
 
@@ -107,7 +126,8 @@
 
   /* Si le JavaScript est désactivé, le contenu animé doit rester visible. */
   @media (scripting: none) {
-    [data-reveal] {
+    [data-reveal],
+    [data-phrase] * {
       opacity: 1 !important;
       transform: none !important;
     }
@@ -201,6 +221,92 @@
 
   .link-underline:hover {
     text-decoration-color: var(--color-saffron-2);
+  }
+
+  /* Carte de pôle : élévation et halo teintés de la couleur du pôle. */
+  .pole-card {
+    transition:
+      transform 480ms var(--ease-out-quart),
+      box-shadow 480ms var(--ease-out-quart),
+      border-color 360ms var(--ease-out-quart),
+      background-color 360ms var(--ease-out-quart);
+  }
+
+  .pole-card:hover,
+  .pole-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklch, var(--pole) 34%, transparent);
+    background-color: var(--color-paper);
+    background-image: radial-gradient(
+      115% 85% at 12% 0%,
+      color-mix(in oklch, var(--pole) 15%, transparent),
+      transparent 62%
+    );
+    box-shadow:
+      0 1.2rem 2.2rem -1.4rem color-mix(in oklch, var(--pole) 55%, transparent),
+      0 1px 0 0 color-mix(in oklch, var(--pole) 22%, transparent);
+  }
+
+  /* Tuile de cycle : la couleur du niveau souligne la carte au survol. */
+  .cycle-card {
+    transition:
+      transform 420ms var(--ease-out-quart),
+      box-shadow 420ms var(--ease-out-quart),
+      border-color 320ms var(--ease-out-quart),
+      background-color 320ms var(--ease-out-quart);
+  }
+
+  .cycle-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    top: -1px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--cycle);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 480ms var(--ease-out-quart);
+  }
+
+  .cycle-card:hover,
+  .cycle-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklch, var(--cycle) 32%, transparent);
+    background-image: radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in oklch, var(--cycle) 11%, transparent),
+      transparent 62%
+    );
+    box-shadow: 0 1.1rem 2rem -1.5rem color-mix(in oklch, var(--cycle) 45%, transparent);
+  }
+
+  .cycle-card:hover::before,
+  .cycle-card:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .cycle-dot {
+    background-color: var(--cycle);
+    transition:
+      box-shadow 320ms var(--ease-out-quart),
+      transform 320ms var(--ease-out-quart);
+  }
+
+  .cycle-card:hover .cycle-dot,
+  .cycle-card:focus-visible .cycle-dot {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--cycle) 18%, transparent);
+  }
+
+  .cycle-index {
+    color: color-mix(in oklch, var(--color-ink) 18%, transparent);
+    transition: color 320ms var(--ease-out-quart);
+  }
+
+  .cycle-card:hover .cycle-index,
+  .cycle-card:focus-visible .cycle-index {
+    color: var(--cycle);
   }
 
   /* Editorial drop cap for intro paragraphs. */
