@@ -1,6 +1,6 @@
 export type Cycle = "prescolaire" | "primaire" | "college" | "lycee";
 
-/** EdiScolaire travaille exclusivement sur le français : les domaines remplacent les matières. */
+/** Ecolic travaille exclusivement sur le français : les domaines remplacent les matières. */
 export type Domaine = "lecture" | "ecriture" | "langue" | "oral" | "litterature";
 
 export type ResourceKind = "livret" | "cours" | "fiche" | "formation";

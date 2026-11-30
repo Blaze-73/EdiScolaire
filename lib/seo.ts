@@ -11,8 +11,25 @@ export function organizationJsonLd() {
     url: site.url,
     logo: `${site.url}/icon.svg`,
     description: site.description,
+    slogan: site.tagline,
     telephone: site.phone,
     email: site.email,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: site.phone,
+        contactType: "customer service",
+        areaServed: "MA",
+        availableLanguage: ["fr", "ar"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: site.phone2,
+        contactType: "conseil et rédaction sur mesure",
+        areaServed: "MA",
+        availableLanguage: ["fr", "ar"],
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: site.city,

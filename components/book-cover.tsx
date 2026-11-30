@@ -106,7 +106,7 @@ export function BookCover({
             scale.meta,
           )}
         >
-          <span>EdiScolaire</span>
+          <span>Ecolic</span>
           <span>{cycleLabel}</span>
         </div>
 

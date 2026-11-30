@@ -49,7 +49,8 @@ export default function ConseilPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <ButtonLink
             href={whatsappLink(
-              "Bonjour EdiScolaire, je souhaite rencontrer le consultant pédagogique.",
+              "Bonjour Ecolic, je souhaite rencontrer le consultant pédagogique.",
+              site.whatsapp2,
             )}
             size="lg"
             external
@@ -143,7 +144,14 @@ export default function ConseilPage() {
                   Parlons de votre situation, pas de nos brochures.
                 </p>
                 <p className="mt-2 text-[0.85rem] text-paper/65">
-                  {site.hours} — sur rendez-vous, à Asilah ou à distance.
+                  Conseil & rédaction{"\u00A0"}:{" "}
+                  <a
+                    href={site.phone2Href}
+                    className="underline decoration-saffron/50 underline-offset-4 hover:text-paper"
+                  >
+                    {site.phone2}
+                  </a>{" "}
+                  — sur rendez-vous, à Asilah ou à distance.
                 </p>
               </div>
               <ButtonLink href="/contact" variant="light" size="lg" className="shrink-0">

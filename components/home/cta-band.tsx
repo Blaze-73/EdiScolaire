@@ -30,7 +30,7 @@ export function CtaBand() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
-              href={whatsappLink("Bonjour EdiScolaire, je souhaite des informations sur l’abonnement.")}
+              href={whatsappLink("Bonjour Ecolic, je souhaite des informations sur l’abonnement.")}
               external
               variant="outline"
               size="lg"

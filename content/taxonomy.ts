@@ -31,7 +31,7 @@ export const cycles: CycleInfo[] = [
   },
 ];
 
-/** Domaines du français (et non des matières : EdiScolaire est spécialisé en français). */
+/** Domaines du français (et non des matières : Ecolic est spécialisé en français). */
 export const domaines: Record<Domaine, string> = {
   lecture: "Lecture & compréhension",
   ecriture: "Expression écrite",

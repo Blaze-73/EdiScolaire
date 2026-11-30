@@ -1,4 +1,4 @@
-# EdiScolaire
+# Ecolic
 
 **Partenaire de l'enseignant(e) et de l'école.**
 

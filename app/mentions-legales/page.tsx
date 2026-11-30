@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Éditeur, hébergement et propriété intellectuelle du site EdiScolaire.",
+  description: "Éditeur, hébergement et propriété intellectuelle du site Ecolic.",
   alternates: { canonical: "/mentions-legales" },
   robots: { index: true, follow: true },
 };
@@ -38,7 +38,7 @@ export default function MentionsLegalesPage() {
         {
           heading: "Propriété intellectuelle",
           body: [
-            "L’ensemble des contenus présents sur ce site — livrets, fiches, documents d’exploitation, formations, textes, illustrations, marque et logo — est la propriété exclusive d’EdiScolaire et est protégé par le droit d’auteur.",
+            "L’ensemble des contenus présents sur ce site — livrets, fiches, documents d’exploitation, formations, textes, illustrations, marque et logo — est la propriété exclusive d’Ecolic et est protégé par le droit d’auteur.",
             "Toute reproduction, revente, diffusion publique ou mise à disposition de tiers, totale ou partielle, sans autorisation écrite préalable est interdite.",
             "L’achat d’un support ou un abonnement confère un droit d’usage personnel et non exclusif, limité à la classe de l’enseignant ou à l’établissement concerné.",
           ],
@@ -46,7 +46,7 @@ export default function MentionsLegalesPage() {
         {
           heading: "Liens externes",
           body: [
-            "Le site peut contenir des liens vers des services tiers (WhatsApp, messagerie électronique). EdiScolaire n’exerce aucun contrôle sur ces services et décline toute responsabilité quant à leur contenu ou à leurs conditions d’utilisation.",
+            "Le site peut contenir des liens vers des services tiers (WhatsApp, messagerie électronique). Ecolic n’exerce aucun contrôle sur ces services et décline toute responsabilité quant à leur contenu ou à leurs conditions d’utilisation.",
           ],
         },
         {

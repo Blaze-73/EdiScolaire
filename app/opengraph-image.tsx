@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "EdiScolaire — Partenaire de l’enseignant(e) et de l’école";
+export const alt = "Ecolic — Partenaire de l’enseignant(e) et de l’école";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             <div style={{ width: 26, height: 3, backgroundColor: "#d99a3e" }} />
           </div>
           <div style={{ fontSize: 30, fontWeight: 700, color: "#12211f", letterSpacing: -1 }}>
-            EdiScolaire
+            Ecolic
           </div>
         </div>
 

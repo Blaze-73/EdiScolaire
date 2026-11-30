@@ -91,7 +91,7 @@ export function Navbar() {
             className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.85rem] text-ink-2 transition-colors hover:text-ink xl:inline-flex"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sr-only">Appeler EdiScolaire au </span>
+            <span className="sr-only">Appeler Ecolic au </span>
             {site.phone}
           </a>
 
@@ -210,7 +210,7 @@ export function Navbar() {
                 {site.phone}
               </a>
               <a
-                href={whatsappLink("Bonjour EdiScolaire, je souhaite des informations.")}
+                href={whatsappLink("Bonjour Ecolic, je souhaite des informations.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 py-1"

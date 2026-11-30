@@ -18,12 +18,6 @@ export function PricingPreview() {
         <Reveal delay={0.1} className="mx-auto mt-12 max-w-4xl md:mt-14">
           <Plans />
         </Reveal>
-
-        <Reveal delay={0.15}>
-          <p className="mx-auto mt-6 max-w-4xl text-center text-[0.78rem] text-ink-3">
-            Tarifs de lancement. Paiement par virement ou en espèces à Asilah.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

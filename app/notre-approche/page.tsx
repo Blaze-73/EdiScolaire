@@ -53,14 +53,14 @@ export default function NotreApprochePage() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.08}>
               <p className="dropcap text-lead text-ink-2">
-                EdiScolaire est né d’un constat simple : les enseignants n’ont pas
+                Ecolic est né d’un constat simple : les enseignants n’ont pas
                 besoin de plus de ressources. Ils ont besoin des bonnes ressources, au bon
                 moment, dans un format qu’ils peuvent utiliser immédiatement. Notre travail
                 s’insère dans la réalité de la classe marocaine — livrets, documents
                 d’exploitation, fiches et formations, tous en français.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
-                EdiScolaire se situe au carrefour du parascolaire et de la formation continue.
+                Ecolic se situe au carrefour du parascolaire et de la formation continue.
                 Le parascolaire reprend ce qui n’est pas passé. La formation continue outille
                 l’enseignant pour qu’il fasse mieux, avec moins d’effort de préparation. Les
                 deux ensemble, c’est ce qui fait bouger les résultats.
@@ -136,7 +136,7 @@ export default function NotreApprochePage() {
               élèves le sentent dès la première séance. »
             </blockquote>
             <figcaption className="mt-4 text-[0.8rem] uppercase tracking-[0.12em] text-ink-3">
-              La direction pédagogique — EdiScolaire
+              La direction pédagogique — Ecolic
             </figcaption>
           </figure>
         </Reveal>

@@ -1,5 +1,4 @@
 import { Abonnement } from "@/components/home/abonnement";
-import { Axes } from "@/components/home/axes";
 import { CataloguePreview } from "@/components/home/catalogue-preview";
 import { CtaBand } from "@/components/home/cta-band";
 import { FaqSection } from "@/components/home/faq-section";
@@ -19,7 +18,6 @@ export default function HomePage() {
       <CycleStrip />
       <Abonnement />
       <Poles />
-      <Axes />
       <CataloguePreview />
       <PricingPreview />
       <SurMesure />

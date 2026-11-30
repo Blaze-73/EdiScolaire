@@ -35,7 +35,7 @@ export function ResourceDetail({
   const isIncluded = !resource.free && typeof resource.price !== "number";
   const suggestions = related(resource, 3);
 
-  const orderMessage = `Bonjour EdiScolaire, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
+  const orderMessage = `Bonjour Ecolic, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
 
   return (
     <main id="contenu">

@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <rect width="32" height="32" rx="7" fill="#12211f" />
-  <path d="M9 7.5h7.6l5 5V25H9z" fill="#faf6ec" />
-  <path d="M16.6 7.5l5 5h-5z" fill="#d99a3e" />
-  <g fill="#12211f" opacity="0.5">
-    <rect x="11.4" y="15" width="4.4" height="1.2" rx="0.6" />
-    <rect x="11.4" y="18" width="7.4" height="1.2" rx="0.6" />
-    <rect x="11.4" y="21" width="5.4" height="1.2" rx="0.6" />
-  </g>
+  <path
+    d="M15.1 8.9C12.4 7.2 9 6.5 4.8 7a1.4 1.4 0 0 0-1.2 1.4v14.2a1.4 1.4 0 0 0 1.6 1.4c3.9-.5 7.1.2 9.9 1.9z"
+    fill="#faf6ec"
+  />
+  <path
+    d="M16.9 8.9c2.7-1.7 6.1-2.4 10.3-1.9A1.4 1.4 0 0 1 28.4 8.4v14.2a1.4 1.4 0 0 1-1.6 1.4c-3.9-.5-7.1.2-9.9 1.9z"
+    fill="#faf6ec"
+    opacity="0.72"
+  />
+  <path d="M17.5 3.4h4.8v10.6l-2.4-1.9-2.4 1.9z" fill="#d99a3e" />
 </svg>

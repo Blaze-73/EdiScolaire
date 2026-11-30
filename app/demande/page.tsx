@@ -58,7 +58,10 @@ export default function DemandePage() {
                   commandes incluses chaque mois.
                 </p>
                 <a
-                  href={whatsappLink("Bonjour EdiScolaire, j’ai une demande de support sur mesure.")}
+                  href={whatsappLink(
+                    "Bonjour Ecolic, j’ai une demande de support sur mesure.",
+                    site.whatsapp2,
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-block text-[0.85rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
@@ -66,7 +69,7 @@ export default function DemandePage() {
                   Ou écrire directement sur WhatsApp
                 </a>
                 <p className="mt-3 text-[0.8rem] text-ink-3">
-                  {site.city} · {site.phone}
+                  Conseil & rédaction{"\u00A0"}: {site.phone2}
                 </p>
               </div>
             </Reveal>
@@ -77,6 +80,7 @@ export default function DemandePage() {
               <LeadForm
                 intent="commande sur mesure"
                 submitLabel="Envoyer ma demande"
+                channel={site.whatsapp2}
                 note="Décrivez précisément votre besoin : plus la demande est claire, plus le support sera juste."
                 fields={[
                   {

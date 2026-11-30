@@ -1,6 +1,6 @@
 export const faq = [
   {
-    question: "À qui s’adressent les ressources EdiScolaire ?",
+    question: "À qui s’adressent les ressources Ecolic ?",
     answer:
       "Aux enseignants et aux écoles, du préscolaire au lycée. Toutes nos ressources portent sur le français : lecture et compréhension, expression écrite, étude de la langue, oral et littérature. Chaque support est rattaché à un cycle, un domaine et un niveau précis, pour que vous trouviez en quelques secondes ce qui correspond à votre classe.",
   },

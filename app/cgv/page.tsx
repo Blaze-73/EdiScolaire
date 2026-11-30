@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Conditions générales de vente",
   description:
-    "Conditions de vente des livrets, fiches et abonnements EdiScolaire : prix, paiement, livraison, licence d’usage et résiliation.",
+    "Conditions de vente des livrets, fiches et abonnements Ecolic : prix, paiement, livraison, licence d’usage et résiliation.",
   alternates: { canonical: "/cgv" },
 };
 
@@ -18,16 +18,16 @@ export default function CgvPage() {
         {
           heading: "1. Objet",
           body: [
-            "Les présentes conditions régissent la vente de contenus pédagogiques numériques (livrets, fiches, documents d’exploitation, formations) et la souscription aux abonnements proposés par EdiScolaire.",
+            "Les présentes conditions régissent la vente de contenus pédagogiques numériques (livrets, fiches, documents d’exploitation, formations) et la souscription aux abonnements proposés par Ecolic.",
             "Toute commande implique l’acceptation sans réserve des présentes conditions.",
           ],
         },
         {
           heading: "2. Offres et prix",
           body: [
-            `L’abonnement enseignant est proposé à ${site.pricing.teacher}\u00A0DH par mois et l’abonnement école à ${site.pricing.school}\u00A0DH par mois, au tarif de lancement en vigueur.`,
+            `L’abonnement enseignant est proposé à ${site.pricing.teacher}\u00A0DH par mois et l’abonnement école à ${site.pricing.school}\u00A0DH par mois, au tarif en vigueur.`,
             "Les livrets peuvent également être achetés à l’unité, au prix indiqué sur leur fiche.",
-            "Les prix sont exprimés en dirhams marocains. EdiScolaire se réserve le droit de modifier ses tarifs, les abonnements en cours restant au prix souscrit jusqu’à leur prochaine échéance.",
+            "Les prix sont exprimés en dirhams marocains. Ecolic se réserve le droit de modifier ses tarifs, les abonnements en cours restant au prix souscrit jusqu’à leur prochaine échéance.",
           ],
         },
         {
@@ -75,7 +75,7 @@ export default function CgvPage() {
         {
           heading: "9. Responsabilité",
           body: [
-            "EdiScolaire met en œuvre les moyens nécessaires pour assurer la qualité pédagogique et l’exactitude de ses contenus. Les supports constituent des outils d’accompagnement : l’enseignant reste responsable de leur adaptation à sa classe et à son programme.",
+            "Ecolic met en œuvre les moyens nécessaires pour assurer la qualité pédagogique et l’exactitude de ses contenus. Les supports constituent des outils d’accompagnement : l’enseignant reste responsable de leur adaptation à sa classe et à son programme.",
           ],
         },
         {

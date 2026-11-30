@@ -33,20 +33,30 @@ const INTRO = "Notre action d’accompagnement de l’enseignant(e) repose sur\u
 
 const AXES = [
   {
-    accent: "bg-saffron-2",
+    n: "01",
     title: "L’enrichissement du dispositif didactique",
     purpose: "pour une prestation de qualité en classe",
     support: "Supports & Outils didactiques",
     detail: "adaptés aux besoins et aux pratiques de classe.",
+    card: "from-saffron-3 via-saffron/30 to-paper",
+    rule: "bg-saffron-2",
+    ghost: "group-hover:text-saffron-2/30",
+    dot: "bg-saffron-2",
+    supportTone: "text-ochre",
   },
   {
-    accent: "bg-clay",
+    n: "02",
     title: "L’accompagnement pédagogique et la formation",
     purpose: "pour des enseignants aux compétences continuellement développées et renforcées",
     support: "Documents & Ressources",
     detail: "pour développer, renforcer et enrichir les compétences pédagogiques des enseignants.",
+    card: "from-sage-3 via-sage-2/22 to-paper",
+    rule: "bg-sage",
+    ghost: "group-hover:text-sage/30",
+    dot: "bg-sage",
+    supportTone: "text-sage",
   },
-];
+] as const;
 
 function Word({
   text,
@@ -102,10 +112,7 @@ function Phrase() {
       <span className="sr-only">{PHRASE}</span>
       <span aria-hidden="true">
         {LINES.map((line, lineIndex) => (
-          <span
-            key={lineIndex}
-            className="block overflow-hidden pb-[0.14em] -mb-[0.14em]"
-          >
+          <span key={lineIndex} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             {line.map((word, wordIndex) => {
               const startIndex =
                 LINE_STARTS[lineIndex] +
@@ -131,47 +138,103 @@ function Phrase() {
 }
 
 /** Le propos de la plaquette, remis en page : deux axes, leurs supports. */
-function Feuille() {
+function Plaquette() {
+  const reduce = useReducedMotion();
+
   return (
     <article className="relative mx-auto w-full max-w-[27rem] lg:mx-0 lg:ms-auto">
       <div
         aria-hidden="true"
-        className="absolute -inset-3 -rotate-[1.2deg] rounded-[1.4rem] bg-paper-3/45 ring-1 ring-ink/5"
+        className="pointer-events-none absolute -inset-5 rounded-full opacity-80 blur-2xl"
+        style={{
+          background:
+            "radial-gradient(58% 58% at 20% 0%, color-mix(in oklch, var(--color-saffron) 45%, transparent), transparent 70%), radial-gradient(58% 58% at 100% 100%, color-mix(in oklch, var(--color-clay) 32%, transparent), transparent 70%)",
+        }}
       />
-      <div className="relative rounded-[1rem] bg-paper/90 p-5 ring-1 ring-ink/10 shadow-[0_2.2rem_3.2rem_-2.6rem_oklch(0.238_0.017_166/0.5)] sm:p-6">
-        <p className="font-display text-[0.98rem] italic leading-[1.45] text-ink">
+
+      <div className="relative overflow-hidden rounded-[1.15rem] border border-ink/10 bg-paper/90 p-5 shadow-[0_2.4rem_3.4rem_-2.4rem_oklch(0.238_0.017_166/0.5)] sm:p-6">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-saffron-2 via-clay to-sage-2"
+        />
+
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-[1rem] italic leading-[1.35] text-ink"
+        >
           Nous sommes à vos côtés.
           <br />
           Nous sommes à votre écoute.
-        </p>
+        </motion.p>
 
-        <div aria-hidden="true" className="my-4 h-px bg-line" />
-
-        <p className="text-fine font-medium leading-snug text-ink-2 text-balance">{INTRO}</p>
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-3 text-fine font-medium leading-snug text-balance text-ink-2"
+        >
+          {INTRO}
+        </motion.p>
 
         <ol className="mt-4 space-y-3">
-          {AXES.map((axe) => (
-            <li
-              key={axe.title}
-              className="rounded-[0.7rem] bg-paper-2/50 p-3.5 ring-1 ring-ink/[0.06]"
+          {AXES.map((axe, index) => (
+            <motion.li
+              key={axe.n}
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.55, delay: 0.16 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className={cn(
+                "group relative overflow-hidden rounded-[0.9rem] bg-gradient-to-br p-4 ps-5 ring-1 ring-ink/10",
+                "transition-[transform,box-shadow] duration-500 ease-out-quart",
+                "hover:-translate-y-1 hover:shadow-[0_1.1rem_1.8rem_-1.3rem_oklch(0.238_0.017_166/0.45)]",
+                axe.card,
+              )}
             >
-              <div className="flex items-start gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className={cn("mt-[0.4em] h-1.5 w-1.5 shrink-0 rounded-full", axe.accent)}
-                />
-                <div className="min-w-0">
-                  <h3 className="text-[0.9rem] font-semibold leading-[1.3] text-ink">
-                    {axe.title}
-                  </h3>
-                  <p className="mt-1 text-[0.78rem] leading-[1.5] text-ink-3">{axe.purpose}</p>
-                  <p className="mt-2.5 border-t border-ink/10 pt-2 text-[0.78rem] leading-[1.45] text-ink-2">
-                    <span className="font-semibold text-ink">{axe.support}</span>{" "}
+              <span aria-hidden="true" className={cn("absolute inset-y-0 start-0 w-[3px]", axe.rule)} />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute -top-5 -end-2 font-display text-[4.4rem] leading-none tracking-[-0.06em] text-ink/[0.08]",
+                  "transition-colors duration-500 ease-out-quart",
+                  axe.ghost,
+                )}
+              >
+                {axe.n}
+              </span>
+
+              <div className="relative">
+                <h3 className="max-w-[85%] font-display text-[1.02rem] leading-[1.2] tracking-[-0.015em] text-ink">
+                  {axe.title}
+                </h3>
+                <p className="mt-1 max-w-[90%] text-[0.78rem] leading-snug text-ink-2">{axe.purpose}</p>
+
+                <div className="mt-3 flex items-start gap-2.5 rounded-[0.55rem] bg-paper/80 px-3 py-2 ring-1 ring-ink/[0.06]">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full",
+                      axe.dot,
+                    )}
+                  />
+                  <p className="text-[0.76rem] leading-[1.45] text-ink-2">
+                    <span
+                      className={cn(
+                        "block text-[0.68rem] font-semibold uppercase tracking-[0.12em]",
+                        axe.supportTone,
+                      )}
+                    >
+                      {axe.support}
+                    </span>
                     {axe.detail}
                   </p>
                 </div>
               </div>
-            </li>
+            </motion.li>
           ))}
         </ol>
       </div>
@@ -200,7 +263,7 @@ export function Abonnement() {
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8">
-          <Feuille />
+          <Plaquette />
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { footerNavigation, site } from "@/lib/site";
+import { contacts, footerNavigation, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -16,10 +16,19 @@ export function Footer() {
           </p>
 
           <address className="mt-8 space-y-3 text-[0.9rem] not-italic text-paper/75">
-            <a href={site.phoneHref} className="flex items-start gap-3 hover:text-paper">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
-              <span>{site.phone}</span>
-            </a>
+            {contacts.map((contact) => (
+              <a
+                key={contact.phone}
+                href={contact.href}
+                className="flex items-start gap-3 hover:text-paper"
+              >
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
+                <span>
+                  {contact.phone}
+                  <span className="block text-[0.75rem] text-paper/45">{contact.label}</span>
+                </span>
+              </a>
+            ))}
             <a href={`mailto:${site.email}`} className="flex items-start gap-3 hover:text-paper">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
               <span>{site.email}</span>
@@ -29,10 +38,6 @@ export function Footer() {
               <span>
                 {site.city}, {site.country}
               </span>
-            </p>
-            <p className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
-              <span>{site.hours}</span>
             </p>
           </address>
         </div>
@@ -63,7 +68,7 @@ export function Footer() {
           aria-hidden="true"
           className="pointer-events-none -mb-3 select-none font-display text-[15vw] leading-[0.8] font-semibold tracking-[-0.05em] text-paper/[0.06] lg:-mb-6"
         >
-          EdiScolaire
+          Ecolic
         </p>
       </div>
 

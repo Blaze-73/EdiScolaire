@@ -60,10 +60,6 @@ export default function AbonnementPage() {
         <Reveal>
           <PlansSwitch />
         </Reveal>
-        <p className="mt-8 text-center text-[0.78rem] text-ink-3">
-          Tarifs de lancement, susceptibles d’évoluer. Paiement par virement ou en espèces à{" "}
-          {site.city}. Facture remise sur demande.
-        </p>
       </section>
 
       <section className="border-y border-line bg-paper-2/50 py-16 md:py-20">

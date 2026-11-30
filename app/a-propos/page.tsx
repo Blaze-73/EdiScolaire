@@ -26,7 +26,7 @@ export default function AProposPage() {
       <PageHeader
         eyebrow="À propos"
         title="Une maison d’édition pédagogique, à taille humaine."
-        lead="EdiScolaire conçoit des supports pour la classe — et accompagne ceux qui les utilisent."
+        lead="Ecolic conçoit des supports pour la classe — et accompagne ceux qui les utilisent."
       />
 
       <section className="shell py-16 md:py-24">

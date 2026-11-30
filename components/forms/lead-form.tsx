@@ -20,12 +20,21 @@ export function LeadForm({
   fields,
   submitLabel = "Envoyer la demande",
   note,
+  defaults,
+  context,
+  channel = site.whatsapp,
   className,
 }: {
   intent: string;
   fields: LeadField[];
   submitLabel?: string;
   note?: string;
+  /** Valeurs préremplies, par nom de champ. */
+  defaults?: Record<string, string>;
+  /** Ligne de contexte ajoutée au message (offre choisie, tarif…). */
+  context?: string;
+  /** Numéro WhatsApp qui reçoit la demande. */
+  channel?: string;
   className?: string;
 }) {
   const [message, setMessage] = useState<string | null>(null);
@@ -40,9 +49,15 @@ export function LeadForm({
       })
       .filter(Boolean);
 
-    const composed = [`Bonjour EdiScolaire,`, `Demande : ${intent}.`, "", ...lines].join("\n");
+    const composed = [
+      `Bonjour Ecolic,`,
+      `Demande : ${intent}.`,
+      ...(context ? [context] : []),
+      "",
+      ...lines,
+    ].join("\n");
     setMessage(composed);
-    window.open(whatsappLink(composed), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(composed, channel), "_blank", "noopener,noreferrer");
   }
 
   if (message) {
@@ -60,7 +75,7 @@ export function LeadForm({
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <a
-            href={whatsappLink(message)}
+            href={whatsappLink(message, channel)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.9rem] font-medium text-paper hover:bg-sage"
@@ -115,6 +130,7 @@ export function LeadForm({
                 name={field.name}
                 required={field.required}
                 placeholder={field.placeholder}
+                defaultValue={defaults?.[field.name]}
                 rows={4}
                 className="mt-2 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3/70 focus:border-saffron-2 focus:bg-paper focus:outline-none"
               />
@@ -124,7 +140,7 @@ export function LeadForm({
                   id={`field-${field.name}`}
                   name={field.name}
                   required={field.required}
-                  defaultValue=""
+                  defaultValue={defaults?.[field.name] ?? ""}
                   className="w-full appearance-none rounded-lg border border-line bg-paper-2/40 py-3 ps-3.5 pe-10 text-[0.92rem] text-ink focus:border-saffron-2 focus:bg-paper focus:outline-none"
                 >
                   <option value="" disabled>
@@ -148,6 +164,7 @@ export function LeadForm({
                 type={field.type ?? "text"}
                 required={field.required}
                 placeholder={field.placeholder}
+                defaultValue={defaults?.[field.name]}
                 className="mt-2 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3/70 focus:border-saffron-2 focus:bg-paper focus:outline-none"
               />
             )}
@@ -164,7 +181,7 @@ export function LeadForm({
           {submitLabel}
         </button>
         <p className="text-[0.75rem] leading-relaxed text-ink-3">
-          {note ?? "Réponse sous 24 h ouvrées. Aucune donnée transmise à un tiers."}
+          {note ?? "Vos informations servent uniquement à traiter votre demande."}
         </p>
       </div>
     </form>

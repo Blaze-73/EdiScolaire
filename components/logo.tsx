@@ -9,14 +9,18 @@ export function LogoMark({ className }: { className?: string }) {
       focusable="false"
       className={cn("h-8 w-8", className)}
     >
-      <path d="M5.5 2.5h13.2l7.8 7.8v19.2H5.5z" fill="currentColor" />
-      <path d="M18.7 2.5l7.8 7.8h-7.8z" fill="var(--color-saffron)" />
-      <g fill="var(--color-paper)" opacity="0.92">
-        <rect x="9.6" y="12.6" width="7.4" height="1.5" rx="0.75" />
-        <rect x="9.6" y="16.6" width="12.2" height="1.5" rx="0.75" />
-        <rect x="9.6" y="20.6" width="5.6" height="1.5" rx="0.75" />
-        <rect x="9.6" y="24.6" width="9.4" height="1.5" rx="0.75" />
-      </g>
+      {/* Livre ouvert : la page de gauche, puis celle de droite, plus claire. */}
+      <path
+        d="M15.1 8.5C12.4 6.8 9 6.1 4.8 6.6a1.4 1.4 0 0 0-1.2 1.4v15.4a1.4 1.4 0 0 0 1.6 1.4c3.9-.5 7.1.2 9.9 1.9z"
+        fill="currentColor"
+      />
+      <path
+        d="M16.9 8.5c2.7-1.7 6.1-2.4 10.3-1.9A1.4 1.4 0 0 1 28.4 8v15.4a1.4 1.4 0 0 1-1.6 1.4c-3.9-.5-7.1.2-9.9 1.9z"
+        fill="currentColor"
+        opacity="0.72"
+      />
+      {/* Signet safran : la marque de la maison d'édition. */}
+      <path d="M17.5 2.6h4.8v10.6l-2.4-1.9-2.4 1.9z" fill="var(--color-saffron)" />
     </svg>
   );
 }
@@ -39,7 +43,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label="EdiScolaire — accueil"
+      aria-label="Ecolic — accueil"
       className={cn(
         "group inline-flex items-center gap-2.5 transition-opacity hover:opacity-85",
         large && "gap-2.5 sm:gap-3",
@@ -60,7 +64,7 @@ export function Logo({
             large ? "text-[1.32rem] sm:text-[1.5rem] md:text-[1.65rem]" : "text-[1.32rem]",
           )}
         >
-          EdiScolaire<span className="text-saffron-2">.</span>
+          Ecolic<span className="text-saffron-2">.</span>
         </span>
       ) : null}
     </Link>

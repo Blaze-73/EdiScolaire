@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -11,29 +10,15 @@ const plans = [
     name: "Enseignant",
     tagline: "Pour un enseignant, tous les domaines du français.",
     price: { monthly: site.pricing.teacher, yearly: site.pricing.teacherYearly },
-    features: [
-      "Accès à toutes les ressources PDF",
-      "Nouveautés publiées chaque mois",
-      "Aucune limite de téléchargement",
-      "2 commandes sur mesure par mois",
-      "Assistance par WhatsApp",
-    ],
-    cta: { label: "Choisir Enseignant", href: "/contact?offre=enseignant" },
+    cta: { label: "Choisir" },
     featured: false,
   },
   {
     id: "ecole",
     name: "École",
-    tagline: "Pour l’établissement et son équipe.",
+    tagline: "Pour l’établissement.",
     price: { monthly: site.pricing.school, yearly: site.pricing.schoolYearly },
-    features: [
-      "Tout l’abonnement enseignant",
-      "Jusqu’à 10 enseignants",
-      "1 livret sur mesure par mois",
-      "Une réunion pédagogique par an",
-      "Facture au nom de l’établissement",
-    ],
-    cta: { label: "Demander un devis", href: "/ecoles" },
+    cta: { label: "Choisir" },
     featured: true,
   },
 ];
@@ -49,6 +34,9 @@ export function Plans({
     <div className={cn("grid gap-5 md:grid-cols-2", className)}>
       {plans.map((plan) => {
         const amount = plan.price[period];
+        const href = `/contact?offre=${plan.id}&periode=${
+          period === "monthly" ? "mensuel" : "annuel"
+        }#demande`;
         return (
           <div
             key={plan.id}
@@ -131,26 +119,9 @@ export function Plans({
               </p>
             )}
 
-            <ul className="mt-7 space-y-2.5">
-              {plan.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2.5 text-[0.875rem]">
-                  <Check
-                    className={cn(
-                      "mt-0.5 h-4 w-4 shrink-0",
-                      plan.featured ? "text-saffron" : "text-saffron-2",
-                    )}
-                    aria-hidden="true"
-                  />
-                  <span className={plan.featured ? "text-paper/85" : "text-ink-2"}>
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 pt-1">
+            <div className="mt-auto pt-8">
               <ButtonLink
-                href={plan.cta.href}
+                href={href}
                 variant={plan.featured ? "light" : "outline"}
                 size="lg"
                 className="w-full"

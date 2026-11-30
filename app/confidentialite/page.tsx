@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
   description:
-    "Quelles données EdiScolaire collecte, pourquoi, combien de temps et comment exercer vos droits.",
+    "Quelles données Ecolic collecte, pourquoi, combien de temps et comment exercer vos droits.",
   alternates: { canonical: "/confidentialite" },
 };
 
@@ -31,7 +31,7 @@ export default function ConfidentialitePage() {
         {
           heading: "3. Base légale",
           body: [
-            "Le traitement repose sur l’exécution du contrat (abonnement, commande), sur votre consentement (communications) et sur l’intérêt légitime d’EdiScolaire (amélioration des contenus).",
+            "Le traitement repose sur l’exécution du contrat (abonnement, commande), sur votre consentement (communications) et sur l’intérêt légitime d’Ecolic (amélioration des contenus).",
           ],
         },
         {
