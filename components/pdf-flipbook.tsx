@@ -60,12 +60,24 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
   useEffect(() => {
     const node = wrapRef.current;
     if (!node) return;
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry) setWidth(Math.round(entry.contentRect.width));
-    });
+
+    const measure = () => {
+      const next = Math.round(node.getBoundingClientRect().width);
+      if (next > 0) setWidth(next);
+    };
+
+    // Mesure immédiate : un onglet en arrière-plan ne reçoit pas de ResizeObserver.
+    measure();
+    const frame = requestAnimationFrame(measure);
+    const observer = new ResizeObserver(measure);
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener("resize", measure);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   const renderPage = useCallback(
@@ -97,6 +109,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
     let cancelled = false;
 
     (async () => {
+      try {
       for (const number of [page, page + 1, page - 1]) {
         if (cancelled || number < 1 || number > numPages) continue;
         if (cache.current.has(number)) continue;
@@ -106,6 +119,9 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
         setImages((current) => ({ ...current, [number]: rendered.url }));
         setPrefetched((current) => [...current, number]);
         if (number === 1) setRatio(rendered.ratio);
+      }
+      } catch {
+        // Une page qui ne se rend pas laisse le lecteur sur le PDF téléchargeable.
       }
     })();
 
@@ -168,10 +184,21 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
         }}
         className="rounded-[0.9rem] outline-none focus-visible:ring-2 focus-visible:ring-saffron-2 focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
       >
-        <div ref={wrapRef} style={{ perspective: "2000px" }}>
-          <div
-            className={`relative overflow-hidden rounded-[4px] border border-ink/10 bg-paper-2 ${shadow}`}
-            style={{ aspectRatio: String(ratio) }}
+        <div ref={wrapRef}>
+          <motion.div
+            drag={flip ? false : "x"}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.16}
+            dragMomentum={false}
+            dragSnapToOrigin
+            onDragEnd={(_, info) => {
+              const swipe = info.offset.x;
+              const speed = info.velocity.x;
+              if (swipe < -48 || speed < -450) go("next");
+              else if (swipe > 48 || speed > 450) go("prev");
+            }}
+            className={`relative touch-pan-y overflow-hidden rounded-[4px] border border-ink/10 bg-paper-2 select-none ${shadow}`}
+            style={{ aspectRatio: String(ratio), perspective: "1400px", transformStyle: "preserve-3d" }}
           >
             {baseUrl ? (
               <img
@@ -210,7 +237,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
                 transition={{ duration: FLIP_MS / 1000, ease: "easeInOut" }}
               />
             ) : null}
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -247,7 +274,8 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
       </div>
 
       <p className="mt-3 text-center text-[0.75rem] text-ink-3">
-        Tournez les pages avec les flèches, ou au clavier avec ← et →.
+        Balayez la page vers la gauche ou la droite, ou utilisez les flèches (et ← → au
+        clavier).
       </p>
     </div>
   );
