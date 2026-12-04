@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, frequency: "weekly" },
     { path: "/librairie", priority: 0.9, frequency: "weekly" },
     { path: "/fiches", priority: 0.9, frequency: "weekly" },
+    { path: "/extrait", priority: 0.9, frequency: "monthly" },
     { path: "/cours", priority: 0.9, frequency: "weekly" },
     { path: "/formation", priority: 0.8, frequency: "weekly" },
     { path: "/conseil", priority: 0.8, frequency: "monthly" },

@@ -102,7 +102,7 @@ export function HeroStack() {
           className="absolute bottom-[1%] start-0 z-30"
         >
           <Link
-            href="/fiches"
+            href="/extrait"
             className="group flex items-center gap-3 rounded-xl border border-line bg-paper px-3.5 py-3 shadow-[0_10px_30px_-18px_rgba(18,33,31,0.5)] transition-transform duration-300 ease-out-quart hover:-translate-y-0.5"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron-3 text-ink">
@@ -110,7 +110,7 @@ export function HeroStack() {
             </span>
             <span className="leading-tight">
               <span className="block text-[0.82rem] font-medium text-ink">Extrait gratuit</span>
-              <span className="block text-[0.7rem] text-ink-3">Fiche prête à imprimer</span>
+              <span className="block text-[0.7rem] text-ink-3">Livret dès 7 ans — 40 pages</span>
             </span>
           </Link>
         </motion.div>
