@@ -54,17 +54,24 @@ export function Logo({
       <LogoMark
         className={cn(
           "shrink-0 transition-transform duration-500 ease-out-quart group-hover:-rotate-3",
-          large ? "h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10" : "h-8 w-8",
+          large ? "h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10" : "h-8 w-8",
+          inverted ? "text-saffron" : "text-clay",
         )}
       />
       {showWordmark ? (
         <span
           className={cn(
             "font-display leading-none font-semibold tracking-[-0.035em]",
-            large ? "text-[1.32rem] sm:text-[1.5rem] md:text-[1.65rem]" : "text-[1.32rem]",
+            large
+              ? "text-[2rem] sm:text-[1.8rem] md:text-[1.9rem]"
+              : "text-[1.45rem]",
+            inverted
+              ? "text-paper"
+              : "bg-gradient-to-r from-saffron-2 via-clay to-pole-librairie bg-clip-text text-transparent",
           )}
         >
-          Ecolic<span className="text-saffron-2">.</span>
+          Ecolic
+          <span className={inverted ? "text-saffron" : "text-pole-fiches"}>.</span>
         </span>
       ) : null}
     </Link>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { navigation, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -86,15 +86,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={site.phoneHref}
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.85rem] text-ink-2 transition-colors hover:text-ink xl:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sr-only">Appeler Ecolic au </span>
-            {site.phone}
-          </a>
-
           <Link
             href="/abonnement"
             className="group hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage min-[381px]:inline-flex md:hidden"
@@ -205,10 +196,6 @@ export function Navbar() {
             </div>
 
             <div className="mt-8 space-y-2 border-t border-line-soft pt-6 text-sm text-ink-2">
-              <a href={site.phoneHref} className="flex items-center gap-2 py-1">
-                <Phone className="h-4 w-4 text-ink-3" aria-hidden="true" />
-                {site.phone}
-              </a>
               <a
                 href={whatsappLink("Bonjour Ecolic, je souhaite des informations.")}
                 target="_blank"
@@ -217,9 +204,7 @@ export function Navbar() {
               >
                 WhatsApp
               </a>
-              <p className="pt-2 text-micro uppercase text-ink-3">
-                {site.city} · {site.country}
-              </p>
+              <p className="pt-2 text-micro uppercase text-ink-3">{site.country}</p>
             </div>
           </motion.div>
         ) : null}

@@ -2,19 +2,19 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { GraduationCap, Layers } from "lucide-react";
 import { Eyebrow } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
 const PHRASE =
-  "Votre abonnement vous donne accès à nos diverses ressources d’enseignement et de formation.";
+  "Votre abonnement vous donne accès à toutes nos ressources et formations.";
 
 /** La phrase, découpée en lignes puis en mots pour l’animation lettre à lettre. */
 const LINES: { text: string; className?: string }[][] = [
   [{ text: "Votre" }, { text: "abonnement" }],
-  [{ text: "vous" }, { text: "donne" }, { text: "accès", className: "italic" }, { text: "à" }],
-  [{ text: "nos" }, { text: "diverses" }, { text: "ressources" }],
-  [{ text: "d’enseignement" }],
-  [{ text: "et" }, { text: "de" }, { text: "formation", className: "italic" }],
+  [{ text: "vous" }, { text: "donne" }, { text: "accès", className: "italic" }],
+  [{ text: "à" }, { text: "toutes" }, { text: "nos" }, { text: "ressources" }],
+  [{ text: "et" }, { text: "formations", className: "italic" }],
 ];
 
 /** Rang de la première lettre de chaque ligne, pour un décalage continu. */
@@ -29,32 +29,36 @@ const hidden = { y: "0.85em", rotateX: -78, opacity: 0 };
 const shown = { y: 0, rotateX: 0, opacity: 1 };
 
 /** Texte de la plaquette, recomposé (l’image d’origine n’est plus affichée). */
-const INTRO = "Notre action d’accompagnement de l’enseignant(e) repose sur\u00A0:";
+const INTRO = "Notre accompagnement repose sur\u00A0:";
 
 const AXES = [
   {
     n: "01",
+    icon: Layers,
     title: "L’enrichissement du dispositif didactique",
     purpose: "pour une prestation de qualité en classe",
     support: "Supports & Outils didactiques",
     detail: "adaptés aux besoins et aux pratiques de classe.",
-    card: "from-saffron-3 via-saffron/30 to-paper",
-    rule: "bg-saffron-2",
+    card: "from-saffron-3 via-saffron/35 to-paper-2",
+    ring: "ring-saffron/50",
+    edge: "bg-saffron-2",
+    badge: "bg-saffron/20 text-ochre ring-saffron/45",
     ghost: "group-hover:text-saffron-2/30",
-    dot: "bg-saffron-2",
-    supportTone: "text-ochre",
+    chip: "bg-paper/85 text-ochre ring-saffron/35",
   },
   {
     n: "02",
+    icon: GraduationCap,
     title: "L’accompagnement pédagogique et la formation",
     purpose: "pour des enseignants aux compétences continuellement développées et renforcées",
     support: "Documents & Ressources",
     detail: "pour développer, renforcer et enrichir les compétences pédagogiques des enseignants.",
-    card: "from-sage-3 via-sage-2/22 to-paper",
-    rule: "bg-sage",
+    card: "from-sage-3 via-sage-2/25 to-paper-2",
+    ring: "ring-sage/25",
+    edge: "bg-sage",
+    badge: "bg-sage/12 text-sage ring-sage/30",
     ghost: "group-hover:text-sage/30",
-    dot: "bg-sage",
-    supportTone: "text-sage",
+    chip: "bg-paper/85 text-sage ring-sage/25",
   },
 ] as const;
 
@@ -163,19 +167,7 @@ function Plaquette() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-[1rem] italic leading-[1.35] text-ink"
-        >
-          Nous sommes à vos côtés.
-          <br />
-          Nous sommes à votre écoute.
-        </motion.p>
-
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-3 text-fine font-medium leading-snug text-balance text-ink-2"
+          className="text-fine font-medium leading-snug text-balance text-ink-2"
         >
           {INTRO}
         </motion.p>
@@ -189,17 +181,18 @@ function Plaquette() {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.55, delay: 0.16 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
-                "group relative overflow-hidden rounded-[0.9rem] bg-gradient-to-br p-4 ps-5 ring-1 ring-ink/10",
+                "group relative overflow-hidden rounded-[1rem] bg-gradient-to-br p-4 ps-5 ring-1",
                 "transition-[transform,box-shadow] duration-500 ease-out-quart",
                 "hover:-translate-y-1 hover:shadow-[0_1.1rem_1.8rem_-1.3rem_oklch(0.238_0.017_166/0.45)]",
                 axe.card,
+                axe.ring,
               )}
             >
-              <span aria-hidden="true" className={cn("absolute inset-y-0 start-0 w-[3px]", axe.rule)} />
+              <span aria-hidden="true" className={cn("absolute inset-y-0 start-0 w-[3px]", axe.edge)} />
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute -top-5 -end-2 font-display text-[4.4rem] leading-none tracking-[-0.06em] text-ink/[0.08]",
+                  "pointer-events-none absolute -top-6 -end-2 font-display text-[4.6rem] leading-none tracking-[-0.06em] text-ink/[0.07]",
                   "transition-colors duration-500 ease-out-quart",
                   axe.ghost,
                 )}
@@ -208,30 +201,29 @@ function Plaquette() {
               </span>
 
               <div className="relative">
-                <h3 className="max-w-[85%] font-display text-[1.02rem] leading-[1.2] tracking-[-0.015em] text-ink">
-                  {axe.title}
-                </h3>
-                <p className="mt-1 max-w-[90%] text-[0.78rem] leading-snug text-ink-2">{axe.purpose}</p>
-
-                <div className="mt-3 flex items-start gap-2.5 rounded-[0.55rem] bg-paper/80 px-3 py-2 ring-1 ring-ink/[0.06]">
+                <div className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full",
-                      axe.dot,
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1",
+                      axe.badge,
                     )}
-                  />
-                  <p className="text-[0.76rem] leading-[1.45] text-ink-2">
-                    <span
-                      className={cn(
-                        "block text-[0.68rem] font-semibold uppercase tracking-[0.12em]",
-                        axe.supportTone,
-                      )}
-                    >
-                      {axe.support}
-                    </span>
-                    {axe.detail}
+                  >
+                    <axe.icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.9} />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.05rem] leading-[1.2] tracking-[-0.015em] text-ink">
+                      {axe.title}
+                    </h3>
+                    <p className="mt-1 text-[0.78rem] leading-snug text-ink-2">{axe.purpose}</p>
+                  </div>
+                </div>
+
+                <div className={cn("mt-3 rounded-[0.6rem] px-3 py-2 ring-1", axe.chip)}>
+                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.13em]">
+                    {axe.support}
                   </p>
+                  <p className="mt-1 text-[0.76rem] leading-[1.45] text-ink-2">{axe.detail}</p>
                 </div>
               </div>
             </motion.li>

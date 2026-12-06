@@ -86,18 +86,17 @@ export function Poles() {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Notre catalogue"
             title={
               <span id="poles-titre">
-                Nos pôles de ressources,{" "}
+                Nos ressources,{" "}
                 <span className="italic">du support au conseil</span>.
               </span>
             }
-            lead="Cinq familles de supports, classées par cycle et par domaine du français. La dernière ne vend rien : elle accompagne le travail réel."
+            lead="Cinq familles de supports, par cycle et par domaine du français."
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:mt-14 xl:grid-cols-5 xl:gap-3.5">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
           {poles.map((pole, index) => {
             const accent = accents[pole.accent];
             const Icon = accent.icon;
@@ -107,55 +106,57 @@ export function Poles() {
                 <Link
                   href={pole.href}
                   style={{ "--pole": accent.halo } as CSSProperties}
-                  className="pole-card group relative flex h-full flex-col overflow-hidden rounded-[1rem] border border-ink/10 bg-paper/55 p-3.5"
+                  className="pole-card group relative flex h-full flex-col overflow-hidden rounded-[1rem] border border-ink/10 bg-paper/55 p-4 sm:p-5"
                 >
-                  <div className="relative z-10 ps-9">
+                  <div className="relative z-10 flex items-center gap-2.5">
                     <span
-                      aria-hidden="true"
-                      className="absolute inset-y-0 start-0 flex items-center"
+                      className={cn(
+                        "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paper ring-1 ring-ink/10 sm:h-12 sm:w-12",
+                        "transition-[background-color,transform,box-shadow] duration-500 ease-out-quart",
+                        "group-hover:scale-[1.08] group-hover:ring-0 group-hover:shadow-[0_6px_12px_-6px_color-mix(in_oklch,var(--pole)_70%,transparent)]",
+                        accent.iconHover,
+                      )}
                     >
-                      <span
+                      <Icon
                         className={cn(
-                          "flex h-[1.85rem] w-[1.85rem] items-center justify-center rounded-full bg-paper ring-1 ring-ink/10",
-                          "transition-[background-color,transform,box-shadow] duration-500 ease-out-quart",
-                          "group-hover:scale-[1.08] group-hover:ring-0 group-hover:shadow-[0_6px_12px_-6px_color-mix(in_oklch,var(--pole)_70%,transparent)]",
-                          accent.iconHover,
+                          "h-6 w-6 transition-colors duration-300 sm:h-[1.4rem] sm:w-[1.4rem]",
+                          "group-hover:text-white",
+                          accent.iconColor,
                         )}
-                      >
-                        <Icon
-                          className={cn(
-                            "h-[1.05rem] w-[1.05rem] transition-colors duration-300",
-                            "group-hover:text-white",
-                            accent.iconColor,
-                          )}
-                          strokeWidth={1.9}
-                        />
-                      </span>
+                        strokeWidth={1.9}
+                      />
                     </span>
                     <div
                       className={cn(
-                        "flex min-h-[2.2rem] items-center rounded-[4px] px-2.5 py-1.5",
+                        "flex min-h-[2.5rem] flex-1 items-center rounded-[5px] px-3 py-2 sm:min-h-[3.6rem]",
                         "transition-[filter,box-shadow] duration-500 ease-out-quart",
                         "group-hover:brightness-[1.08] group-hover:shadow-[0_8px_16px_-14px_oklch(0.238_0.017_166/0.8)]",
                         accent.tab,
                       )}
                     >
-                      <h3 className="text-[0.78rem] leading-[1.25] font-semibold tracking-[0.005em] text-white">
+                      <h3 className="w-full text-center text-[0.9rem] leading-[1.25] font-semibold tracking-[0.005em] text-white">
                         {pole.label}
                       </h3>
                     </div>
                   </div>
 
-                  <div className={cn("relative z-10 mt-2.5 flex-1 rounded-[8px] px-3 py-2.5", accent.tint)}>
-                    <p className="text-[0.78rem] leading-[1.55] text-ink-2">{pole.description}</p>
+                  <div
+                    className={cn(
+                      "relative z-10 mt-3 w-full flex-1 rounded-[8px] px-3.5 py-3",
+                      accent.tint,
+                    )}
+                  >
+                    <p className="text-center text-[0.85rem] leading-[1.6] text-ink-2 sm:text-left">
+                      {pole.description}
+                    </p>
                   </div>
 
-                  <div className="relative z-10 flex flex-wrap gap-1.5 pt-4">
+                  <div className="relative z-10 flex w-full flex-wrap gap-1.5 pt-5 max-sm:justify-center">
                     {pole.pills.map((pill) => (
                       <span
                         key={pill}
                         className={cn(
-                          "rounded-[3px] px-1.5 py-[0.15rem] text-[0.58rem] font-semibold tracking-[0.04em] uppercase text-white",
+                          "rounded-[3px] px-2 py-1 text-[0.62rem] font-semibold tracking-[0.04em] uppercase text-white",
                           pills[pill].className,
                         )}
                       >

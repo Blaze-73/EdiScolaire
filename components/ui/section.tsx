@@ -13,15 +13,11 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "flex items-center gap-2.5 text-micro uppercase",
-        inverted ? "text-paper/55" : "text-ink-3",
+        "text-micro font-semibold uppercase",
+        inverted ? "text-paper/80" : "text-ink-2",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn("h-px w-7", inverted ? "bg-saffron" : "bg-saffron-2")}
-      />
       {children}
     </p>
   );

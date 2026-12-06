@@ -8,7 +8,7 @@ const plans = [
   {
     id: "enseignant",
     name: "Enseignant",
-    tagline: "Pour un enseignant, tous les domaines du français.",
+    tagline: "Tous les domaines du français.",
     price: { monthly: site.pricing.teacher, yearly: site.pricing.teacherYearly },
     cta: { label: "Choisir" },
     featured: false,
@@ -41,19 +41,19 @@ export function Plans({
           <div
             key={plan.id}
             className={cn(
-              "relative flex flex-col rounded-card p-6 md:p-8",
+              "relative flex flex-col rounded-card p-6 max-sm:text-center md:p-8",
               plan.featured
                 ? "bg-ink text-paper"
                 : "border border-line bg-paper/60 text-ink",
             )}
           >
             {plan.featured ? (
-              <span className="absolute -top-2.5 start-6 rounded-full bg-saffron px-3 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-ink">
+              <span className="absolute -top-2.5 start-6 rounded-full bg-saffron px-3 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-ink max-sm:start-1/2 max-sm:-translate-x-1/2">
                 Recommandé pour les écoles
               </span>
             ) : null}
 
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex items-baseline justify-between gap-4 max-sm:flex-col max-sm:items-center max-sm:gap-1">
               <h3
                 className={cn(
                   "font-display text-[1.5rem] leading-none tracking-[-0.03em]",
@@ -81,7 +81,7 @@ export function Plans({
               {plan.tagline}
             </p>
 
-            <p className="mt-6 flex items-baseline gap-0">
+            <p className="mt-6 flex items-baseline gap-0 max-sm:justify-center">
               <span
                 className={cn(
                   "font-display text-[3rem] leading-none tracking-[-0.04em]",

@@ -37,9 +37,6 @@ export function Parascolaire() {
                 Tout est écrit en français, relu par des enseignants en exercice et mis en page
                 pour l’impression. Rien n’est traduit, rien n’est laissé au hasard.
               </p>
-              <p className="mt-4 text-micro uppercase tracking-[0.16em] text-paper/40">
-                Asilah, Maroc — depuis 2026
-              </p>
             </div>
           </Reveal>
         </div>

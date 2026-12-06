@@ -9,9 +9,9 @@ export function PricingPreview() {
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="Abonnement"
+            eyebrow="Tarifs"
             title={<span id="tarifs-titre">Un tarif simple, par mois.</span>}
-            lead="Un seul abonnement, deux publics : l’enseignant seul ou l’établissement entier. Sans engagement, résiliable à tout moment."
+            lead="L’enseignant seul ou l’établissement entier. Sans engagement."
           />
         </Reveal>
 

@@ -20,7 +20,10 @@ export function ResourceCard({
 
   return (
     <article className={cn("group relative flex flex-col", className)}>
-      <Link href={resourceHref(resource)} className="flex h-full flex-col focus-visible:outline-none">
+      <Link
+        href={resourceHref(resource)}
+        className="flex h-full flex-col max-sm:items-center max-sm:text-center focus-visible:outline-none"
+      >
         <div className="relative transition-transform duration-500 ease-out-quart group-hover:-translate-y-1.5">
           <BookCover resource={resource} size={size} />
           {resource.free ? (
@@ -30,7 +33,7 @@ export function ResourceCard({
           ) : null}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-micro uppercase text-ink-3">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-micro uppercase text-ink-3 max-sm:justify-center">
           <span className="min-w-0">{kind}</span>
           <span aria-hidden="true">·</span>
           <span className="min-w-0">{cycle}</span>
@@ -44,7 +47,7 @@ export function ResourceCard({
           {resource.summary}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem]">
+        <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem] max-sm:justify-center">
           <span className="font-medium text-ink">{priceLabel(resource)}</span>
           <span className="inline-flex items-center gap-1.5 text-ink-2 transition-colors group-hover:text-ink">
             {resource.free ? "Télécharger" : "Découvrir"}
