@@ -146,7 +146,7 @@ function Plaquette() {
   const reduce = useReducedMotion();
 
   return (
-    <article className="relative mx-auto w-full max-w-[27rem] lg:mx-0 lg:ms-auto">
+    <article className="relative w-full">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-5 rounded-full opacity-80 blur-2xl"
@@ -156,7 +156,7 @@ function Plaquette() {
         }}
       />
 
-      <div className="relative overflow-hidden rounded-[1.15rem] border border-ink/10 bg-paper/90 p-5 shadow-[0_2.4rem_3.4rem_-2.4rem_oklch(0.238_0.017_166/0.5)] sm:p-6">
+      <div className="relative overflow-hidden rounded-[1.15rem] border border-ink/10 bg-paper/90 p-5 shadow-[0_2.4rem_3.4rem_-2.4rem_oklch(0.238_0.017_166/0.5)] sm:p-7">
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-saffron-2 via-clay to-sage-2"
@@ -172,7 +172,7 @@ function Plaquette() {
           {INTRO}
         </motion.p>
 
-        <ol className="mt-4 space-y-3">
+        <ol className="mt-5 grid gap-4 md:grid-cols-2">
           {AXES.map((axe, index) => (
             <motion.li
               key={axe.n}
@@ -248,13 +248,13 @@ export function Abonnement() {
         }}
       />
 
-      <div className="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-6">
+      <div className="shell relative">
+        <div className="max-w-[46rem]">
           <Eyebrow>L’abonnement</Eyebrow>
           <Phrase />
         </div>
 
-        <div className="lg:col-span-5 lg:col-start-8">
+        <div className="mt-10 lg:mt-14">
           <Plaquette />
         </div>
       </div>
