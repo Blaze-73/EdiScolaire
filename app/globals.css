@@ -247,68 +247,6 @@
       0 1px 0 0 color-mix(in oklch, var(--pole) 22%, transparent);
   }
 
-  /* Tuile de cycle : la couleur du niveau souligne la carte au survol. */
-  .cycle-card {
-    transition:
-      transform 420ms var(--ease-out-quart),
-      box-shadow 420ms var(--ease-out-quart),
-      border-color 320ms var(--ease-out-quart),
-      background-color 320ms var(--ease-out-quart);
-  }
-
-  .cycle-card::before {
-    content: "";
-    position: absolute;
-    inset-inline: 1rem;
-    top: -1px;
-    height: 2px;
-    border-radius: 999px;
-    background-color: var(--cycle);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 480ms var(--ease-out-quart);
-  }
-
-  .cycle-card:hover,
-  .cycle-card:focus-visible {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklch, var(--cycle) 32%, transparent);
-    background-image: radial-gradient(
-      120% 90% at 100% 0%,
-      color-mix(in oklch, var(--cycle) 11%, transparent),
-      transparent 62%
-    );
-    box-shadow: 0 1.1rem 2rem -1.5rem color-mix(in oklch, var(--cycle) 45%, transparent);
-  }
-
-  .cycle-card:hover::before,
-  .cycle-card:focus-visible::before {
-    transform: scaleX(1);
-  }
-
-  .cycle-dot {
-    background-color: var(--cycle);
-    transition:
-      box-shadow 320ms var(--ease-out-quart),
-      transform 320ms var(--ease-out-quart);
-  }
-
-  .cycle-card:hover .cycle-dot,
-  .cycle-card:focus-visible .cycle-dot {
-    transform: scale(1.25);
-    box-shadow: 0 0 0 4px color-mix(in oklch, var(--cycle) 18%, transparent);
-  }
-
-  .cycle-index {
-    color: color-mix(in oklch, var(--color-ink) 18%, transparent);
-    transition: color 320ms var(--ease-out-quart);
-  }
-
-  .cycle-card:hover .cycle-index,
-  .cycle-card:focus-visible .cycle-index {
-    color: var(--cycle);
-  }
-
   /* Editorial drop cap for intro paragraphs. */
   .dropcap::first-letter {
     font-family: var(--font-display);
