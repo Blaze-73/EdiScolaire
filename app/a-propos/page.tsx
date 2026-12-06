@@ -4,17 +4,15 @@ import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/section";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "Qui sommes-nous : une structure éditoriale installée à Asilah, qui écrit pour les enseignants de français et les établissements marocains, du préscolaire au lycée.",
+    "Qui sommes-nous : une structure éditoriale qui écrit pour les enseignants de français et les établissements marocains, du préscolaire au lycée.",
   alternates: { canonical: "/a-propos" },
 };
 
 const facts = [
-  { label: "Implantation", value: "Asilah, Maroc" },
   { label: "Cycles couverts", value: "Préscolaire → Lycée" },
   { label: "Formats", value: "PDF, un fichier par support" },
   { label: "Public", value: "Enseignants & écoles" },
@@ -44,8 +42,7 @@ export default function AProposPage() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.08}>
               <p className="text-lead text-ink-2">
-                Nous sommes installés à {site.city}, et nous écrivons pour la classe
-                marocaine. Notre catalogue tient en quatre objets : le livret, la fiche, le
+                Nous écrivons pour la classe marocaine. Notre catalogue tient en quatre objets : le livret, la fiche, le
                 document d’exploitation, la formation. Aucun ne sort sans avoir été relu, ni
                 sans avoir été testé sur le terrain.
               </p>

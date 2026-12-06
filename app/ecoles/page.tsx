@@ -112,7 +112,7 @@ export default function EcolesPage() {
                 </p>
                 <p className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-saffron-2" aria-hidden="true" />
-                  {site.city}, {site.country}
+                  {site.country}
                 </p>
               </div>
             </Reveal>

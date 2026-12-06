@@ -18,7 +18,7 @@ export default function MentionsLegalesPage() {
         {
           heading: "Éditeur du site",
           body: [
-            `Le site ${site.url.replace("https://", "")} est édité par ${site.legalName}, structure pédagogique établie à ${site.city}, ${site.region}, ${site.country}.`,
+            `Le site ${site.url.replace("https://", "")} est édité par ${site.legalName}, structure pédagogique indépendante.`,
             `Téléphone : ${site.phone} — E-mail : ${site.email}.`,
           ],
         },

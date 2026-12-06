@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     "collège",
     "lycée",
     "Maroc",
-    "Asilah",
   ],
   category: "education",
   alternates: { canonical: "/" },

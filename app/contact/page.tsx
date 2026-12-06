@@ -11,7 +11,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Joignez Ecolic par téléphone ou WhatsApp : abonnement, commande sur mesure, accompagnement d’école. Asilah, Maroc.",
+    "Joignez Ecolic par téléphone ou WhatsApp : abonnement, commande sur mesure, accompagnement d’école.",
   alternates: { canonical: "/contact" },
 };
 

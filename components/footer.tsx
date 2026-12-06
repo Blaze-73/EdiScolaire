@@ -35,9 +35,7 @@ export function Footer() {
             </a>
             <p className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
-              <span>
-                {site.city}, {site.country}
-              </span>
+              <span>{site.country}</span>
             </p>
           </address>
         </div>
@@ -93,7 +91,7 @@ export function Footer() {
                 Confidentialité
               </Link>
             </li>
-            <li className="text-paper/35">Conçu à {site.city}</li>
+            <li className="text-paper/35">Conçu pour la classe</li>
           </ul>
         </div>
       </div>

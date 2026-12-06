@@ -9,7 +9,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Conseil & accompagnement",
   description:
-    "Faire relire une progression, préparer une inspection, repenser une séance : un consultant pédagogique regarde votre travail avec vous, à Asilah ou à distance.",
+    "Faire relire une progression, préparer une inspection, repenser une séance : un consultant pédagogique regarde votre travail avec vous, à distance ou dans votre établissement.",
   alternates: { canonical: "/conseil" },
 };
 
@@ -34,7 +34,7 @@ const services = [
 const steps = [
   { title: "Vous exposez", text: "Votre situation, votre besoin, le délai dans lequel vous travaillez." },
   { title: "Nous cadrons", text: "Le format de l’accompagnement, sa durée et son tarif, validés ensemble." },
-  { title: "Nous travaillons", text: "Évaluation, conseils, ajustements — en présentiel à Asilah ou à distance." },
+  { title: "Nous travaillons", text: "Évaluation, conseils, ajustements — en présentiel ou à distance." },
   { title: "Vous repartez", text: "Avec des décisions concrètes et des supports à réutiliser en classe." },
 ];
 
@@ -44,7 +44,7 @@ export default function ConseilPage() {
       <PageHeader
         eyebrow="Conseil & accompagnement"
         title="Un espace dédié à vos travaux et à vos pratiques."
-        lead="Faire relire une progression, préparer une inspection, repenser une séance qui coince : nous regardons votre travail avec vous, à Asilah ou à distance."
+        lead="Faire relire une progression, préparer une inspection, repenser une séance qui coince : nous regardons votre travail avec vous, à distance ou dans votre établissement."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <ButtonLink
@@ -138,7 +138,7 @@ export default function ConseilPage() {
             <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-line bg-ink px-6 py-10 text-paper md:flex-row md:items-center md:px-12">
               <div>
                 <p className="text-micro uppercase text-paper/50">
-                  {site.city} · {site.country}
+                  {site.country}
                 </p>
                 <p className="mt-3 max-w-xl font-display text-[1.5rem] leading-tight tracking-[-0.02em] md:text-[1.75rem]">
                   Parlons de votre situation, pas de nos brochures.
@@ -151,7 +151,7 @@ export default function ConseilPage() {
                   >
                     {site.phone2}
                   </a>{" "}
-                  — sur rendez-vous, à Asilah ou à distance.
+                  — sur rendez-vous, à distance ou dans votre établissement.
                 </p>
               </div>
               <ButtonLink href="/contact" variant="light" size="lg" className="shrink-0">

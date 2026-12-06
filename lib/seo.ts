@@ -30,12 +30,6 @@ export function organizationJsonLd() {
         availableLanguage: ["fr", "ar"],
       },
     ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.city,
-      addressRegion: site.region,
-      addressCountry: site.countryCode,
-    },
     areaServed: { "@type": "Country", name: "Maroc" },
     knowsLanguage: ["fr", "ar"],
   };

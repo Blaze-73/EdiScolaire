@@ -32,7 +32,7 @@ export const faq = [
   {
     question: "Comment se passe le paiement ?",
     answer:
-      "Pour le moment, tout se règle directement avec nous. Dites-nous quelle offre vous intéresse, nous la confirmons, puis le paiement se fait par virement ou en espèces à Asilah. Une facture est remise sur demande, au nom de l’enseignant ou de l’établissement.",
+      "Pour le moment, tout se règle directement avec nous. Dites-nous quelle offre vous intéresse, nous la confirmons, puis le paiement se fait par virement ou en espèces. Une facture est remise sur demande, au nom de l’enseignant ou de l’établissement.",
   },
   {
     question: "Les fiches gratuites sont-elles complètes ?",

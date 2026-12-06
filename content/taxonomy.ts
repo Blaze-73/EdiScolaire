@@ -59,8 +59,7 @@ export const poles = [
     href: "/librairie",
     label: "Librairie",
     accent: "librairie",
-    description:
-      "Des livrets de soutien scolaire, exploitables en classe comme à la maison, en travail collectif.",
+    description: "Livrets de soutien, en classe comme à la maison.",
     pills: ["prescolaire", "primaire", "college"],
   },
   {
@@ -68,8 +67,7 @@ export const poles = [
     href: "/cours",
     label: "Documents d’exploitation",
     accent: "documents",
-    description:
-      "Des supports variés pour les activités d’entraînement et les projets, exploitables en classe comme à la maison.",
+    description: "Supports pour l’entraînement et les projets.",
     pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
@@ -77,8 +75,7 @@ export const poles = [
     href: "/fiches",
     label: "Fiches de leçons",
     accent: "fiches",
-    description:
-      "Fiches de leçons, posters éducatifs et cartes à exploiter en leçon ou en séance de consolidation.",
+    description: "Fiches de leçons, posters et cartes.",
     pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
@@ -86,8 +83,7 @@ export const poles = [
     href: "/formation",
     label: "Formation",
     accent: "formation",
-    description:
-      "Des leçons pour actualiser, consolider et enrichir vos connaissances théoriques et pratiques — exploitables individuellement ou comme supports de formation en groupe.",
+    description: "Leçons pour enrichir vos pratiques de classe.",
     pills: ["prescolaire", "primaire", "college"],
   },
   {
@@ -95,8 +91,7 @@ export const poles = [
     href: "/conseil",
     label: "Conseil & accompagnement",
     accent: "conseil",
-    description:
-      "Un espace dédié à l’évaluation de vos travaux, aux conseils personnalisés et à l’accompagnement pédagogique.",
+    description: "Évaluation, conseils et accompagnement.",
     pills: ["prescolaire", "primaire", "college"],
   },
 ] as const;

@@ -88,7 +88,7 @@ export default function OpengraphImage() {
           }}
         >
           <div>Librairie · Cours · Fiches · Formation · Conseil</div>
-          <div style={{ color: "#8a6a2f" }}>Asilah, Maroc</div>
+          <div style={{ color: "#8a6a2f" }}>Ressources pédagogiques en français</div>
         </div>
       </div>
     ),

@@ -2,7 +2,7 @@
 
 **Partenaire de l'enseignant(e) et de l'école.**
 
-Structure pédagogique basée à Asilah : livrets de soutien scolaire, documents
+Structure pédagogique indépendante : livrets de soutien scolaire, documents
 d'exploitation, fiches de leçons et formations — **exclusivement en français**, du
 préscolaire au lycée.
 
@@ -78,7 +78,7 @@ Les textes de positionnement viennent du document **« NOM SITE »** fourni par 
 4. **Pages légales** — `app/cgv`, `app/mentions-legales`, `app/confidentialite`
    sont des modèles à faire relire avant publication.
 
-Coordonnées actuelles : `+212 621 01 09 78` · Asilah, Maroc (`lib/site.ts`).
+Coordonnées actuelles : `+212 621 01 09 78` (`lib/site.ts`).
 
 ## Accessibilité & SEO
 
