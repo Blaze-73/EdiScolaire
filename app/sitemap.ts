@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/conseil", priority: 0.8, frequency: "monthly" },
     { path: "/abonnement", priority: 0.9, frequency: "monthly" },
     { path: "/ecoles", priority: 0.8, frequency: "monthly" },
-    { path: "/notre-approche", priority: 0.7, frequency: "monthly" },
     { path: "/demande", priority: 0.7, frequency: "monthly" },
     { path: "/contact", priority: 0.6, frequency: "monthly" },
     { path: "/a-propos", priority: 0.6, frequency: "monthly" },

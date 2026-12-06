@@ -63,7 +63,6 @@ export const footerNavigation = [
   {
     title: "Ecolic",
     links: [
-      { href: "/notre-approche", label: "Notre approche" },
       { href: "/ecoles", label: "Pour les écoles" },
       { href: "/a-propos", label: "À propos" },
       { href: "/demande", label: "Commande sur mesure" },

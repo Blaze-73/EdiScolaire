@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
@@ -74,11 +73,7 @@ export default function AProposPage() {
 
             <Reveal delay={0.2}>
               <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/notre-approche" size="lg">
-                  Notre approche
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/contact" variant="outline" size="lg">
+                <ButtonLink href="/contact" size="lg">
                   Nous écrire
                 </ButtonLink>
               </div>
