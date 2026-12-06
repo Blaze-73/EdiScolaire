@@ -43,7 +43,7 @@ export function HeroStack() {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative mx-auto w-full max-w-[23rem] sm:max-w-[28rem] lg:max-w-[33rem]">
+    <div className="relative mx-auto w-full max-w-[23rem] sm:max-w-[28rem] lg:max-w-[33rem] lg:-translate-y-2">
       <div
         aria-hidden="true"
         className="absolute inset-x-10 bottom-1 h-10 rounded-[50%] bg-ink/25 blur-2xl"
