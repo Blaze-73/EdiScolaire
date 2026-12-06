@@ -25,8 +25,8 @@ export function CtaBand() {
         </div>
         <Reveal delay={0.08} className="md:col-span-5">
           <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-            <ButtonLink href="/fiches" size="lg">
-              Voir les extraits
+            <ButtonLink href="/extrait" size="lg">
+              Feuilleter un extrait
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
