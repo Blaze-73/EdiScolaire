@@ -106,7 +106,7 @@ export function Poles() {
                 <Link
                   href={pole.href}
                   style={{ "--pole": accent.halo } as CSSProperties}
-                  className="pole-card group relative flex h-full flex-col overflow-hidden rounded-[1rem] border border-ink/10 bg-paper/55 p-4 sm:p-5"
+                  className="pole-card group relative flex h-full flex-col overflow-hidden rounded-[1rem] border border-ink/10 bg-paper/55 p-4 sm:px-4 sm:py-5"
                 >
                   <div className="relative z-10 flex items-center gap-2.5">
                     <span
@@ -151,12 +151,12 @@ export function Poles() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 flex w-full flex-wrap gap-1.5 pt-5 max-sm:justify-center">
+                  <div className="relative z-10 flex w-full flex-nowrap justify-center gap-1 pt-5">
                     {pole.pills.map((pill) => (
                       <span
                         key={pill}
                         className={cn(
-                          "rounded-[3px] px-2 py-1 text-[0.62rem] font-semibold tracking-[0.04em] uppercase text-white",
+                          "whitespace-nowrap rounded-[3px] px-[0.3rem] py-[0.2rem] text-[0.52rem] font-semibold tracking-[0.02em] uppercase text-white",
                           pills[pill].className,
                         )}
                       >

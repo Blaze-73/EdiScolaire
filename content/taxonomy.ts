@@ -60,7 +60,7 @@ export const poles = [
     label: "Librairie",
     accent: "librairie",
     description: "Livrets de soutien, en classe comme à la maison.",
-    pills: ["prescolaire", "primaire", "college"],
+    pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
     id: "cours",
