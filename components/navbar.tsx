@@ -7,12 +7,35 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { navigation, site, whatsappLink } from "@/lib/site";
+import { getBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  // Résolu côté navigateur : le layout reste statique et les pages marketing
+  // ne deviennent pas dynamiques à cause de l'authentification.
+  useEffect(() => {
+    const supabase = getBrowserSupabase();
+    if (!supabase) return;
+
+    let mounted = true;
+    void supabase.auth.getUser().then(({ data }) => {
+      if (mounted) setSignedIn(Boolean(data.user));
+    });
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session?.user));
+    });
+
+    return () => {
+      mounted = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -86,6 +109,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href={signedIn ? "/espace" : "/connexion"}
+            className="hidden items-center rounded-full px-3.5 py-2 text-[0.875rem] text-ink-2 transition-colors duration-200 hover:bg-paper-2 hover:text-ink md:inline-flex"
+          >
+            {signedIn ? "Mon espace" : "Connexion"}
+          </Link>
+
           <Link
             href="/abonnement"
             className="group hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage min-[381px]:inline-flex md:hidden"
@@ -196,6 +226,12 @@ export function Navbar() {
             </div>
 
             <div className="mt-8 space-y-2 border-t border-line-soft pt-6 text-sm text-ink-2">
+              <Link
+                href={signedIn ? "/espace" : "/connexion"}
+                className="flex items-center gap-2 py-1"
+              >
+                {signedIn ? "Mon espace" : "Connexion"}
+              </Link>
               <a
                 href={whatsappLink("Bonjour Ecolic, je souhaite des informations.")}
                 target="_blank"

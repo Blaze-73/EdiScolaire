@@ -4,6 +4,7 @@ import { BookCover } from "@/components/book-cover";
 import { cycles, kinds } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
 import { priceLabel, resourceHref } from "@/lib/catalogue";
+import { isPublic } from "@/lib/content-access";
 import { cn, titleText } from "@/lib/utils";
 
 export function ResourceCard({
@@ -17,6 +18,7 @@ export function ResourceCard({
 }) {
   const cycle = cycles.find((item) => item.id === resource.cycle)?.label ?? "";
   const kind = kinds[resource.kind].label;
+  const free = isPublic(resource);
 
   return (
     <article className={cn("group relative flex flex-col", className)}>
@@ -26,9 +28,9 @@ export function ResourceCard({
       >
         <div className="relative transition-transform duration-500 ease-out-quart group-hover:-translate-y-1.5">
           <BookCover resource={resource} size={size} />
-          {resource.free ? (
+          {free ? (
             <span className="absolute -top-2.5 -end-2 rounded-full bg-saffron px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm">
-              Extrait gratuit
+              Fiche offerte
             </span>
           ) : null}
         </div>
@@ -50,7 +52,7 @@ export function ResourceCard({
         <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem] max-sm:justify-center">
           <span className="font-medium text-ink">{priceLabel(resource)}</span>
           <span className="inline-flex items-center gap-1.5 text-ink-2 transition-colors group-hover:text-ink">
-            {resource.free ? "Télécharger" : "Découvrir"}
+            {free ? "Télécharger" : "Découvrir"}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
               aria-hidden="true"

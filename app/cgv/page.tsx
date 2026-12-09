@@ -13,7 +13,7 @@ export default function CgvPage() {
   return (
     <LegalPage
       title="Conditions générales de vente"
-      updated="novembre 2026"
+      updated="décembre 2026"
       sections={[
         {
           heading: "1. Objet",
@@ -46,7 +46,7 @@ export default function CgvPage() {
         {
           heading: "5. Livraison des contenus numériques",
           body: [
-            "Les contenus sont fournis au format PDF. Ils sont envoyés par WhatsApp ou par e-mail dans un délai de 24 heures ouvrées après confirmation du règlement.",
+            "Les contenus sont fournis au format PDF. L’accès à la bibliothèque est ouvert depuis l’espace membre du client dès la confirmation du règlement et l’activation de son compte. Les commandes sur mesure restent envoyées par WhatsApp ou par e-mail dans un délai de 24 heures ouvrées.",
             "Aucun support physique n’est expédié.",
           ],
         },
@@ -55,7 +55,8 @@ export default function CgvPage() {
           body: [
             "L’achat d’un support ou la souscription d’un abonnement confère un droit d’usage personnel, non exclusif et non transférable.",
             "L’enseignant peut imprimer et utiliser les documents pour ses propres classes. La revente, la diffusion publique, le partage sur des plateformes ou la modification suivie d’une rediffusion sont interdits.",
-            "Un abonnement école couvre les enseignants rattachés à l’établissement, dans la limite du nombre d’enseignants prévu par l’offre.",
+            "Un abonnement école est souscrit au nom de l’établissement : l’accès numérique est partagé par l’équipe enseignante concernée, dans la limite du nombre d’enseignants prévu par l’offre. La communication des identifiants en dehors de l’établissement est interdite ; elle entraîne la suspension de l’accès sans remboursement.",
+            "Les identifiants sont personnels et confidentiels. Toute utilisation simultanée anormale peut faire l’objet d’une vérification.",
           ],
         },
         {

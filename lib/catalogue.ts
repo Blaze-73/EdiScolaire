@@ -1,5 +1,6 @@
 import { resources } from "@/content/resources";
 import type { Cycle, Domaine, Resource, ResourceKind } from "@/content/types";
+import { isPublic } from "@/lib/content-access";
 import { formatPrice } from "@/lib/utils";
 
 export const allResources = resources;
@@ -38,7 +39,7 @@ export function filterResources(options: {
       if (options.kind && resource.kind !== options.kind) return false;
       if (options.cycle && resource.cycle !== options.cycle) return false;
       if (options.domaine && resource.domaine !== options.domaine) return false;
-      if (options.free && !resource.free) return false;
+      if (options.free && !isPublic(resource)) return false;
       return true;
     })
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -98,8 +99,11 @@ export function resourceHref(resource: Pick<Resource, "kind" | "slug">) {
   return `${basePaths[resource.kind]}/${resource.slug}`;
 }
 
-export function priceLabel(resource: Pick<Resource, "free" | "price">) {
-  if (resource.free) return "Gratuit";
+export function priceLabel(
+  resource: Pick<Resource, "free" | "price" | "kind" | "slug"> &
+    Partial<Pick<Resource, "visibility">>,
+) {
+  if (isPublic(resource)) return "Gratuit";
   if (typeof resource.price === "number") return formatPrice(resource.price);
   return "Inclus dans l’abonnement";
 }

@@ -46,7 +46,7 @@ const steps = [
 
 const included = [
   "Toutes les ressources de la bibliothèque",
-  "Jusqu’à 10 enseignants couverts",
+  "Un accès établissement pour toute l’équipe (jusqu’à 10 enseignants)",
   "1 livret sur mesure par mois",
   "Une réunion pédagogique par an",
   "Facture au nom de l’établissement",

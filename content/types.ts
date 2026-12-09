@@ -19,6 +19,13 @@ export interface Resource {
   pages: number;
   price?: number;
   free?: boolean;
+  /**
+   * Surcharge explicite de la politique d'accès (lib/content-access.ts).
+   * Par défaut : les trois fiches offertes sont publiques, le reste est réservé.
+   */
+  visibility?: "public" | "abonnes";
+  /** Chemin dans le bucket privé ; par défaut `livrets/<slug>.pdf`, etc. */
+  storagePath?: string;
   featured?: boolean;
   tone: CoverTone;
   publishedAt: string;

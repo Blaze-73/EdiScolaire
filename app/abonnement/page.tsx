@@ -22,7 +22,7 @@ const comparison = [
   ["Documents d’exploitation", "Tous", "Tous"],
   ["Formations pédagogiques", "Toutes", "Toutes"],
   ["Nouveautés mensuelles", "Incluses", "Incluses"],
-  ["Enseignants couverts", "1", "Jusqu’à 10"],
+  ["Accès à l’espace membre", "1 compte", "1 compte établissement"],
   ["Commandes sur mesure", "2 / mois", "1 livret / mois"],
   ["Réunion pédagogique annuelle", "—", "1 / an"],
   ["Facturation", "Au nom de l’enseignant", "Au nom de l’établissement"],
@@ -43,7 +43,7 @@ const included = [
   },
   {
     title: "Un accès simple",
-    text: "Aucun compte à créer, aucun mot de passe : vous commandez sur WhatsApp ou par e-mail, et vous recevez les fichiers en PDF.",
+    text: "Vous créez votre compte en deux minutes et toute la bibliothèque s’ouvre dès le paiement confirmé : lecture en ligne, téléchargement illimité, historique de vos documents.",
   },
 ];
 
@@ -55,7 +55,6 @@ export default function AbonnementPage() {
         title="Un abonnement, toutes les ressources."
         lead="Pas de crédits, pas de compteur : l’accès complet à la bibliothèque, aux nouveautés et à l’accompagnement. Sans engagement."
       />
-
       <section className="shell py-14 md:py-20">
         <Reveal>
           <PlansSwitch />

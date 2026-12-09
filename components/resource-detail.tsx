@@ -6,6 +6,7 @@ import {
   Check,
   FileText,
   Layers,
+  Lock,
   MessageCircle,
 } from "lucide-react";
 import { BookCover } from "@/components/book-cover";
@@ -16,6 +17,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
 import { formatDate, priceLabel, related, resourceHref } from "@/lib/catalogue";
+import { isGated } from "@/lib/content-access";
 import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 import { titleText } from "@/lib/utils";
@@ -31,8 +33,9 @@ export function ResourceDetail({
 }) {
   const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
   const kindLabel = kinds[resource.kind].label;
-  const isPurchasable = !resource.free && typeof resource.price === "number";
-  const isIncluded = !resource.free && typeof resource.price !== "number";
+  const gated = isGated(resource);
+  const isPurchasable = typeof resource.price === "number";
+  const isIncluded = typeof resource.price !== "number";
   const suggestions = related(resource, 3);
 
   const orderMessage = `Bonjour Ecolic, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
@@ -127,40 +130,71 @@ export function ResourceDetail({
                 </p>
               </div>
 
-              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                <ButtonLink
-                  href={whatsappLink(orderMessage)}
-                  external
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  {resource.free ? "Recevoir la fiche" : "Commander"}
-                </ButtonLink>
-                <ButtonLink
-                  href={`/contact?ressource=${resource.slug}`}
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  Poser une question
-                </ButtonLink>
-              </div>
+              {gated ? (
+                <>
+                  <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                    <ButtonLink
+                      href={`/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`}
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      <Lock className="h-4 w-4" aria-hidden="true" />
+                      Se connecter
+                    </ButtonLink>
+                    <ButtonLink
+                      href="/abonnement"
+                      variant="outline"
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      Voir l’abonnement
+                    </ButtonLink>
+                  </div>
 
-              <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
-                <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Envoi en PDF par WhatsApp ou par e-mail, dès la commande confirmée.
-              </p>
+                  <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
+                    <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Document réservé aux abonnés : lecture en ligne et téléchargement
+                    immédiat dès l’accès ouvert.
+                  </p>
 
-              {isIncluded ? (
-                <Link
-                  href="/abonnement"
-                  className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
-                >
-                  Voir l’abonnement
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              ) : null}
+                  {isPurchasable ? (
+                    <Link
+                      href={whatsappLink(orderMessage)}
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                    >
+                      Commander ce livret à l’unité
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                    <ButtonLink
+                      href={whatsappLink(orderMessage)}
+                      external
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Recevoir la fiche
+                    </ButtonLink>
+                    <ButtonLink
+                      href={`/contact?ressource=${resource.slug}`}
+                      variant="outline"
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      Poser une question
+                    </ButtonLink>
+                  </div>
+
+                  <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
+                    <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Fiche offerte : envoi en PDF par WhatsApp ou par e-mail.
+                  </p>
+                </>
+              )}
             </div>
           </Reveal>
         </div>

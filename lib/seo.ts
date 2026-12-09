@@ -1,6 +1,7 @@
 import type { Resource } from "@/content/types";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
 import { resourceHref } from "@/lib/catalogue";
+import { isPublic } from "@/lib/content-access";
 import { site } from "@/lib/site";
 
 export function organizationJsonLd() {
@@ -82,7 +83,7 @@ export function resourceJsonLd(resource: Resource) {
     learningResourceType: kinds[resource.kind].label,
     educationalLevel: resource.niveau,
     inLanguage: "fr",
-    isAccessibleForFree: Boolean(resource.free),
+    isAccessibleForFree: isPublic(resource),
     about: resource.domaine ? domaines[resource.domaine] : "Français",
     provider: {
       "@type": "EducationalOrganization",

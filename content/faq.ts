@@ -7,12 +7,12 @@ export const faq = [
   {
     question: "Comment recevoir les PDF après l’abonnement ?",
     answer:
-      "Vous nous écrivez sur WhatsApp ou par e-mail : nous confirmons votre offre, puis nous vous transmettons les fichiers en PDF. Aucun compte à créer, aucun envoi à attendre.",
+      "Vous créez votre compte sur le site, puis nous activons votre accès dès la confirmation du paiement. Ensuite, toute la bibliothèque s’ouvre depuis « Mon espace » : lecture en ligne et téléchargement des PDF, sans redemander un fichier à chaque fois.",
   },
   {
     question: "Puis-je utiliser les supports dans plusieurs classes ?",
     answer:
-      "Un abonnement enseignant couvre vos propres classes. Pour un établissement, l’abonnement école donne accès à l’équipe enseignante : les fichiers sont transmis pour l’ensemble des enseignants concernés.",
+      "Un abonnement enseignant couvre vos propres classes. Pour un établissement, l’abonnement école donne un accès établissement, utilisé par l’équipe enseignante concernée. L’identifiant ne se diffuse pas en dehors de l’établissement.",
   },
   {
     question: "Les ressources suivent-elles les programmes marocains ?",
