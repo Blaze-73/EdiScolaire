@@ -1,0 +1,35 @@
+import { getResource } from "@/lib/catalogue";
+import { isGated } from "@/lib/content-access";
+import { getAccount, type Account } from "@/lib/supabase/session";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+export type Guard =
+  | { ok: true; account: Account }
+  | { ok: false; reason: "unconfigured" | "signin" | "inactive" };
+
+/**
+ * Contrôle d'accès serveur. C'est le seul juge : un utilisateur inactif qui
+ * appelle /api/telecharger directement reçoit le même refus que dans l'UI.
+ */
+export async function requireSubscriber(): Promise<Guard> {
+  if (!isSupabaseConfigured) return { ok: false, reason: "unconfigured" };
+
+  const account = await getAccount();
+  if (!account) return { ok: false, reason: "signin" };
+  if (!account.active) return { ok: false, reason: "inactive" };
+
+  return { ok: true, account };
+}
+
+/** Vérifie qu'une ressource existe et qu'elle est bien réservée aux abonnés. */
+export async function requireResource(slug: string) {
+  const resource = getResource(slug);
+  if (!resource || !isGated(resource)) {
+    return { ok: false as const, reason: "unknown" as const };
+  }
+
+  const guard = await requireSubscriber();
+  if (!guard.ok) return guard;
+
+  return { ok: true as const, resource, account: guard.account };
+}

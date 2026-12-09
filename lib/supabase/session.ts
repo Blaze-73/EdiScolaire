@@ -1,0 +1,105 @@
+import { cache } from "react";
+import type { User } from "@supabase/supabase-js";
+import { getServerSupabase } from "./server";
+
+export type Role = "enseignant" | "ecole" | "admin";
+export type SubscriptionStatus = "actif" | "inactif" | "expire";
+
+export type Profile = {
+  id: string;
+  full_name: string;
+  role: Role;
+  school_name: string | null;
+  phone: string | null;
+};
+
+export type Subscription = {
+  plan: string;
+  status: SubscriptionStatus;
+  current_period_end: string | null;
+  note: string | null;
+};
+
+export type Account = {
+  user: User;
+  profile: Profile;
+  subscription: Subscription | null;
+  /** Vrai seulement si le statut est actif ET que l'échéance n'est pas passée. */
+  active: boolean;
+};
+
+/** L'échéance est une date : on compare au jour courant, pas à l'heure. */
+export function isSubscriptionActive(
+  subscription: Pick<Subscription, "status" | "current_period_end"> | null,
+): boolean {
+  if (!subscription || subscription.status !== "actif") return false;
+  if (!subscription.current_period_end) return true;
+  const today = new Date().toISOString().slice(0, 10);
+  return subscription.current_period_end >= today;
+}
+
+/**
+ * Une seule requête par rendu, partagée entre le layout et la page.
+ */
+export const getAccount = cache(async (): Promise<Account | null> => {
+  const supabase = await getServerSupabase();
+  if (!supabase) return null;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const [{ data: profileRow }, { data: subscriptionRow }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id, full_name, role, school_name, phone")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("subscriptions")
+      .select("plan, status, current_period_end, note")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
+
+  const profile = (profileRow as Profile | null) ?? null;
+  const subscription = (subscriptionRow as Subscription | null) ?? null;
+
+  const fallback: Profile = {
+    id: user.id,
+    full_name: (user.user_metadata?.full_name as string | undefined) ?? user.email ?? "",
+    role: "enseignant",
+    school_name: null,
+    phone: null,
+  };
+
+  return {
+    user,
+    profile: profile ?? fallback,
+    subscription: subscription ?? null,
+    active: isSubscriptionActive(subscription ?? null),
+  };
+});
+
+/**
+ * N'accepte qu'un chemin interne : pas de redirection ouverte via `?suite=`.
+ */
+export function safeNext(value: string | null | undefined, fallback = "/espace"): string {
+  if (!value) return fallback;
+  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  return value;
+}
+
+export function planLabel(plan: string | undefined): string {
+  return plan === "ecole" ? "Abonnement école" : "Abonnement enseignant";
+}
+
+export function formatDateFr(value: string | null): string {
+  if (!value) return "—";
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${value}T12:00:00`));
+}
