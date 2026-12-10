@@ -181,7 +181,7 @@ function Plaquette() {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.55, delay: 0.16 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
-                "group relative overflow-hidden rounded-[1rem] bg-gradient-to-br p-4 ps-5 ring-1",
+                "group relative overflow-hidden rounded-[1rem] bg-gradient-to-br p-4 ps-5 ring-1 max-sm:text-center",
                 "transition-[transform,box-shadow] duration-500 ease-out-quart",
                 "hover:-translate-y-1 hover:shadow-[0_1.1rem_1.8rem_-1.3rem_oklch(0.238_0.017_166/0.45)]",
                 axe.card,
@@ -201,7 +201,7 @@ function Plaquette() {
               </span>
 
               <div className="relative">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -249,7 +249,7 @@ export function Abonnement() {
       />
 
       <div className="shell relative">
-        <div className="max-w-[46rem]">
+        <div className="max-w-[46rem] max-sm:mx-auto max-sm:text-center">
           <Eyebrow>L’abonnement</Eyebrow>
           <Phrase />
         </div>

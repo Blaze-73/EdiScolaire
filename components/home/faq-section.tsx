@@ -9,7 +9,7 @@ export function FaqSection() {
   return (
     <section aria-labelledby="faq-titre" className="py-20 md:py-28">
       <div className="shell grid gap-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
+        <div className="md:col-span-4 max-sm:text-center">
           <Reveal>
             <Eyebrow>Questions fréquentes</Eyebrow>
             <h2 id="faq-titre" className="mt-4 text-h2">

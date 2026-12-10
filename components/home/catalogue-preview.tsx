@@ -38,6 +38,7 @@ export function CataloguePreview() {
       <div className="shell">
         <Reveal>
           <SectionHeading
+            className="max-sm:text-center"
             title={
               <span id="catalogue-titre">
                 De quoi enseigner <span className="italic">dès demain matin</span>.

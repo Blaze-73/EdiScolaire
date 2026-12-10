@@ -31,6 +31,7 @@ export function SurMesure() {
       <div className="shell">
         <Reveal>
           <SectionHeading
+            className="max-sm:text-center"
             eyebrow="Sur mesure"
             title={
               <span id="sur-mesure-titre">
@@ -43,7 +44,10 @@ export function SurMesure() {
         <ol className="mt-14 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
             <li key={step.n}>
-              <Reveal delay={index * 0.06} className="flex gap-5 md:flex-col md:gap-4">
+              <Reveal
+                delay={index * 0.06}
+                className="flex gap-5 max-sm:flex-col max-sm:items-center max-sm:gap-3 max-sm:text-center md:flex-col md:gap-4"
+              >
                 <span
                   aria-hidden="true"
                   className="w-7 shrink-0 font-display text-[1.2rem] leading-none text-ochre tabular-nums"
@@ -62,7 +66,7 @@ export function SurMesure() {
         </ol>
 
         <Reveal delay={0.12}>
-          <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 max-sm:items-center max-sm:text-center sm:flex-row sm:items-center sm:gap-6">
             <ButtonLink href="/demande">
               Commander un support
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

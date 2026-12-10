@@ -86,6 +86,7 @@ export function Poles() {
       <div className="shell">
         <Reveal>
           <SectionHeading
+            className="max-sm:text-center"
             title={
               <span id="poles-titre">
                 Nos ressources,{" "}

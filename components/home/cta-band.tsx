@@ -12,19 +12,19 @@ export function CtaBand() {
         className="pointer-events-none absolute inset-0 ruled opacity-60"
       />
       <div className="shell relative grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20">
-        <div className="md:col-span-7">
+        <div className="md:col-span-7 max-sm:text-center">
           <Reveal>
             <Eyebrow>Commencer</Eyebrow>
             <h2 id="cta-titre" className="mt-4 text-h2 text-ink">
               Commencez par un extrait gratuit.
             </h2>
-            <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-ink-2">
+            <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-ink-2 max-sm:mx-auto">
               Téléchargez une fiche, jugez la qualité, décidez ensuite. Sans engagement.
             </p>
           </Reveal>
         </div>
         <Reveal delay={0.08} className="md:col-span-5">
-          <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
+          <div className="flex flex-col gap-3 max-sm:items-center sm:flex-row md:justify-end">
             <ButtonLink href="/extrait" size="lg">
               Feuilleter un extrait
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

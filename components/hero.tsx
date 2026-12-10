@@ -24,36 +24,36 @@ export function Hero() {
 
       <div className="shell relative py-20 md:py-28">
         <div
-          className="max-w-[38rem]"
+          className="max-w-[38rem] max-sm:mx-auto max-sm:text-center"
           style={{ textShadow: "0 1px 3px rgba(18,33,31,0.5)" }}
         >
           <Reveal>
-            <Eyebrow className="text-[0.8rem] font-semibold tracking-[0.13em] text-paper/90 md:text-[0.86rem]">
+            <Eyebrow className="text-[0.86rem] font-semibold tracking-[0.13em] text-paper/90 md:text-[0.9rem]">
               Partenaire de l’enseignant(e) et de l’école
             </Eyebrow>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="mt-8 max-w-[34rem] text-[clamp(1.58rem,1rem+1.85vw,2.4rem)] leading-[1.12] tracking-[-0.03em] text-paper">
+            <h1 className="mt-8 max-w-[34rem] text-[clamp(1.9rem,1.1rem+2.2vw,2.9rem)] max-sm:mx-auto leading-[1.12] tracking-[-0.03em] text-paper">
               Accompagner l’enseignant pour optimiser ses prestations en classe.
             </h1>
           </Reveal>
 
           <Reveal delay={0.14}>
-            <p className="mt-7 max-w-xl text-[0.98rem] leading-relaxed text-paper/85">
+            <p className="mt-7 max-w-xl text-[0.98rem] leading-relaxed text-paper/85 max-sm:mx-auto">
               Le parascolaire est une dimension incontournable de l’enseignement-apprentissage :
               il consolide les acquis et remédie aux difficultés.
             </p>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mt-7 max-w-xl font-display text-[1.02rem] leading-snug tracking-[-0.01em] text-paper italic">
+            <p className="mt-7 max-w-xl font-display text-[1.02rem] leading-snug tracking-[-0.01em] text-paper italic max-sm:mx-auto">
               Nous sommes à vos côtés. Nous sommes à votre écoute.
             </p>
           </Reveal>
 
           <Reveal delay={0.24}>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col gap-3 max-sm:items-center sm:flex-row sm:items-center">
               <Link href="/abonnement" className={buttonClass({ variant: "light", size: "lg" })}>
                 Découvrir l’abonnement
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
