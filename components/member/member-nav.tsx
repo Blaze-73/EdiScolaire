@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, Library, LogOut, Loader2, UserRound } from "lucide-react";
+import { LayoutDashboard, Library, LogOut, Loader2, ShieldCheck, UserRound } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -35,28 +35,34 @@ export function MemberNav({
   }
 
   return (
-    <aside className="lg:sticky lg:top-28 lg:self-start">
+    <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
       <div className="rounded-card border border-line bg-paper-2/60 p-4">
         <p className="text-[0.95rem] font-medium leading-tight text-ink">{name}</p>
         <p className="mt-1 text-[0.78rem] text-ink-3">
-          {role === "ecole" ? "Abonnement école" : "Compte enseignant"}
+          {role === "admin"
+            ? "Administrateur"
+            : role === "ecole"
+              ? "Abonnement école"
+              : "Compte enseignant"}
         </p>
-        <p
-          className={cn(
-            "mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-medium",
-            active ? "bg-sage/20 text-ink" : "bg-saffron-3 text-ink",
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-sage" : "bg-ochre")}
-          />
-          {active ? "Accès ouvert" : "En attente"}
-        </p>
+        {role === "admin" ? null : (
+          <p
+            className={cn(
+              "mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-medium",
+              active ? "bg-sage/20 text-ink" : "bg-saffron-3 text-ink",
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-sage" : "bg-ochre")}
+            />
+            {active ? "Accès ouvert" : "En attente"}
+          </p>
+        )}
       </div>
 
       <nav aria-label="Navigation de l’espace membre" className="mt-3">
-        <ul className="flex flex-row gap-1 overflow-x-auto lg:flex-col">
+        <ul className="flex flex-row flex-wrap gap-1 lg:flex-col">
           {links.map((link) => {
             const current =
               link.href === "/espace"
@@ -81,6 +87,16 @@ export function MemberNav({
             );
           })}
         </ul>
+
+        {role === "admin" ? (
+          <Link
+            href="/admin"
+            className="mt-1 inline-flex w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-[0.82rem] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+          >
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Administration
+          </Link>
+        ) : null}
       </nav>
 
       <button
