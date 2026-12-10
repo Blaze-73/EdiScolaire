@@ -8,7 +8,10 @@ import { isGated } from "@/lib/content-access";
 import { getAccount } from "@/lib/supabase/session";
 import type { ResourceKind } from "@/content/types";
 
-export const metadata: Metadata = { title: "Bibliothèque" };
+export const metadata: Metadata = {
+  title: "Bibliothèque",
+  robots: { index: false, follow: false },
+};
 
 const order: ResourceKind[] = ["livret", "fiche", "cours", "formation"];
 

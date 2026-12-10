@@ -10,9 +10,12 @@ export default function robots(): MetadataRoute.Robots {
         // Espace membre et pages de compte : hors index, hors sitemap.
         disallow: [
           "/espace",
+          "/admin",
+          "/api/",
           "/connexion",
           "/inscription",
           "/mot-de-passe-oublie",
+          "/reinitialiser-mot-de-passe",
           "/auth/",
         ],
       },
