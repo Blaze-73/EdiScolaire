@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
 import { isPublic } from "@/lib/content-access";
+import { resourceImageUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return byKind("fiche").map((resource) => ({ slug: resource.slug }));
@@ -21,6 +22,12 @@ export async function generateMetadata({
     title: isPublic(resource) ? `${resource.title} — Fiche offerte` : resource.title,
     description: resource.summary,
     alternates: { canonical: `/fiches/${resource.slug}` },
+    openGraph: {
+      title: resource.title,
+      description: resource.summary,
+      type: "article",
+      images: [resourceImageUrl(resource)],
+    },
   };
 }
 

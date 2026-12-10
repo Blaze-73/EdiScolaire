@@ -26,6 +26,11 @@ export interface Resource {
   visibility?: "public" | "abonnes";
   /** Chemin dans le bucket privé ; par défaut `livrets/<slug>.pdf`, etc. */
   storagePath?: string;
+  /**
+   * Image de couverture publique (chemin depuis la racine ou URL absolue),
+   * reprise produit du JSON-LD. Sans image, le site utilise l'image Open Graph.
+   */
+  image?: string;
   featured?: boolean;
   tone: CoverTone;
   publishedAt: string;

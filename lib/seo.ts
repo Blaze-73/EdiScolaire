@@ -48,6 +48,14 @@ export function websiteJsonLd() {
   };
 }
 
+/**
+ * Image du produit : la couverture de la ressource si elle existe, sinon
+ * l'image Open Graph du site. Google demande au moins une image par produit.
+ */
+export function resourceImageUrl(resource: Pick<Resource, "image">): string {
+  return new URL(resource.image ?? "/opengraph-image", site.url).toString();
+}
+
 export function resourceJsonLd(resource: Resource) {
   const url = `${site.url}${resourceHref(resource)}`;
   const category = `${resource.domaine ? domaines[resource.domaine] : "Français"} · ${
@@ -60,6 +68,7 @@ export function resourceJsonLd(resource: Resource) {
       "@type": "Product",
       name: resource.title,
       description: resource.summary,
+      image: [resourceImageUrl(resource)],
       brand: { "@type": "Brand", name: site.name },
       category,
       url,

@@ -9,6 +9,7 @@ export const resources: Resource[] = [
   // ── Librairie : livrets de soutien scolaire ────────────────────────────────
   {
     slug: "lecture-comprehension-ce1",
+    image: "/images/covers/lecture-comprehension-ce1.png",
     title: "Lecture et compréhension · CE1",
     kind: "livret",
     cycle: "primaire",
@@ -36,6 +37,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "fluence-ce2",
+    image: "/images/covers/fluence-ce2.png",
     title: "Fluence et lecture à voix haute · CE2",
     kind: "livret",
     cycle: "primaire",
@@ -56,6 +58,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "conjugaison-temps-simples-cm1",
+    image: "/images/covers/conjugaison-temps-simples-cm1.png",
     title: "Conjugaison et temps simples · CM1",
     kind: "livret",
     cycle: "primaire",
@@ -70,6 +73,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "orthographe-accords-cm2",
+    image: "/images/covers/orthographe-accords-cm2.png",
     title: "Orthographe : les accords · CM2",
     kind: "livret",
     cycle: "primaire",
@@ -84,6 +88,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "redaction-recit-6e",
+    image: "/images/covers/redaction-recit-6e.png",
     title: "Rédaction : écrire un récit · 6e",
     kind: "livret",
     cycle: "college",
@@ -104,6 +109,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "grammaire-phrase-5e",
+    image: "/images/covers/grammaire-phrase-5e.png",
     title: "Grammaire de la phrase · 5e",
     kind: "livret",
     cycle: "college",
@@ -118,6 +124,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "expression-ecrite-3e",
+    image: "/images/covers/expression-ecrite-3e.png",
     title: "Expression écrite · 3e collège",
     kind: "livret",
     cycle: "college",
@@ -132,6 +139,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "analyse-de-texte-tronc-commun",
+    image: "/images/covers/analyse-de-texte-tronc-commun.png",
     title: "Analyse de texte · Tronc commun",
     kind: "livret",
     cycle: "lycee",
@@ -158,6 +166,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "dissertation-commentaire-1re-bac",
+    image: "/images/covers/dissertation-commentaire-1re-bac.png",
     title: "Dissertation et commentaire · 1re Bac",
     kind: "livret",
     cycle: "lycee",
@@ -172,6 +181,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "pre-lecture-graphisme-gs",
+    image: "/images/covers/pre-lecture-graphisme-gs.png",
     title: "Pré-lecture et graphisme · Grande section",
     kind: "livret",
     cycle: "prescolaire",
@@ -188,6 +198,7 @@ export const resources: Resource[] = [
   // ── Cours : documents d’exploitation (entraînement, projets, ateliers) ─────
   {
     slug: "entrainement-la-phrase-cp",
+    image: "/images/covers/entrainement-la-phrase-cp.png",
     title: "Entraînement : la phrase · CP",
     kind: "cours",
     cycle: "primaire",
@@ -213,6 +224,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "projet-ecriture-recit-6e",
+    image: "/images/covers/projet-ecriture-recit-6e.png",
     title: "Projet d’écriture : mon récit · 6e",
     kind: "cours",
     cycle: "college",
@@ -226,6 +238,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "atelier-figures-de-style-4e",
+    image: "/images/covers/atelier-figures-de-style-4e.png",
     title: "Atelier d’écriture : les figures de style · 4e",
     kind: "cours",
     cycle: "college",
@@ -239,6 +252,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "projet-debat-argumente-tronc-commun",
+    image: "/images/covers/projet-debat-argumente-tronc-commun.png",
     title: "Projet : le débat argumenté · Tronc commun",
     kind: "cours",
     cycle: "lycee",
@@ -252,6 +266,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "atelier-oral-prendre-la-parole-cm1",
+    image: "/images/covers/atelier-oral-prendre-la-parole-cm1.png",
     title: "Atelier oral : prendre la parole · CM1",
     kind: "cours",
     cycle: "primaire",
@@ -265,6 +280,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "projet-langage-emotions-maternelle",
+    image: "/images/covers/projet-langage-emotions-maternelle.png",
     title: "Projet langage : les émotions · Maternelle",
     kind: "cours",
     cycle: "prescolaire",
@@ -280,6 +296,7 @@ export const resources: Resource[] = [
   // ── Fiches : fiches de leçons, posters et cartes ───────────────────────────
   {
     slug: "confusions-bdpq",
+    image: "/images/covers/confusions-bdpq.png",
     title: "Confusions b / d / p / q",
     kind: "fiche",
     cycle: "primaire",
@@ -295,6 +312,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "schema-narratif-fiche",
+    image: "/images/covers/schema-narratif-fiche.png",
     title: "Le schéma narratif — fiche méthode",
     kind: "fiche",
     cycle: "college",
@@ -309,6 +327,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "methode-dissertation",
+    image: "/images/covers/methode-dissertation.png",
     title: "Méthode de la dissertation",
     kind: "fiche",
     cycle: "lycee",
@@ -324,6 +343,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "accords-participe-passe",
+    image: "/images/covers/accords-participe-passe.png",
     title: "Les accords du participe passé",
     kind: "fiche",
     cycle: "primaire",
@@ -338,6 +358,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "poster-classes-grammaticales",
+    image: "/images/covers/poster-classes-grammaticales.png",
     title: "Poster : les classes grammaticales",
     kind: "fiche",
     cycle: "college",
@@ -352,6 +373,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "cartes-vocabulaire-classe",
+    image: "/images/covers/cartes-vocabulaire-classe.png",
     title: "Cartes : le vocabulaire de la classe",
     kind: "fiche",
     cycle: "prescolaire",
@@ -368,6 +390,7 @@ export const resources: Resource[] = [
   // ── Formation : programme de formation ─────────────────────────────────────
   {
     slug: "parcours-accompagner-l-enfant",
+    image: "/images/covers/parcours-accompagner-l-enfant.png",
     title: "Parcours 1 — Accompagner l’enfant",
     kind: "formation",
     cycle: "prescolaire",
@@ -397,6 +420,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "parcours-animer-la-lecon",
+    image: "/images/covers/parcours-animer-la-lecon.png",
     title: "Parcours 2 — Animer la leçon",
     kind: "formation",
     cycle: "primaire",
@@ -421,6 +445,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "differenciation-pedagogique",
+    image: "/images/covers/differenciation-pedagogique.png",
     title: "Différenciation pédagogique en classe hétérogène",
     kind: "formation",
     cycle: "primaire",
@@ -433,6 +458,7 @@ export const resources: Resource[] = [
   },
   {
     slug: "evaluation-formative",
+    image: "/images/covers/evaluation-formative.png",
     title: "Évaluation formative : construire des critères",
     kind: "formation",
     cycle: "college",

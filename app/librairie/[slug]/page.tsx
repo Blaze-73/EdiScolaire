@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
+import { resourceImageUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return byKind("livret").map((resource) => ({ slug: resource.slug }));
@@ -24,6 +25,7 @@ export async function generateMetadata({
       title: resource.title,
       description: resource.summary,
       type: "article",
+      images: [resourceImageUrl(resource)],
     },
   };
 }
