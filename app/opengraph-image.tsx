@@ -87,7 +87,7 @@ export default function OpengraphImage() {
             color: "#3d4a46",
           }}
         >
-          <div>Librairie · Cours · Fiches · Formation · Conseil</div>
+          <div>Librairie · Fiches de leçons · Documents d’exploitation · Formation · Conseil</div>
           <div style={{ color: "#8a6a2f" }}>Ressources pédagogiques en français</div>
         </div>
       </div>

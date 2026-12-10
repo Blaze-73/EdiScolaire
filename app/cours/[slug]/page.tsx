@@ -29,5 +29,5 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ sl
 
   if (!resource || resource.kind !== "cours") notFound();
 
-  return <ResourceDetail resource={resource} backHref="/cours" backLabel="Cours" />;
+  return <ResourceDetail resource={resource} backHref="/cours" backLabel="Documents d’exploitation" />;
 }

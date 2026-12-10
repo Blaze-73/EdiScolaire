@@ -40,9 +40,18 @@ export const domaines: Record<Domaine, string> = {
   litterature: "Littérature",
 };
 
-export const kinds: Record<ResourceKind, { label: string; plural: string; href: string }> = {
+export const kinds: Record<
+  ResourceKind,
+  { label: string; short?: string; plural: string; href: string }
+> = {
   livret: { label: "Livret", plural: "Livrets", href: "/librairie" },
-  cours: { label: "Cours", plural: "Cours", href: "/cours" },
+  cours: {
+    // Libellé court des cartes : le libellé complet passe sur deux lignes.
+    short: "Document",
+    label: "Document d’exploitation",
+    plural: "Documents d’exploitation",
+    href: "/cours",
+  },
   fiche: { label: "Fiche", plural: "Fiches", href: "/fiches" },
   formation: { label: "Formation", plural: "Formations", href: "/formation" },
 };

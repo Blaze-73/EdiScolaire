@@ -17,7 +17,7 @@ export function ResourceCard({
   className?: string;
 }) {
   const cycle = cycles.find((item) => item.id === resource.cycle)?.label ?? "";
-  const kind = kinds[resource.kind].label;
+  const kind = kinds[resource.kind].short ?? kinds[resource.kind].label;
   const free = isPublic(resource);
 
   return (

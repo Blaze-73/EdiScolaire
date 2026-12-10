@@ -7,7 +7,7 @@ import type { Cycle, Domaine } from "@/content/types";
 import { uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Cours — documents d’exploitation pour la classe",
+  title: "Documents d’exploitation — supports pour la classe",
   description:
     "Entraînement, projets, ateliers : des documents prêts à photocopier pour faire travailler le français autrement, en classe ou en autonomie.",
   alternates: { canonical: "/cours" },
@@ -35,7 +35,7 @@ export default async function CoursPage({
   return (
     <CataloguePage
       kind="cours"
-      eyebrow="Cours · Documents d’exploitation"
+      eyebrow="Documents d’exploitation"
       title="Faire travailler le français autrement."
       lead="Situations de départ, exercices gradués, grilles de relecture : vous adaptez à votre classe sans repartir de zéro."
       basePath="/cours"
