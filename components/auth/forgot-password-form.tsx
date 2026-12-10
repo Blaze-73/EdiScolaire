@@ -25,7 +25,7 @@ export function ForgotPasswordForm() {
     setError(null);
 
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?suite=/espace/compte`,
+      redirectTo: `${window.location.origin}/auth/callback?suite=${encodeURIComponent("/reinitialiser-mot-de-passe")}`,
     });
 
     setPending(false);
@@ -50,7 +50,7 @@ export function ForgotPasswordForm() {
         </h2>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
           Si un compte existe avec cette adresse, un lien de réinitialisation vient
-          d’être envoyé. Il ouvre votre espace, où vous pourrez choisir un nouveau mot
+          d’être envoyé. Ouvrez-le dans ce navigateur : il vous demande un nouveau mot
           de passe.
         </p>
       </div>

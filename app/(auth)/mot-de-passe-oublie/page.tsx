@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function MotDePasseOubliePage() {
+export default async function MotDePasseOubliePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ erreur?: string }>;
+}) {
+  const { erreur } = await searchParams;
+
   return (
     <AuthCard
       title="Mot de passe oublié"
@@ -23,6 +29,14 @@ export default function MotDePasseOubliePage() {
         </Link>
       }
     >
+      {erreur === "lien-expire" ? (
+        <p
+          role="alert"
+          className="mb-4 rounded-lg border border-clay/40 bg-clay/10 px-4 py-3 text-[0.85rem] text-ink"
+        >
+          Ce lien a expiré ou a déjà servi. Demandez-en un nouveau ci-dessous.
+        </p>
+      ) : null}
       {isSupabaseConfigured ? (
         <ForgotPasswordForm />
       ) : (

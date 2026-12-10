@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default async function ConnexionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ suite?: string }>;
+  searchParams: Promise<{ suite?: string; erreur?: string }>;
 }) {
-  const { suite } = await searchParams;
+  const { suite, erreur } = await searchParams;
   const next = safeNext(suite);
   const signupHref = next === "/espace" ? "/inscription" : `/inscription?suite=${encodeURIComponent(next)}`;
 
@@ -38,6 +38,15 @@ export default async function ConnexionPage({
     >
       {isSupabaseConfigured ? (
         <>
+          {erreur === "lien-expire" ? (
+            <p
+              role="alert"
+              className="mb-4 rounded-lg border border-clay/40 bg-clay/10 px-4 py-3 text-[0.85rem] text-ink"
+            >
+              Ce lien a expiré ou a déjà servi. Demandez-en un nouveau depuis
+              « Mot de passe oublié ? ».
+            </p>
+          ) : null}
           <LoginForm next={next} />
           <p className="mt-4 text-center text-[0.8rem] text-ink-3">
             <Link
