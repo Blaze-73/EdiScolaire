@@ -10,11 +10,14 @@ import { navigation, site, whatsappLink } from "@/lib/site";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
+type MenuItem = { href: string; label: string };
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Résolu côté navigateur : le layout reste statique et les pages marketing
   // ne deviennent pas dynamiques à cause de l'authentification.
@@ -23,12 +26,26 @@ export function Navbar() {
     if (!supabase) return;
 
     let mounted = true;
-    void supabase.auth.getUser().then(({ data }) => {
-      if (mounted) setSignedIn(Boolean(data.user));
-    });
+
+    const load = async (userId: string | undefined) => {
+      if (!mounted) return;
+      setSignedIn(Boolean(userId));
+      if (!userId) {
+        setIsAdmin(false);
+        return;
+      }
+      const { data } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .maybeSingle<{ role: string | null }>();
+      if (mounted) setIsAdmin(data?.role === "admin");
+    };
+
+    void supabase.auth.getUser().then(({ data }) => load(data.user?.id));
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session?.user));
+      void load(session?.user?.id);
     });
 
     return () => {
@@ -65,92 +82,94 @@ export function Navbar() {
   const isActive = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
+  const accountHref = signedIn ? "/espace" : "/connexion";
+  const accountLabel = signedIn ? "Mon espace" : "Connexion";
+
+  /** Une seule liste : le menu mobile et le menu bureau affichent les mêmes entrées. */
+  const items: MenuItem[] = [
+    ...navigation,
+    { href: "/demande", label: "Sur mesure" },
+    ...(isAdmin ? [{ href: "/admin", label: "Administration" }] : []),
+  ];
+
   return (
     <>
       <header
-      className={cn(
-        "sticky top-0 z-50 transition-colors duration-300 ease-out-quart",
-        scrolled || open
-          ? "border-b border-line bg-paper"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
-        <Logo size="lg" />
+        className={cn(
+          "sticky top-0 z-50 transition-colors duration-300 ease-out-quart",
+          scrolled || open
+            ? "border-b border-line bg-paper"
+            : "border-b border-transparent bg-transparent",
+        )}
+      >
+        <div className="shell flex h-16 items-center justify-between gap-3 md:h-20 md:gap-4">
+          <Logo size="lg" className="shrink-0" />
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navigation.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex items-center rounded-full px-3.5 py-2 text-[0.9rem] transition-colors duration-200",
-                      active
-                        ? "text-ink"
-                        : "text-ink-2 hover:bg-paper-2 hover:text-ink",
-                    )}
-                  >
-                    {item.label}
-                    {active ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-3.5 -bottom-0.5 h-px bg-saffron-2"
-                      />
-                    ) : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          <nav aria-label="Navigation principale" className="hidden min-w-0 xl:block">
+            <ul className="flex flex-nowrap items-center gap-0.5">
+              {items.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href} className="shrink-0">
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "relative inline-flex items-center whitespace-nowrap rounded-full px-2 py-2 text-[0.84rem] transition-colors duration-200",
+                        active
+                          ? "text-ink"
+                          : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+                      )}
+                    >
+                      {item.label}
+                      {active ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-2 -bottom-0.5 h-px bg-saffron-2"
+                        />
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href={signedIn ? "/espace" : "/connexion"}
-            className="hidden items-center rounded-full px-3.5 py-2 text-[0.875rem] text-ink-2 transition-colors duration-200 hover:bg-paper-2 hover:text-ink md:inline-flex"
-          >
-            {signedIn ? "Mon espace" : "Connexion"}
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href={accountHref}
+              className="hidden items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[0.875rem] text-ink-2 transition-colors duration-200 hover:bg-paper-2 hover:text-ink md:inline-flex"
+            >
+              {accountLabel}
+            </Link>
 
-          <Link
-            href="/abonnement"
-            className="group hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage min-[381px]:inline-flex md:hidden"
-          >
-            S’abonner
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+            <Link
+              href="/abonnement"
+              className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage min-[381px]:inline-flex md:px-5 md:py-2.5 md:text-[0.875rem]"
+            >
+              S’abonner
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:h-4 md:w-4"
+                aria-hidden="true"
+              />
+            </Link>
 
-          <Link
-            href="/abonnement"
-            className="group hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[0.875rem] font-medium text-paper transition-colors duration-200 hover:bg-sage md:inline-flex"
-          >
-            S’abonner
-            <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper/60 text-ink transition-colors hover:bg-paper-2 lg:hidden"
-          >
-            {open ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/60 text-ink transition-colors hover:bg-paper-2 xl:hidden"
+            >
+              {open ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
       </header>
 
       <AnimatePresence>
@@ -164,7 +183,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-paper px-5 pt-6 pb-10 md:top-20 lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-paper px-5 pt-6 pb-10 md:top-20 xl:hidden"
           >
             <motion.ul
               initial="hidden"
@@ -175,7 +194,7 @@ export function Navbar() {
               }}
               className="flex flex-col"
             >
-              {navigation.map((item, index) => (
+              {items.map((item, index) => (
                 <motion.li
                   key={item.href}
                   variants={{
@@ -198,7 +217,7 @@ export function Navbar() {
                     </span>
                     <span
                       className={cn(
-                        "font-display text-[1.9rem] leading-none tracking-[-0.03em]",
+                        "min-w-0 font-display text-[1.5rem] leading-tight tracking-[-0.03em] sm:text-[1.75rem] sm:leading-none",
                         isActive(item.href) ? "text-ink" : "text-ink-2",
                       )}
                     >
@@ -218,20 +237,14 @@ export function Navbar() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/demande"
-                className="flex w-full items-center justify-center rounded-full border border-line px-6 py-3.5 text-[0.95rem] text-ink"
+                href={accountHref}
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-[0.95rem] text-ink"
               >
-                Commander un livret sur mesure
+                {accountLabel}
               </Link>
             </div>
 
             <div className="mt-8 space-y-2 border-t border-line-soft pt-6 text-sm text-ink-2">
-              <Link
-                href={signedIn ? "/espace" : "/connexion"}
-                className="flex items-center gap-2 py-1"
-              >
-                {signedIn ? "Mon espace" : "Connexion"}
-              </Link>
               <a
                 href={whatsappLink("Bonjour Ecolic, je souhaite des informations.")}
                 target="_blank"

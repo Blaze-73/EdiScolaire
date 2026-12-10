@@ -41,10 +41,11 @@ export const contacts = [
   },
 ] as const;
 
+/** Les cinq sections publiques. Mêmes entrées pour le menu mobile et le menu bureau. */
 export const navigation = [
   { href: "/librairie", label: "Librairie" },
-  { href: "/cours", label: "Cours" },
-  { href: "/fiches", label: "Fiches" },
+  { href: "/fiches", label: "Fiches de leçons" },
+  { href: "/cours", label: "Documents d’exploitation" },
   { href: "/formation", label: "Formation" },
   { href: "/conseil", label: "Conseil" },
 ] as const;
@@ -53,9 +54,8 @@ export const footerNavigation = [
   {
     title: "Ressources",
     links: [
-      { href: "/librairie", label: "Librairie" },
-      { href: "/cours", label: "Cours" },
-      { href: "/fiches", label: "Fiches" },
+      { href: "/fiches", label: "Fiches de leçons" },
+      { href: "/cours", label: "Documents d’exploitation" },
       { href: "/formation", label: "Formation" },
       { href: "/conseil", label: "Conseil & accompagnement" },
     ],
