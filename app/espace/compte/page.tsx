@@ -3,7 +3,10 @@ import { AccountForm } from "@/components/member/account-form";
 import { site } from "@/lib/site";
 import { formatDateFr, getAccount, planLabel } from "@/lib/supabase/session";
 
-export const metadata: Metadata = { title: "Mon compte" };
+export const metadata: Metadata = {
+  title: "Mon compte",
+  robots: { index: false, follow: false },
+};
 
 export default async function ComptePage() {
   const account = await getAccount();
@@ -30,7 +33,13 @@ export default async function ComptePage() {
         <div>
           <dt className="text-micro uppercase text-ink-3">Statut</dt>
           <dd className="mt-1 text-[0.9rem] text-ink">
-            {account.active ? "Actif" : subscription?.status === "expire" ? "Expiré" : "En attente"}
+            {account.active
+              ? account.renewalDue
+                ? "Actif — à renouveler"
+                : "Actif"
+              : subscription?.status === "expire"
+                ? "Expiré"
+                : "En attente"}
           </dd>
         </div>
         <div>

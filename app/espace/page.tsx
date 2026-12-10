@@ -8,7 +8,10 @@ import { site, whatsappLink } from "@/lib/site";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { formatDateFr, getAccount, planLabel } from "@/lib/supabase/session";
 
-export const metadata: Metadata = { title: "Tableau de bord" };
+export const metadata: Metadata = {
+  title: "Tableau de bord",
+  robots: { index: false, follow: false },
+};
 
 type DownloadRow = { resource_slug: string; created_at: string };
 
@@ -36,6 +39,7 @@ export default async function EspaceDashboard({
   const firstName = (account.profile.full_name || account.user.email || "").split(" ")[0];
   const subscription = account.subscription;
   const waiting = !account.active;
+  const echeance = formatDateFr(subscription?.current_period_end ?? null);
   const planName = planLabel(subscription?.plan);
   const monthlyPrice =
     site.pricing[subscription?.plan === "ecole" ? "school" : "teacher"];
@@ -56,6 +60,16 @@ export default async function EspaceDashboard({
         </p>
       ) : null}
 
+      {account.renewalDue ? (
+        <p
+          role="status"
+          className="mt-6 rounded-lg border border-clay/40 bg-clay/10 px-4 py-3 text-[0.85rem] text-ink"
+        >
+          Votre abonnement est arrivé à échéance le {echeance}. Votre accès reste ouvert :
+          il suffit de régler le renouvellement pour remettre la date à jour.
+        </p>
+      ) : null}
+
       <div className="mt-8 rounded-card border border-line bg-paper p-6 md:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="font-display text-[1.3rem] leading-tight tracking-[-0.02em] text-ink">
@@ -69,12 +83,13 @@ export default async function EspaceDashboard({
         {account.active ? (
           <>
             <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-2">
-              Toute la bibliothèque est accessible : {libraryCount} documents à lire en
+              Toute la bibliothèque est accessible{"\u00a0: "}{libraryCount} documents à lire en
               ligne ou à télécharger.
             </p>
             <p className="mt-2 text-[0.85rem] text-ink-3">
-              Échéance : {formatDateFr(subscription?.current_period_end ?? null)}. Sans
-              reconduction automatique : nous vous prévenons avant la date.
+              {account.renewalDue
+                ? `Échéance dépassée le ${echeance} — accès maintenu le temps du renouvellement.`
+                : `Échéance : ${echeance}. Sans reconduction automatique : nous vous prévenons avant la date.`}
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <ButtonLink href="/espace/bibliotheque" size="lg">

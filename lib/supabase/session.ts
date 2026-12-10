@@ -24,18 +24,30 @@ export type Account = {
   user: User;
   profile: Profile;
   subscription: Subscription | null;
-  /** Vrai seulement si le statut est actif ET que l'échéance n'est pas passée. */
+  /** Vrai dès que le statut est actif. L'échéance ne ferme pas l'accès. */
   active: boolean;
+  /** Vrai quand l'échéance est passée : à renouveler, accès maintenu. */
+  renewalDue: boolean;
 };
 
-/** L'échéance est une date : on compare au jour courant, pas à l'heure. */
+/**
+ * Décision d'accès : le statut seul compte. Une échéance passée n'enlève pas
+ * l'accès — c'est un signal de renouvellement affiché dans le tableau de bord.
+ */
 export function isSubscriptionActive(
+  subscription: Pick<Subscription, "status"> | null,
+): boolean {
+  return subscription?.status === "actif";
+}
+
+/** L'échéance est une date : on compare au jour courant, pas à l'heure. */
+export function isRenewalDue(
   subscription: Pick<Subscription, "status" | "current_period_end"> | null,
 ): boolean {
   if (!subscription || subscription.status !== "actif") return false;
-  if (!subscription.current_period_end) return true;
+  if (!subscription.current_period_end) return false;
   const today = new Date().toISOString().slice(0, 10);
-  return subscription.current_period_end >= today;
+  return subscription.current_period_end < today;
 }
 
 /**
@@ -74,11 +86,17 @@ export const getAccount = cache(async (): Promise<Account | null> => {
     phone: null,
   };
 
+  const resolved = profile ?? fallback;
+  // Un administrateur gère les comptes : il n'a pas d'abonnement à payer et
+  // garde l'accès à la bibliothèque (la policy Storage le permet aussi).
+  const isAdmin = resolved.role === "admin";
+
   return {
     user,
-    profile: profile ?? fallback,
+    profile: resolved,
     subscription: subscription ?? null,
-    active: isSubscriptionActive(subscription ?? null),
+    active: isAdmin || isSubscriptionActive(subscription ?? null),
+    renewalDue: isAdmin ? false : isRenewalDue(subscription ?? null),
   };
 });
 
