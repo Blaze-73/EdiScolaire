@@ -19,8 +19,8 @@ export default function HomePage() {
       <Abonnement />
       <Poles />
       <CataloguePreview />
-      <SurMesure />
       <PricingPreview />
+      <SurMesure />
       <FaqSection />
       <CtaBand />
     </main>

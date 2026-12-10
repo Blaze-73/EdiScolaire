@@ -38,7 +38,6 @@ export function CataloguePreview() {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            eyebrow="La librairie"
             title={
               <span id="catalogue-titre">
                 De quoi enseigner <span className="italic">dès demain matin</span>.
