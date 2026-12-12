@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { resources as seedResources } from "@/content/resources";
+import { cycles } from "@/content/taxonomy";
 import type { Cycle, Domaine, Resource, ResourceKind } from "@/content/types";
 import { isPublic } from "@/lib/content-access";
 import { DOCUMENT_COLUMNS, rowToResource, type DocumentRow } from "@/lib/documents";
@@ -69,6 +70,7 @@ export async function filterResources(options: {
   kind?: ResourceKind;
   cycle?: Cycle;
   domaine?: Domaine;
+  niveau?: string;
   free?: boolean;
 }): Promise<Resource[]> {
   const all = await getAllResources();
@@ -77,6 +79,7 @@ export async function filterResources(options: {
       if (options.kind && resource.kind !== options.kind) return false;
       if (options.cycle && resource.cycle !== options.cycle) return false;
       if (options.domaine && resource.domaine !== options.domaine) return false;
+      if (options.niveau && resource.niveau !== options.niveau) return false;
       if (options.free && !isPublic(resource)) return false;
       return true;
     })
@@ -108,6 +111,35 @@ export async function countByCycle(kind?: ResourceKind) {
     counts[resource.cycle] = (counts[resource.cycle] ?? 0) + 1;
     return counts;
   }, {});
+}
+
+/**
+ * Niveaux du cycle, dans l’ordre scolaire : toute la liste officielle du cycle
+ * (préscolaire : 3 sections, primaire : 6 années, collège : 3 années, lycée :
+ * tronc commun et 2 années de bac), plus les libellés déjà saisis en base qui
+ * ne figurent pas dans cette liste.
+ */
+export async function levelsFor(options: { kind?: ResourceKind; cycle?: Cycle } = {}) {
+  const all = await getAllResources();
+  const listed = options.cycle
+    ? (cycles.find((cycle) => cycle.id === options.cycle)?.levels ?? [])
+    : [];
+
+  const present = new Set(
+    all
+      .filter(
+        (resource) =>
+          (!options.kind || resource.kind === options.kind) &&
+          (!options.cycle || resource.cycle === options.cycle),
+      )
+      .map((resource) => resource.niveau),
+  );
+
+  const extra = Array.from(present)
+    .filter((level) => !listed.includes(level))
+    .sort((a, b) => a.localeCompare(b, "fr"));
+
+  return [...listed, ...extra];
 }
 
 export async function uniqueDomaines(kind?: ResourceKind) {

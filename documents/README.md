@@ -14,9 +14,14 @@ Le catalogue vit dans la table `documents` de Supabase. La page
 - envoyer, remplacer ou retirer son PDF ;
 - supprimer le document et son PDF.
 
-Une fois exécutée, la migration `supabase/migrations/0006_documents.sql` recopie
-les 28 documents déjà écrits dans le code. Tant qu'elle n'est pas exécutée, le
-site lit le catalogue du code (rien ne casse) mais l'enregistrement échoue.
+Une fois exécutée, la migration `supabase/migrations/0006_documents.sql` crée la
+table et recopie les deux documents déjà envoyés. Tant qu'elle n'est pas
+exécutée, le site lit le catalogue du code (rien ne casse) mais
+l'enregistrement échoue.
+
+Les couvertures d'exemple ont été retirées : le site dessine la couverture à
+partir du titre, du cycle et du niveau. Les deux pages de « La lettre a » sont
+affichées en aperçu sur l'accueil (`public/images/pages/`).
 
 ## Envoyer un PDF
 

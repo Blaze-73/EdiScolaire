@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, Paperclip, Save } from "lucide-react";
-import { cycles, domaines, kinds } from "@/content/taxonomy";
+import { allLevels, cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ function Submit({ label: text }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className={cn(buttonClass({ size: "lg" }), "max-sm:w-full")}
+      className={cn(buttonClass({ variant: "saffron", size: "lg" }), "max-sm:w-full")}
     >
       {pending ? (
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -153,9 +153,15 @@ export function DocumentForm({
             type="text"
             required
             defaultValue={values?.niveau ?? ""}
-            placeholder="CE1, 4e, 1re Bac…"
+            placeholder="1re année primaire, Tronc commun…"
+            list="niveaux"
             className={field}
           />
+          <datalist id="niveaux">
+            {allLevels.map((level) => (
+              <option key={level} value={level} />
+            ))}
+          </datalist>
         </div>
 
         <div className="sm:col-span-2">

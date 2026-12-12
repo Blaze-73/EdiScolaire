@@ -7,6 +7,8 @@ export const cycles: CycleInfo[] = [
     ages: "3 – 5 ans",
     description:
       "Langage, graphisme, conscience phonologique : des supports qui installent le goût d’apprendre et préparent l’entrée au primaire.",
+    // Préscolaire marocain : trois sections, une par tranche d’âge.
+    levels: ["Petite section", "Moyenne section", "Grande section"],
   },
   {
     id: "primaire",
@@ -14,6 +16,15 @@ export const cycles: CycleInfo[] = [
     ages: "6 – 11 ans",
     description:
       "Lecture, écriture, étude de la langue : consolider les acquis et remédier aux difficultés, dès le premier signe.",
+    // Primaire marocain : six années.
+    levels: [
+      "1re année primaire",
+      "2e année primaire",
+      "3e année primaire",
+      "4e année primaire",
+      "5e année primaire",
+      "6e année primaire",
+    ],
   },
   {
     id: "college",
@@ -21,6 +32,8 @@ export const cycles: CycleInfo[] = [
     ages: "12 – 15 ans",
     description:
       "Compréhension, production d’écrit, méthode : des livrets qui préparent aux exigences du lycée.",
+    // Collège marocain : trois années (7e, 8e et 9e).
+    levels: ["1re année collège", "2e année collège", "3e année collège"],
   },
   {
     id: "lycee",
@@ -28,8 +41,13 @@ export const cycles: CycleInfo[] = [
     ages: "16 – 18 ans",
     description:
       "Analyse littéraire, dissertation, commentaire : des supports ciblés pour réussir l’examen du baccalauréat.",
+    // Lycée marocain : tronc commun, puis deux années de baccalauréat.
+    levels: ["Tronc commun", "1re année Bac", "2e année Bac"],
   },
 ];
+
+/** Tous les niveaux, dans l’ordre des cycles. Sert d’aide à la saisie. */
+export const allLevels = cycles.flatMap((cycle) => cycle.levels);
 
 /** Domaines du français (et non des matières : Ecolic est spécialisé en français). */
 export const domaines: Record<Domaine, string> = {

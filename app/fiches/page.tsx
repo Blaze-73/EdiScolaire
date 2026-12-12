@@ -24,6 +24,7 @@ export default async function FichesPage({
   const params = await searchParams;
   const cycleParam = first(params.cycle);
   const domaineParam = first(params.domaine);
+  const niveauParam = first(params.niveau);
 
   const cycle = cycles.some((item) => item.id === cycleParam)
     ? (cycleParam as Cycle)
@@ -41,6 +42,7 @@ export default async function FichesPage({
       basePath="/fiches"
       cycle={cycle}
       domaine={domaine}
+      niveau={niveauParam}
       footer={
         <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-line bg-saffron-3 px-6 py-8 md:flex-row md:items-center md:px-10">
           <div>

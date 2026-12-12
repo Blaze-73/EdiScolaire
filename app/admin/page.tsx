@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { FolderOpen } from "lucide-react";
 import { setSubscription } from "./actions";
+import { SubscriptionControls } from "@/components/admin/subscription-controls";
 import { StatTile } from "@/components/member/stat-tile";
 import { ButtonLink } from "@/components/ui/button";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -100,7 +102,11 @@ export default async function AdminPage() {
           <p className="text-micro font-semibold uppercase text-ink-2">Administration</p>
           <h1 className="mt-3 text-h2 text-ink">Les comptes.</h1>
         </div>
-        <ButtonLink href="/admin/documents" variant="outline" size="sm">
+        <ButtonLink href="/admin/documents" variant="saffron" size="md" className="group">
+          <FolderOpen
+            className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
           Gérer les documents
         </ButtonLink>
       </header>
@@ -141,7 +147,14 @@ export default async function AdminPage() {
           return (
             <li
               key={row.user_id}
-              className="card-hover rounded-card border border-line bg-paper p-5 shadow-card"
+              className={cn(
+                "card-hover rounded-card border border-l-4 border-line bg-paper p-5 shadow-card",
+                row.status === "actif"
+                  ? late
+                    ? "border-l-clay"
+                    : "border-l-sage"
+                  : "border-l-saffron-2",
+              )}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
@@ -194,29 +207,11 @@ export default async function AdminPage() {
                   {formatDateFr(row.created_at.slice(0, 10))}
                 </p>
 
-                <div className="flex gap-2 max-sm:w-full">
-                  <form action={setSubscription} className="max-sm:flex-1">
-                    <input type="hidden" name="user_id" value={row.user_id} />
-                    <input type="hidden" name="status" value="actif" />
-                    <input type="hidden" name="days" value="30" />
-                    <button
-                      type="submit"
-                      className="w-full rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage"
-                    >
-                      Activer 30 jours
-                    </button>
-                  </form>
-                  <form action={setSubscription} className="max-sm:flex-1">
-                    <input type="hidden" name="user_id" value={row.user_id} />
-                    <input type="hidden" name="status" value="inactif" />
-                    <button
-                      type="submit"
-                      className="w-full rounded-full border border-line px-4 py-2 text-[0.8rem] font-medium text-ink transition-colors duration-200 hover:bg-paper-2"
-                    >
-                      Désactiver
-                    </button>
-                  </form>
-                </div>
+                <SubscriptionControls
+                  userId={row.user_id}
+                  status={row.status}
+                  action={setSubscription}
+                />
               </div>
             </li>
           );

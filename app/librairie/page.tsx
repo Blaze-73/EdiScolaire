@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines } from "@/content/taxonomy";
 import type { Cycle, Domaine } from "@/content/types";
-import { byKind, filterResources, uniqueDomaines } from "@/lib/catalogue";
+import { byKind, filterResources, levelsFor, uniqueDomaines } from "@/lib/catalogue";
 import { plural } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -29,6 +29,7 @@ export default async function LibrairiePage({
   const params = await searchParams;
   const cycleParam = first(params.cycle);
   const domaineParam = first(params.domaine);
+  const niveauParam = first(params.niveau);
 
   const cycle = cycles.some((item) => item.id === cycleParam)
     ? (cycleParam as Cycle)
@@ -38,7 +39,10 @@ export default async function LibrairiePage({
     ? (domaineParam as Domaine)
     : undefined;
 
-  const items = await filterResources({ kind: "livret", cycle, domaine });
+  const availableNiveaux = await levelsFor({ kind: "livret", cycle });
+  const niveau = availableNiveaux.includes(niveauParam ?? "") ? niveauParam : undefined;
+
+  const items = await filterResources({ kind: "livret", cycle, domaine, niveau });
   const total = (await byKind("livret")).length;
 
   return (
@@ -52,7 +56,9 @@ export default async function LibrairiePage({
           basePath="/librairie"
           cycle={cycle}
           domaine={domaine}
+          niveau={niveau}
           availableDomaines={availableDomaines}
+          availableNiveaux={availableNiveaux}
         />
       </PageHeader>
 
@@ -61,6 +67,7 @@ export default async function LibrairiePage({
           <p className="text-[0.8rem] text-ink-3">
             {items.length} {plural(items.length, "livret")}
             {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
+            {niveau ? ` · ${niveau}` : ""}
             {domaine ? ` · ${domaines[domaine]}` : ""}
           </p>
           <Link

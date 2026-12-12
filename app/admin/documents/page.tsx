@@ -24,6 +24,14 @@ const BUCKET = "ressources";
 const FOLDERS = ["fiches", "livrets", "cours", "formations"];
 const ORDER: ResourceKind[] = ["livret", "fiche", "cours", "formation"];
 
+/** Une couleur par collection : les cartes ne se ressemblent plus. */
+const kindStyle: Record<ResourceKind, { bar: string; chip: string; dot: string }> = {
+  livret: { bar: "border-l-sage", chip: "bg-sage/12 text-ink", dot: "bg-sage" },
+  fiche: { bar: "border-l-saffron-2", chip: "bg-saffron-3/80 text-ink", dot: "bg-saffron-2" },
+  cours: { bar: "border-l-clay", chip: "bg-clay/12 text-ink", dot: "bg-clay" },
+  formation: { bar: "border-l-ink-3", chip: "bg-paper-2 text-ink", dot: "bg-ink-3" },
+};
+
 export default async function AdminDocumentsPage({
   searchParams,
 }: {
@@ -94,10 +102,18 @@ export default async function AdminDocumentsPage({
           <p className="text-micro font-semibold uppercase text-ink-2">Administration</p>
           <h1 className="mt-3 text-h2 text-ink">Les documents.</h1>
         </div>
-        <ButtonLink href="/admin/documents/nouveau" size="sm">
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Nouveau document
-        </ButtonLink>
+        <div className="flex flex-wrap items-center gap-2">
+          <ButtonLink href="/admin" variant="outline" size="md">
+            Les comptes
+          </ButtonLink>
+          <ButtonLink href="/admin/documents/nouveau" variant="saffron" size="md" className="group">
+            <Plus
+              className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:rotate-90"
+              aria-hidden="true"
+            />
+            Nouveau document
+          </ButtonLink>
+        </div>
       </header>
 
       <p className="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-ink-2">
@@ -105,12 +121,12 @@ export default async function AdminDocumentsPage({
         bibliothèque des abonnés se mettent à jour tout de suite.
       </p>
 
-      <div className="rise rise-2 mt-6 rounded-card border border-line bg-paper p-5 shadow-card">
+      <div className="rise rise-2 mt-6 rounded-card border border-saffron-2/25 bg-saffron-3/60 p-5 shadow-card">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="text-[0.92rem] font-medium text-ink">
             {uploaded} PDF en ligne · {total - uploaded} sans fichier
           </p>
-          <p className="text-[0.78rem] text-ink-3">{percent} %</p>
+          <p className="text-[0.78rem] font-medium text-ochre">{percent} %</p>
         </div>
         <div
           role="progressbar"
@@ -121,7 +137,7 @@ export default async function AdminDocumentsPage({
           className="mt-3 h-2 w-full overflow-hidden rounded-full bg-line-soft"
         >
           <div
-            className="h-full rounded-full bg-sage transition-[width] duration-500 ease-out-quart"
+            className="h-full rounded-full bg-saffron-2 transition-[width] duration-500 ease-out-quart"
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -172,10 +188,13 @@ export default async function AdminDocumentsPage({
           <a
             key={kind}
             href={`#${kind}`}
-            className="shrink-0 rounded-full border border-line bg-paper/90 px-3.5 py-1.5 text-[0.78rem] text-ink-2 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
+            className={cn(
+              "shrink-0 rounded-full border border-line px-3.5 py-1.5 text-[0.78rem] transition-colors duration-200 hover:border-ink/25 hover:text-ink",
+              kindStyle[kind].chip,
+            )}
           >
             {kinds[kind].label}
-            <span className="ms-1.5 text-ink-3">{items.length}</span>
+            <span className="ms-1.5 opacity-60">{items.length}</span>
           </a>
         ))}
       </nav>
@@ -194,13 +213,19 @@ export default async function AdminDocumentsPage({
 
       {sections.map(({ kind, items }) => (
         <section key={kind} id={kind} className="mt-8 scroll-mt-28">
-          <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink-2">
+          <h2 className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink-2">
+            <span
+              aria-hidden="true"
+              className={cn("h-2 w-2 rounded-full", kindStyle[kind].dot)}
+            />
             {kinds[kind].plural}
+            <span className="text-ink-3">{items.length}</span>
           </h2>
           <ul className="mt-4 grid gap-3">
             {items.map((item) => (
               <DocumentRow
                 key={item.slug}
+                kind={kind}
                 slug={item.slug}
                 title={item.title}
                 meta={`${item.niveau} · ${documentPath(item)}`}
@@ -222,12 +247,14 @@ export default async function AdminDocumentsPage({
 }
 
 function DocumentRow({
+  kind,
   slug,
   title,
   meta,
   isOnline,
   highlighted,
 }: {
+  kind: ResourceKind;
   slug: string;
   title: string;
   meta: string;
@@ -237,7 +264,8 @@ function DocumentRow({
   return (
     <li
       className={cn(
-        "rounded-card border bg-paper p-5 shadow-card transition-colors duration-200",
+        "rounded-card border border-l-4 bg-paper p-5 shadow-card transition-colors duration-200",
+        kindStyle[kind].bar,
         highlighted && !isOnline ? "border-clay/50" : "border-line",
       )}
     >
@@ -259,9 +287,9 @@ function DocumentRow({
             />
             {isOnline ? "En ligne" : "Sans PDF"}
           </span>
-          <Link
+                      <Link
             href={`/admin/documents/${slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[0.75rem] text-ink transition-colors hover:bg-paper-2"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-2/60 px-3 py-1 text-[0.75rem] text-ink transition-colors hover:border-saffron-2 hover:bg-saffron-3/60"
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
             Modifier

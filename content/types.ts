@@ -43,4 +43,6 @@ export interface CycleInfo {
   label: string;
   ages: string;
   description: string;
+  /** Niveaux scolaires du cycle, dans l'ordre de progression. */
+  levels: string[];
 }

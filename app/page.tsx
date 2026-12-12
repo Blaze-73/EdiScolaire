@@ -1,5 +1,5 @@
 import { Abonnement } from "@/components/home/abonnement";
-import { CataloguePreview } from "@/components/home/catalogue-preview";
+import { ApercuLivre } from "@/components/home/apercu-livre";
 import { CtaBand } from "@/components/home/cta-band";
 import { FaqSection } from "@/components/home/faq-section";
 import { Poles } from "@/components/home/poles";
@@ -18,7 +18,7 @@ export default function HomePage() {
       <CycleStrip />
       <Abonnement />
       <Poles />
-      <CataloguePreview />
+      <ApercuLivre />
       <PricingPreview />
       <SurMesure />
       <FaqSection />

@@ -11,12 +11,12 @@ type Action = (formData: FormData) => void | Promise<void>;
 function SubmitButton({
   label,
   pendingLabel,
-  variant = "solid",
+  variant = "saffron",
   icon,
 }: {
   label: string;
   pendingLabel: string;
-  variant?: "solid" | "outline";
+  variant?: "saffron" | "outline" | "clay";
   icon?: "upload" | "trash";
 }) {
   const { pending } = useFormStatus();
@@ -98,7 +98,7 @@ export function UploadForm({
       {isOnline ? (
         <form action={deleteAction} className="sm:shrink-0">
           <input type="hidden" name="slug" value={slug} />
-          <SubmitButton label="Retirer" pendingLabel="Retrait…" variant="outline" />
+          <SubmitButton label="Retirer" pendingLabel="Retrait…" variant="clay" />
         </form>
       ) : null}
     </div>

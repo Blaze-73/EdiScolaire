@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
-import { filterResources, uniqueDomaines } from "@/lib/catalogue";
+import { filterResources, levelsFor, uniqueDomaines } from "@/lib/catalogue";
 import { plural } from "@/lib/utils";
 
 export async function CataloguePage({
@@ -17,6 +17,7 @@ export async function CataloguePage({
   basePath,
   cycle,
   domaine,
+  niveau,
   footer,
 }: {
   kind: ResourceKind;
@@ -26,9 +27,14 @@ export async function CataloguePage({
   basePath: string;
   cycle?: Cycle;
   domaine?: Domaine;
+  /** Valeur brute de l’URL : ignorée si elle n’existe pas dans le cycle. */
+  niveau?: string;
   footer?: ReactNode;
 }) {
-  const items = await filterResources({ kind, cycle, domaine });
+  const availableNiveaux = await levelsFor({ kind, cycle });
+  const selectedNiveau = availableNiveaux.includes(niveau ?? "") ? niveau : undefined;
+
+  const items = await filterResources({ kind, cycle, domaine, niveau: selectedNiveau });
   const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
   const available = await uniqueDomaines(kind);
 
@@ -39,7 +45,9 @@ export async function CataloguePage({
           basePath={basePath}
           cycle={cycle}
           domaine={domaine}
+          niveau={selectedNiveau}
           availableDomaines={available}
+          availableNiveaux={availableNiveaux}
           showDomaines={available.length > 0}
         />
       </PageHeader>
@@ -48,6 +56,7 @@ export async function CataloguePage({
         <p className="text-[0.8rem] text-ink-3">
           {items.length} {label}
           {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
+          {selectedNiveau ? ` · ${selectedNiveau}` : ""}
           {domaine ? ` · ${domaines[domaine]}` : ""}
         </p>
 
