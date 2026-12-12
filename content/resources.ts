@@ -387,6 +387,35 @@ export const resources: Resource[] = [
     publishedAt: "2026-09-17",
   },
 
+  {
+    slug: "sujet-plan-developpement-1re-bac",
+    image: "/images/covers/sujet-plan-developpement-1re-bac.png",
+    title: "Sujet et plan du développement · 1re Bac",
+    kind: "fiche",
+    cycle: "lycee",
+    domaine: "ecriture",
+    niveau: "1re année Bac",
+    summary:
+      "Une fiche de leçons de 2 pages sur le sujet de production écrite : reconnaître le type de sujet, lire la consigne, puis poser le plan du développement — causes, conséquences, solutions.",
+    pages: 2,
+    tone: "ink",
+    publishedAt: "2026-12-12",
+  },
+  {
+    slug: "lettre-a-lecture-du-code-niveau-1",
+    image: "/images/covers/lettre-a-lecture-du-code-niveau-1.png",
+    title: "La lettre a — lecture du code · Niveau 1",
+    kind: "fiche",
+    cycle: "primaire",
+    domaine: "lecture",
+    niveau: "1re année primaire",
+    summary:
+      "Une fiche de leçons de 2 pages pour découvrir la lettre et le son a : la lettre en majuscule et en minuscule, le repérage dans des mots illustrés, puis la lecture de syllabes et de mots.",
+    pages: 2,
+    tone: "saffron",
+    publishedAt: "2026-12-12",
+  },
+
   // ── Formation : programme de formation ─────────────────────────────────────
   {
     slug: "parcours-accompagner-l-enfant",

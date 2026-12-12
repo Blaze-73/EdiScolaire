@@ -9,3 +9,6 @@ next-env.d.ts
 
 # captures de contrôle locales
 screenshots/
+
+# PDF payants : le dépôt est public, les fichiers restent hors du dépôt
+documents/*.pdf
