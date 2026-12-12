@@ -33,12 +33,13 @@ export default async function LibrairiePage({
   const cycle = cycles.some((item) => item.id === cycleParam)
     ? (cycleParam as Cycle)
     : undefined;
-  const domaine = uniqueDomaines("livret").includes(domaineParam as Domaine)
+  const availableDomaines = await uniqueDomaines("livret");
+  const domaine = availableDomaines.includes(domaineParam as Domaine)
     ? (domaineParam as Domaine)
     : undefined;
 
-  const items = filterResources({ kind: "livret", cycle, domaine });
-  const total = byKind("livret").length;
+  const items = await filterResources({ kind: "livret", cycle, domaine });
+  const total = (await byKind("livret")).length;
 
   return (
     <main id="contenu">
@@ -51,7 +52,7 @@ export default async function LibrairiePage({
           basePath="/librairie"
           cycle={cycle}
           domaine={domaine}
-          availableDomaines={uniqueDomaines("livret")}
+          availableDomaines={availableDomaines}
         />
       </PageHeader>
 

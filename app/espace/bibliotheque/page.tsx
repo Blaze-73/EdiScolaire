@@ -19,9 +19,14 @@ export default async function BibliothequePage() {
   const account = await getAccount();
   const unlocked = Boolean(account?.active);
 
-  const sections = order
-    .map((kind) => ({ kind, items: byKind(kind).filter((resource) => isGated(resource)) }))
-    .filter((section) => section.items.length > 0);
+  const sections = (
+    await Promise.all(
+      order.map(async (kind) => ({
+        kind,
+        items: (await byKind(kind)).filter((resource) => isGated(resource)),
+      })),
+    )
+  ).filter((section) => section.items.length > 0);
 
   const total = sections.reduce((count, section) => count + section.items.length, 0);
 

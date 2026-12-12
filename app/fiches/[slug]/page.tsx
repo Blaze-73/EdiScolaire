@@ -5,8 +5,11 @@ import { byKind, getResource } from "@/lib/catalogue";
 import { isPublic } from "@/lib/content-access";
 import { resourceImageUrl } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return byKind("fiche").map((resource) => ({ slug: resource.slug }));
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const items = await byKind("fiche");
+  return items.map((resource) => ({ slug: resource.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const resource = getResource(slug);
+  const resource = await getResource(slug);
   if (!resource || resource.kind !== "fiche") return {};
 
   return {
@@ -33,7 +36,7 @@ export async function generateMetadata({
 
 export default async function FicheDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const resource = getResource(slug);
+  const resource = await getResource(slug);
 
   if (!resource || resource.kind !== "fiche") notFound();
 

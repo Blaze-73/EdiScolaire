@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
-import { resources } from "@/content/resources";
-import { resourceHref } from "@/lib/catalogue";
+import { getAllResources, resourceHref } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const resources = await getAllResources();
   const routes: { path: string; priority: number; frequency: "weekly" | "monthly" }[] = [
     { path: "/", priority: 1, frequency: "weekly" },
     { path: "/librairie", priority: 0.9, frequency: "weekly" },

@@ -1,40 +1,78 @@
-import { resources } from "@/content/resources";
+import { cache } from "react";
+import { createClient } from "@supabase/supabase-js";
+import { resources as seedResources } from "@/content/resources";
 import type { Cycle, Domaine, Resource, ResourceKind } from "@/content/types";
 import { isPublic } from "@/lib/content-access";
+import { DOCUMENT_COLUMNS, rowToResource, type DocumentRow } from "@/lib/documents";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 import { formatPrice } from "@/lib/utils";
 
-export const allResources = resources;
+/**
+ * Le catalogue vit dans la table `documents` (page /admin/documents).
+ *
+ * La lecture se fait sans cookie : les pages publiques restent mises en cache
+ * et n'ont pas besoin de la session du visiteur. Si la table n'existe pas
+ * encore — migration 0006 non exécutée — on retombe sur le catalogue écrit
+ * dans `content/resources.ts`, pour que le site ne tombe jamais.
+ */
+export const getAllResources = cache(async (): Promise<Resource[]> => {
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
 
-export function getResource(slug: string) {
-  return resources.find((resource) => resource.slug === slug);
+    const { data, error } = await supabase
+      .from("documents")
+      .select(DOCUMENT_COLUMNS)
+      .order("published_at", { ascending: false });
+
+    if (error) {
+      console.error("documents:", error.message);
+      return seedResources;
+    }
+
+    const rows = (data as DocumentRow[] | null) ?? [];
+    return rows.map(rowToResource);
+  } catch (error) {
+    console.error("documents:", error);
+    return seedResources;
+  }
+});
+
+export async function getResource(slug: string) {
+  const all = await getAllResources();
+  return all.find((resource) => resource.slug === slug);
 }
 
-export function byKind(kind: ResourceKind) {
-  return resources
+export async function byKind(kind: ResourceKind) {
+  const all = await getAllResources();
+  return all
     .filter((resource) => resource.kind === kind)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-export function latest(limit = 6, kind?: ResourceKind) {
-  const pool = kind ? byKind(kind) : resources;
+export async function latest(limit = 6, kind?: ResourceKind) {
+  const pool = kind ? await byKind(kind) : [...(await getAllResources())];
   return [...pool]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, limit);
 }
 
-export function featured(kind?: ResourceKind, limit = 4) {
-  return resources
+export async function featured(kind?: ResourceKind, limit = 4) {
+  const all = await getAllResources();
+  return all
     .filter((resource) => resource.featured && (!kind || resource.kind === kind))
     .slice(0, limit);
 }
 
-export function filterResources(options: {
+export async function filterResources(options: {
   kind?: ResourceKind;
   cycle?: Cycle;
   domaine?: Domaine;
   free?: boolean;
-}): Resource[] {
-  return resources
+}): Promise<Resource[]> {
+  const all = await getAllResources();
+  return all
     .filter((resource) => {
       if (options.kind && resource.kind !== options.kind) return false;
       if (options.cycle && resource.cycle !== options.cycle) return false;
@@ -45,8 +83,9 @@ export function filterResources(options: {
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-export function related(resource: Resource, limit = 3) {
-  return resources
+export async function related(resource: Resource, limit = 3) {
+  const all = await getAllResources();
+  return all
     .filter(
       (item) =>
         item.slug !== resource.slug &&
@@ -62,17 +101,19 @@ export function related(resource: Resource, limit = 3) {
     .slice(0, limit);
 }
 
-export function countByCycle(kind?: ResourceKind) {
-  return resources.reduce<Record<string, number>>((counts, resource) => {
+export async function countByCycle(kind?: ResourceKind) {
+  const all = await getAllResources();
+  return all.reduce<Record<string, number>>((counts, resource) => {
     if (kind && resource.kind !== kind) return counts;
     counts[resource.cycle] = (counts[resource.cycle] ?? 0) + 1;
     return counts;
   }, {});
 }
 
-export function uniqueDomaines(kind?: ResourceKind) {
+export async function uniqueDomaines(kind?: ResourceKind) {
+  const all = await getAllResources();
   const set = new Set(
-    resources
+    all
       .filter((resource) => !kind || resource.kind === kind)
       .map((resource) => resource.domaine)
       .filter((domaine): domaine is Domaine => Boolean(domaine)),

@@ -23,7 +23,7 @@ export async function requireSubscriber(): Promise<Guard> {
 
 /** Vérifie qu'une ressource existe et qu'elle est bien réservée aux abonnés. */
 export async function requireResource(slug: string) {
-  const resource = getResource(slug);
+  const resource = await getResource(slug);
   if (!resource || !isGated(resource)) {
     return { ok: false as const, reason: "unknown" as const };
   }

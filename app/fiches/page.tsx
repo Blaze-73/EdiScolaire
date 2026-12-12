@@ -28,7 +28,7 @@ export default async function FichesPage({
   const cycle = cycles.some((item) => item.id === cycleParam)
     ? (cycleParam as Cycle)
     : undefined;
-  const domaine = uniqueDomaines("fiche").includes(domaineParam as Domaine)
+  const domaine = (await uniqueDomaines("fiche")).includes(domaineParam as Domaine)
     ? (domaineParam as Domaine)
     : undefined;
 

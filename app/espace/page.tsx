@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { StatTile } from "@/components/member/stat-tile";
-import { allResources, getResource } from "@/lib/catalogue";
+import { getAllResources } from "@/lib/catalogue";
 import { isGated } from "@/lib/content-access";
 import { site, whatsappLink } from "@/lib/site";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -44,7 +44,8 @@ export default async function EspaceDashboard({
     recent = (data as DownloadRow[] | null) ?? [];
   }
 
-  const libraryCount = allResources.filter((resource) => isGated(resource)).length;
+  const catalogue = await getAllResources();
+  const libraryCount = catalogue.filter((resource) => isGated(resource)).length;
   const firstName = (account.profile.full_name || account.user.email || "").split(" ")[0];
   const subscription = account.subscription;
   const waiting = !account.active;
@@ -215,7 +216,7 @@ export default async function EspaceDashboard({
         {recent.length ? (
           <ul className="mt-3 space-y-2">
             {recent.map((row) => {
-              const resource = getResource(row.resource_slug);
+              const resource = catalogue.find((item) => item.slug === row.resource_slug);
               return (
                 <li key={`${row.resource_slug}-${row.created_at}`}>
                   <Link

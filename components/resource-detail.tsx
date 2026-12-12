@@ -22,7 +22,7 @@ import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 import { titleText } from "@/lib/utils";
 
-export function ResourceDetail({
+export async function ResourceDetail({
   resource,
   backHref,
   backLabel,
@@ -36,7 +36,7 @@ export function ResourceDetail({
   const gated = isGated(resource);
   const isPurchasable = typeof resource.price === "number";
   const isIncluded = typeof resource.price !== "number";
-  const suggestions = related(resource, 3);
+  const suggestions = await related(resource, 3);
 
   const orderMessage = `Bonjour Ecolic, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
 

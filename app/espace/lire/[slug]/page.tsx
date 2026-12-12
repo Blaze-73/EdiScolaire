@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const resource = getResource(slug);
+  const resource = await getResource(slug);
   return {
     title: resource ? resource.title : "Document",
     robots: { index: false, follow: false },
@@ -31,7 +31,7 @@ export default async function LirePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const resource = getResource(slug);
+  const resource = await getResource(slug);
   if (!resource) notFound();
 
   // Les fiches offertes restent sur leur page publique.

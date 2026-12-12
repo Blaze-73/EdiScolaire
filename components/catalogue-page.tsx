@@ -9,7 +9,7 @@ import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { filterResources, uniqueDomaines } from "@/lib/catalogue";
 import { plural } from "@/lib/utils";
 
-export function CataloguePage({
+export async function CataloguePage({
   kind,
   eyebrow,
   title,
@@ -28,9 +28,9 @@ export function CataloguePage({
   domaine?: Domaine;
   footer?: ReactNode;
 }) {
-  const items = filterResources({ kind, cycle, domaine });
+  const items = await filterResources({ kind, cycle, domaine });
   const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
-  const available = uniqueDomaines(kind);
+  const available = await uniqueDomaines(kind);
 
   return (
     <main id="contenu">

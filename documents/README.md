@@ -3,14 +3,30 @@
 Le dépôt GitHub est public : les PDF payants ne doivent pas y être commités
 (`.gitignore` ignore `documents/*.pdf`).
 
-1. Posez ici chaque PDF, nommé avec le slug de la ressource :
-   `sujet-plan-developpement-1re-bac.pdf`, `lettre-a-lecture-du-code-niveau-1.pdf`…
-   Ce dossier sert de copie de travail : les fichiers restent hors du dépôt.
-2. Le plus simple : ouvrez `/admin/documents` sur le site, choisissez la ressource,
-   sélectionnez le fichier puis « Envoyer ». Le PDF part dans le bucket privé
+## Les documents du catalogue
+
+Le catalogue vit dans la table `documents` de Supabase. La page
+`/admin/documents` permet de :
+
+- créer un document (titre, type, cycle, domaine, niveau, résumé, pages, prix,
+  couleur de couverture, date, accès abonnés ou offert) ;
+- modifier ces informations à tout moment ;
+- envoyer, remplacer ou retirer son PDF ;
+- supprimer le document et son PDF.
+
+Une fois exécutée, la migration `supabase/migrations/0006_documents.sql` recopie
+les 28 documents déjà écrits dans le code. Tant qu'elle n'est pas exécutée, le
+site lit le catalogue du code (rien ne casse) mais l'enregistrement échoue.
+
+## Envoyer un PDF
+
+1. Posez ici le fichier, nommé avec le slug du document :
+   `sujet-plan-developpement-1re-bac.pdf`… Ce dossier sert de copie de travail.
+2. Le plus simple : ouvrez `/admin/documents`, choisissez la fiche, puis
+   « Modifier » et sélectionnez le PDF. Le fichier part dans le bucket privé
    « ressources », sans clé à manipuler.
 
-   Ce dépôt de fichiers demande le fichier `supabase/migrations/0005_storage_admin.sql`
+   Le bucket et ses règles demandent `supabase/migrations/0005_storage_admin.sql`
    exécuté une fois dans Supabase → SQL Editor.
 3. Autre solution, en ligne de commande (envoi de tout le dossier) :
 
@@ -20,6 +36,6 @@ Le dépôt GitHub est public : les PDF payants ne doivent pas y être commités
 
    La clé se trouve dans Supabase → Project Settings → API (service_role).
    Le script range le fichier dans `fiches/`, `livrets/`, `cours/` ou
-   `formations/` selon le type de la ressource.
+   `formations/` selon le type du document.
 4. Rien d'autre : la page de lecture `/espace/lire/<slug>` sert le fichier
    aux abonnés actifs.
