@@ -76,6 +76,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --radius-card: 1.15rem;
+
+  /* Élévation douce des cartes de l'espace membre et de l'administration. */
+  --shadow-card:
+    0 1px 2px oklch(0.238 0.017 166 / 0.05),
+    0 10px 24px -18px oklch(0.238 0.017 166 / 0.4);
+  --shadow-lift:
+    0 2px 4px oklch(0.238 0.017 166 / 0.06),
+    0 24px 44px -28px oklch(0.238 0.017 166 / 0.55);
 }
 
 @layer base {
@@ -145,6 +153,17 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -245,6 +264,67 @@
     box-shadow:
       0 1.2rem 2.2rem -1.4rem color-mix(in oklch, var(--pole) 55%, transparent),
       0 1px 0 0 color-mix(in oklch, var(--pole) 22%, transparent);
+  }
+
+  /* Carte interactive : elle se soulève au survol et au clavier. */
+  .card-hover {
+    transition:
+      transform 420ms var(--ease-out-quart),
+      box-shadow 420ms var(--ease-out-quart),
+      border-color 320ms var(--ease-out-quart);
+  }
+
+  .card-hover:hover,
+  .card-hover:focus-within {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklch, var(--color-ink) 24%, transparent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Halo chaud derrière l'en-tête de l'espace membre. */
+  .member-halo {
+    background-image:
+      radial-gradient(
+        120% 95% at 100% 0%,
+        color-mix(in oklch, var(--color-saffron) 30%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        90% 80% at 0% 100%,
+        color-mix(in oklch, var(--color-sage) 12%, transparent),
+        transparent 66%
+      );
+  }
+
+  /* Rangée de pastilles qui défile au doigt, sans barre visible. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Entrée en douceur, décalée pour les listes. */
+  .rise {
+    animation: rise 620ms var(--ease-out-expo) both;
+  }
+
+  .rise-2 {
+    animation-delay: 70ms;
+  }
+
+  .rise-3 {
+    animation-delay: 140ms;
+  }
+
+  .rise-4 {
+    animation-delay: 210ms;
+  }
+
+  .rise-5 {
+    animation-delay: 280ms;
   }
 
   /* Editorial drop cap for intro paragraphs. */

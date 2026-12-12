@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, Lock } from "lucide-react";
-import { BookCover } from "@/components/book-cover";
+import { ArrowRight, Lock } from "lucide-react";
+import { LibraryCard } from "@/components/member/library-card";
 import { kinds } from "@/content/taxonomy";
+import type { ResourceKind } from "@/content/types";
 import { byKind } from "@/lib/catalogue";
 import { isGated } from "@/lib/content-access";
 import { getAccount } from "@/lib/supabase/session";
-import type { ResourceKind } from "@/content/types";
 
 export const metadata: Metadata = {
   title: "Bibliothèque",
@@ -17,86 +17,91 @@ const order: ResourceKind[] = ["livret", "fiche", "cours", "formation"];
 
 export default async function BibliothequePage() {
   const account = await getAccount();
+  const unlocked = Boolean(account?.active);
+
+  const sections = order
+    .map((kind) => ({ kind, items: byKind(kind).filter((resource) => isGated(resource)) }))
+    .filter((section) => section.items.length > 0);
+
+  const total = sections.reduce((count, section) => count + section.items.length, 0);
 
   return (
     <div>
-      <p className="text-micro font-semibold uppercase text-ink-2">Bibliothèque</p>
-      <h1 className="mt-3 text-h2 text-ink">Tout le catalogue.</h1>
-      <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-ink-2">
-        Lisez en ligne ou téléchargez le PDF. Vos téléchargements sont conservés dans
-        votre historique.
-      </p>
-
-      {!account?.active ? (
-        <p className="mt-6 rounded-lg border border-line bg-paper-2/60 px-4 py-3 text-[0.85rem] text-ink-2">
-          Votre accès est en attente d’activation : les documents s’ouvriront dès la
-          confirmation du paiement.
+      <header className="rise">
+        <p className="text-micro font-semibold uppercase text-ink-2">Bibliothèque</p>
+        <h1 className="mt-3 text-h2 text-ink">Tout le catalogue.</h1>
+        <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-ink-2">
+          Lisez en ligne ou téléchargez le PDF. Vos téléchargements sont conservés dans
+          votre historique.
         </p>
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-paper-2/50 px-3.5 py-1.5 text-[0.78rem] text-ink-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-saffron-2" />
+          {total} documents · {sections.length} collections
+        </p>
+      </header>
+
+      {!unlocked ? (
+        <div className="mt-6 flex flex-col gap-3 rounded-card border border-line bg-paper p-4 shadow-card sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2.5 text-[0.85rem] leading-relaxed text-ink-2">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ochre" aria-hidden="true" />
+            Votre accès est en attente d’activation : les documents s’ouvriront dès la
+            confirmation du paiement.
+          </p>
+          <Link
+            href="/espace"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors hover:bg-sage sm:self-auto"
+          >
+            Activer mon accès
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       ) : null}
 
-      <div className="mt-10 space-y-12">
-        {order.map((kind) => {
-          const items = byKind(kind).filter((resource) => isGated(resource));
-          if (!items.length) return null;
+      <nav
+        aria-label="Collections"
+        className="no-scrollbar sticky top-16 z-20 -mx-1 mt-6 flex gap-2 overflow-x-auto bg-paper/85 px-1 py-3 backdrop-blur-sm md:top-20 lg:top-4"
+      >
+        {sections.map(({ kind, items }) => (
+          <a
+            key={kind}
+            href={`#${kind}`}
+            className="shrink-0 rounded-full border border-line bg-paper/90 px-3.5 py-1.5 text-[0.78rem] text-ink-2 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
+          >
+            {kinds[kind].label}
+            <span className="ms-1.5 text-ink-3">{items.length}</span>
+          </a>
+        ))}
+      </nav>
 
-          return (
-            <section key={kind}>
-              <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                <h2 className="font-display text-[1.25rem] tracking-[-0.02em] text-ink">
-                  {kinds[kind].label}
-                </h2>
-                <span className="text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
-                  {items.length} documents
-                </span>
-              </div>
+      <div className="mt-4 space-y-10">
+        {sections.map(({ kind, items }, index) => (
+          <section
+            key={kind}
+            id={kind}
+            aria-labelledby={`titre-${kind}`}
+            className={`rise rise-${Math.min(index + 2, 5)} scroll-mt-28`}
+          >
+            <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+              <h2
+                id={`titre-${kind}`}
+                className="font-display text-[1.25rem] tracking-[-0.02em] text-ink"
+              >
+                {kinds[kind].label}
+              </h2>
+              <span className="text-[0.75rem] uppercase tracking-[0.1em] text-ink-3">
+                {items.length} documents
+              </span>
+            </div>
 
-              <ul className="mt-2">
-                {items.map((resource) => (
-                  <li
-                    key={resource.slug}
-                    className="flex items-center gap-4 border-b border-line-soft py-4"
-                  >
-                    <div className="hidden w-12 shrink-0 sm:block">
-                      <BookCover resource={resource} size="sm" />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <Link
-                        href={`/espace/lire/${resource.slug}`}
-                        className="text-[0.95rem] font-medium text-ink decoration-saffron-2/60 underline-offset-4 hover:underline"
-                      >
-                        {resource.title}
-                      </Link>
-                      <p className="mt-0.5 text-[0.78rem] text-ink-3">
-                        {resource.niveau} · {resource.pages} pages
-                      </p>
-                    </div>
-
-                    {account?.active ? (
-                      <div className="flex shrink-0 items-center gap-2">
-                        <Link
-                          href={`/espace/lire/${resource.slug}`}
-                          className="rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors hover:bg-sage"
-                        >
-                          Lire
-                        </Link>
-                        <a
-                          href={`/api/telecharger/${resource.slug}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-paper-2"
-                          aria-label={`Télécharger ${resource.title}`}
-                        >
-                          <Download className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </div>
-                    ) : (
-                      <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+            <ul className="mt-4 grid gap-3">
+              {items.map((resource) => (
+                <li key={resource.slug}>
+                  <LibraryCard resource={resource} unlocked={unlocked} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );
