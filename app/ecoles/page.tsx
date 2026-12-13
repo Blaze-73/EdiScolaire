@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Pour les écoles — abonnement établissement",
+  title: "Pour les écoles : abonnement établissement",
   description:
     "Un abonnement pour toute l’équipe : supports communs, formation et accompagnement pédagogique. 500\u00A0DH par mois, devis établi selon le nombre de classes.",
   alternates: { canonical: "/ecoles" },

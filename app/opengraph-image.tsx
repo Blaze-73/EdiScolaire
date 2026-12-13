@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ecolic — Partenaire de l’enseignant(e) et de l’école";
+export const alt = "Ecolic · Partenaire de l’enseignant(e) et de l’école";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

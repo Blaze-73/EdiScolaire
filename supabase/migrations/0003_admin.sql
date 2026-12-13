@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — page /admin : lister les comptes et ouvrir/fermer l'accès
+-- Ecolic · page /admin : lister les comptes et ouvrir/fermer l'accès
 -- Supabase → SQL Editor → coller → Run. Une seule fois.
 --
 -- Aucune clé service_role n'est nécessaire : les fonctions ci-dessous vérifient

@@ -25,7 +25,7 @@ export default function DemandePage() {
       <PageHeader
         eyebrow="Sur mesure"
         title="Un support qui correspond exactement à votre classe."
-        lead="La bibliothèque couvre beaucoup de situations — pas toutes. Quand il manque quelque chose, nous l’écrivons."
+        lead="La bibliothèque couvre beaucoup de situations, pas toutes. Quand il manque quelque chose, nous l’écrivons."
       />
 
       <section className="shell py-14 md:py-20">

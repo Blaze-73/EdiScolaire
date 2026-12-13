@@ -19,7 +19,7 @@ export default function MentionsLegalesPage() {
           heading: "Éditeur du site",
           body: [
             `Le site ${site.url.replace("https://", "")} est édité par ${site.legalName}, structure pédagogique indépendante.`,
-            `Téléphone : ${site.phone} — E-mail : ${site.email}.`,
+            `Téléphone : ${site.phone} · E-mail : ${site.email}.`,
           ],
         },
         {
@@ -31,14 +31,14 @@ export default function MentionsLegalesPage() {
         {
           heading: "Hébergement",
           body: [
-            "Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.",
+            "Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).",
             "Les contenus numériques (PDF) sont stockés sur une infrastructure sécurisée, accessible uniquement aux personnes autorisées.",
           ],
         },
         {
           heading: "Propriété intellectuelle",
           body: [
-            "L’ensemble des contenus présents sur ce site — livrets, fiches, documents d’exploitation, formations, textes, illustrations, marque et logo — est la propriété exclusive d’Ecolic et est protégé par le droit d’auteur.",
+            "L’ensemble des contenus présents sur ce site (livrets, fiches, documents d’exploitation, formations, textes, illustrations, marque et logo) est la propriété exclusive d’Ecolic et est protégé par le droit d’auteur.",
             "Toute reproduction, revente, diffusion publique ou mise à disposition de tiers, totale ou partielle, sans autorisation écrite préalable est interdite.",
             "L’achat d’un support ou un abonnement confère un droit d’usage personnel et non exclusif, limité à la classe de l’enseignant ou à l’établissement concerné.",
           ],
@@ -52,7 +52,7 @@ export default function MentionsLegalesPage() {
         {
           heading: "Contact",
           body: [
-            `Pour toute question relative au site ou à ses contenus : ${site.email} — ${site.phone}.`,
+            `Pour toute question relative au site ou à ses contenus : ${site.email} · ${site.phone}.`,
           ],
         },
       ]}

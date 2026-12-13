@@ -85,7 +85,7 @@ export function LeadForm({
           </a>
           <a
             href={`mailto:${site.email}?subject=${encodeURIComponent(
-              `Demande — ${intent}`,
+              `Demande · ${intent}`,
             )}&body=${encodeURIComponent(message)}`}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 text-[0.9rem] text-ink hover:bg-paper-2"
           >

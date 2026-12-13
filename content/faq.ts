@@ -22,7 +22,7 @@ export const faq = [
   {
     question: "Comment fonctionne la commande sur mesure ?",
     answer:
-      "Vous décrivez votre besoin — cycle, domaine, niveau, difficulté observée, délai. Nous confirmons la faisabilité et le tarif, puis vous recevez le support en PDF, paginé pour l’impression.",
+      "Vous décrivez votre besoin : cycle, domaine, niveau, difficulté observée, délai. Nous confirmons la faisabilité et le tarif, puis vous recevez le support en PDF, paginé pour l’impression.",
   },
   {
     question: "Puis-je résilier mon abonnement ?",

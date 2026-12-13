@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — dépôt des PDF depuis /admin/documents
+-- Ecolic · dépôt des PDF depuis /admin/documents
 -- Supabase → SQL Editor → coller → Run. Une seule fois.
 --
 -- Le site n'utilise que la clé publique : ce sont ces policies qui autorisent

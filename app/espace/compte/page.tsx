@@ -21,7 +21,7 @@ export default async function ComptePage() {
 
   const statusText = account.active
     ? account.renewalDue
-      ? "Actif — à renouveler"
+      ? "Actif, à renouveler"
       : "Actif"
     : subscription?.status === "expire"
       ? "Expiré"

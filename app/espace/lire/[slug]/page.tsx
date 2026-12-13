@@ -107,7 +107,7 @@ export default async function LirePage({
               </a>
               <p className="flex items-center gap-1.5 text-[0.75rem] leading-snug text-ink-3">
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Usage personnel et classes de l’abonné — partage interdit.
+                Usage personnel et classes de l’abonné. Partage interdit.
               </p>
             </div>
           </div>

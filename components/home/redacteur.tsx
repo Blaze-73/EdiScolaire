@@ -47,7 +47,7 @@ export function Redacteur() {
       <div className="shell relative grid items-start gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
         <Reveal>
           <h2 id="redacteur-titre" className="max-w-[22ch] font-display text-h2 text-ink">
-            Un consultant, un rédacteur — la même personne.
+            Un consultant et un rédacteur, la même personne.
           </h2>
           <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-2">
             {AUTEUR.bio} Derrière chaque document, il y a une personne que vous pouvez

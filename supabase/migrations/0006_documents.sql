@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — les documents du catalogue vivent en base (page /admin/documents)
+-- Ecolic · les documents du catalogue vivent en base (page /admin/documents)
 -- Supabase → SQL Editor → coller → Run. Une seule fois.
 --
 -- Cette migration crée la table `documents`, ouvre la lecture à tous (titre,
@@ -65,8 +65,8 @@ insert into public.documents (
   slug, title, kind, cycle, domaine, niveau, summary, pages, price, free,
   visibility, storage_path, image, featured, tone, published_at, objectifs, sommaire
 ) values
-  ('sujet-plan-developpement-1re-bac', 'Sujet et plan du développement · 1re Bac', 'fiche', 'lycee', 'ecriture', '1re année Bac', 'Une fiche de leçons de 2 pages sur le sujet de production écrite : reconnaître le type de sujet, lire la consigne, puis poser le plan du développement — causes, conséquences, solutions.', 2, null, false, null, null, null, false, 'paper', '2026-12-12', null, null),
-  ('lettre-a-lecture-du-code-niveau-1', 'La lettre a — lecture du code · Niveau 1', 'fiche', 'primaire', 'lecture', '1re année primaire', 'Une fiche de leçons de 2 pages pour découvrir la lettre et le son a : la lettre en majuscule et en minuscule, le repérage dans des mots illustrés, puis la lecture de syllabes et de mots.', 2, null, false, null, null, null, false, 'clay', '2026-12-12', null, null)
+  ('sujet-plan-developpement-1re-bac', 'Sujet et plan du développement · 1re Bac', 'fiche', 'lycee', 'ecriture', '1re année Bac', 'Une fiche de leçons de 2 pages sur le sujet de production écrite : reconnaître le type de sujet, lire la consigne, puis poser le plan du développement : causes, conséquences, solutions.', 2, null, false, null, null, null, false, 'paper', '2026-12-12', null, null),
+  ('lettre-a-lecture-du-code-niveau-1', 'La lettre a : lecture du code · Niveau 1', 'fiche', 'primaire', 'lecture', '1re année primaire', 'Une fiche de leçons de 2 pages pour découvrir la lettre et le son a : la lettre en majuscule et en minuscule, le repérage dans des mots illustrés, puis la lecture de syllabes et de mots.', 2, null, false, null, null, null, false, 'clay', '2026-12-12', null, null)
 on conflict (slug) do update set tone = excluded.tone;
 
 -- Contrôle : doit renvoyer 2.

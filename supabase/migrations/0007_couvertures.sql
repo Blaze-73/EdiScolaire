@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — nouvelles couvertures des deux documents déjà en base
+-- Ecolic · nouvelles couvertures des deux documents déjà en base
 -- Supabase → SQL Editor → coller → Run. Une seule fois.
 --
 -- Les couvertures vertes et jaunes sont remplacées : le sujet de 1re Bac passe

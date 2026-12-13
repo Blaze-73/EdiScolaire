@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ProgrammeFormation } from "@/components/programme-formation";
 
 export const metadata: Metadata = {
-  title: "Formation — actualiser et enrichir vos pratiques",
+  title: "Formation : actualiser et enrichir vos pratiques",
   description:
     "Des parcours à lire seul ou à animer en équipe : actualiser ses connaissances et affiner ses gestes professionnels, du préscolaire au lycée.",
   alternates: { canonical: "/formation" },

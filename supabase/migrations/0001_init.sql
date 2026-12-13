@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — espace membre : comptes, abonnements, accès aux PDF
+-- Ecolic · espace membre : comptes, abonnements, accès aux PDF
 -- À exécuter une seule fois : Supabase → SQL Editor → coller → Run.
 -- ════════════════════════════════════════════════════════════════════════════
 

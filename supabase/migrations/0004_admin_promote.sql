@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — donner le rôle admin à un compte existant
+-- Ecolic · donner le rôle admin à un compte existant
 -- Supabase → SQL Editor → changer l'e-mail → Run. Une seule fois.
 --
 -- Pourquoi : si la ligne de profil manque, un simple UPDATE ne change rien

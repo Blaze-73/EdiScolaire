@@ -3,7 +3,7 @@ import type { Resource, ResourceKind } from "@/content/types";
 /**
  * Politique d'accès au catalogue.
  *
- * Les deux fiches déjà en ligne restent offertes — c'est la promesse de la
+ * Les deux fiches déjà en ligne restent offertes : c'est la promesse de la
  * page /fiches (essayer avant de s'abonner). Tout le reste (livrets, cours,
  * formations, autres fiches) demande un abonnement actif.
  *

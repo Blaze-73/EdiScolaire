@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- Ecolic — l'échéance n'enlève plus l'accès
+-- Ecolic · l'échéance n'enlève plus l'accès
 -- Supabase → SQL Editor → coller → Run. Une seule fois.
 --
 -- Avant : l'accès tombait tout seul le jour après `current_period_end`.

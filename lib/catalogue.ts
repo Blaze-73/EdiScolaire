@@ -13,7 +13,7 @@ import { formatPrice } from "@/lib/utils";
  *
  * La lecture se fait sans cookie : les pages publiques restent mises en cache
  * et n'ont pas besoin de la session du visiteur. Si la table n'existe pas
- * encore — migration 0006 non exécutée — on retombe sur le catalogue écrit
+ * encore (migration 0006 non exécutée), on retombe sur le catalogue écrit
  * dans `content/resources.ts`, pour que le site ne tombe jamais.
  */
 export const getAllResources = cache(async (): Promise<Resource[]> => {

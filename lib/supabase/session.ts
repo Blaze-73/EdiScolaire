@@ -32,7 +32,7 @@ export type Account = {
 
 /**
  * Décision d'accès : le statut seul compte. Une échéance passée n'enlève pas
- * l'accès — c'est un signal de renouvellement affiché dans le tableau de bord.
+ * l'accès : c'est un signal de renouvellement affiché dans le tableau de bord.
  */
 export function isSubscriptionActive(
   subscription: Pick<Subscription, "status"> | null,
@@ -114,7 +114,7 @@ export function planLabel(plan: string | undefined): string {
 }
 
 export function formatDateFr(value: string | null): string {
-  if (!value) return "—";
+  if (!value) return "aucune";
   return new Intl.DateTimeFormat("fr-FR", {
     day: "numeric",
     month: "long",

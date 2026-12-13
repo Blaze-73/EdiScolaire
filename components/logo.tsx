@@ -43,7 +43,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label="Ecolic — accueil"
+      aria-label="Ecolic, accueil"
       className={cn(
         "group inline-flex items-center gap-2.5 transition-opacity hover:opacity-85",
         large && "gap-2.5 sm:gap-3",

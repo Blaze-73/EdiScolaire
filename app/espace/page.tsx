@@ -125,7 +125,7 @@ export default async function EspaceDashboard({
           <p className="mt-3 max-w-xl text-[0.9rem] leading-relaxed text-ink-2">
             Votre compte est créé et votre {planName.toLowerCase()} est enregistré comme
             « en attente ». Dès que le règlement est confirmé, nous ouvrons l’accès à la
-            bibliothèque — en général dans la journée.
+            bibliothèque, en général dans la journée.
           </p>
         )}
 
@@ -156,7 +156,7 @@ export default async function EspaceDashboard({
         <p className="mt-6 flex items-center gap-2 text-[0.8rem] text-ink-3">
           <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
           {account.renewalDue
-            ? `Échéance dépassée le ${echeance} — accès maintenu le temps du renouvellement.`
+            ? `Échéance dépassée le ${echeance} · accès maintenu le temps du renouvellement.`
             : `Échéance : ${echeance}. Sans reconduction automatique : nous vous prévenons avant la date.`}
         </p>
       </section>
@@ -171,7 +171,7 @@ export default async function EspaceDashboard({
         <StatTile label="Offre" value={planShort} hint={`${monthlyPrice} DH / mois`} icon={Sparkles} accent="sage" />
         <StatTile
           label="Échéance"
-          value={account.active ? echeance : "—"}
+          value={account.active ? echeance : "aucune"}
           hint={account.renewalDue ? "à renouveler" : "accès maintenu"}
           icon={CalendarDays}
           accent={account.renewalDue ? "clay" : "saffron"}

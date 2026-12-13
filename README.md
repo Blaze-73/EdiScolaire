@@ -3,7 +3,7 @@
 **Partenaire de l'enseignant(e) et de l'école.**
 
 Structure pédagogique indépendante : livrets de soutien scolaire, documents
-d'exploitation, fiches de leçons et formations — **exclusivement en français**, du
+d'exploitation, fiches de leçons et formations, **exclusivement en français**, du
 préscolaire au lycée.
 
 > Site vitrine + catalogue, en français, prêt à recevoir les PDF réels.
@@ -15,7 +15,7 @@ préscolaire au lycée.
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 (tokens dans `app/globals.css`)
 - Framer Motion (animations, respect de `prefers-reduced-motion`)
-- Contenu typé dans `content/` — remplaçable par un CMS / Supabase plus tard
+- Contenu typé dans `content/`, remplaçable par un CMS / Supabase plus tard
 
 ## Démarrer
 
@@ -71,11 +71,11 @@ Les textes de positionnement viennent du document **« NOM SITE »** fourni par 
 
 ## À personnaliser avant mise en ligne
 
-1. **Domaine** — `lib/site.ts` → `url` (utilisé par le sitemap, les OG et les canoniques).
-2. **Tarifs** — `lib/site.ts` → `pricing` (150 DH enseignant / 500 DH école, mensuel).
-3. **Catalogue** — remplacer `content/resources.ts` par les vrais titres et métadonnées
+1. **Domaine** : `lib/site.ts` → `url` (utilisé par le sitemap, les OG et les canoniques).
+2. **Tarifs** : `lib/site.ts` → `pricing` (150 DH enseignant / 500 DH école, mensuel).
+3. **Catalogue** : remplacer `content/resources.ts` par les vrais titres et métadonnées
    quand les PDF arrivent ; ajouter `file` (URL Supabase) le moment venu.
-4. **Pages légales** — `app/cgv`, `app/mentions-legales`, `app/confidentialite`
+4. **Pages légales** : `app/cgv`, `app/mentions-legales`, `app/confidentialite`
    sont des modèles à faire relire avant publication.
 
 Coordonnées actuelles : `+212 621 01 09 78` (`lib/site.ts`).

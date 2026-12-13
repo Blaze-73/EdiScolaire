@@ -255,7 +255,7 @@ export async function ResourceDetail({
           <div className="flex items-start gap-3">
             <Layers className="mt-0.5 h-4 w-4 shrink-0 text-saffron-2" aria-hidden="true" />
             <p className="text-[0.85rem] text-ink-2">
-              Un support conçu par cycle, domaine et niveau — utilisable tel quel.
+              Un support conçu par cycle, domaine et niveau, utilisable tel quel.
             </p>
           </div>
           <div className="flex items-start gap-3">

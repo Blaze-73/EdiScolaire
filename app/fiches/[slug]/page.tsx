@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!resource || resource.kind !== "fiche") return {};
 
   return {
-    title: isPublic(resource) ? `${resource.title} — Fiche offerte` : resource.title,
+    title: isPublic(resource) ? `${resource.title} · Fiche offerte` : resource.title,
     description: resource.summary,
     alternates: { canonical: `/fiches/${resource.slug}` },
     openGraph: {

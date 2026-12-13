@@ -23,7 +23,7 @@ export default function AProposPage() {
       <PageHeader
         eyebrow="À propos"
         title="Une maison d’édition pédagogique, à taille humaine."
-        lead="Ecolic conçoit des supports pour la classe — et accompagne ceux qui les utilisent."
+        lead="Ecolic conçoit des supports pour la classe et accompagne ceux qui les utilisent."
       />
 
       <section className="shell py-16 md:py-24">
@@ -48,7 +48,7 @@ export default function AProposPage() {
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">
                 Notre travail part toujours de la même question : qu’est-ce qui manque
                 réellement à l’enseignant, lundi matin, devant sa classe{"\u00A0"}? C’est cette
-                question qui détermine ce que nous écrivons — et ce que nous refusons
+                question qui détermine ce que nous écrivons, et ce que nous refusons
                 d’écrire.
               </p>
               <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-2">

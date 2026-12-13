@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   Ecolic — design tokens
+   Ecolic · design tokens
    Paper, ink, saffron. A publishing house, not a dashboard.
    ───────────────────────────────────────────────────────────── */
 
@@ -27,7 +27,7 @@
   /* Ocre : accent lisible sur fond crème (petits textes, chiffres). */
   --color-ochre: oklch(0.52 0.105 62);
 
-  /* Couleurs des pôles — reprises telles quelles de la plaquette. */
+  /* Couleurs des pôles, reprises telles quelles de la plaquette. */
   --color-pole-fiches: oklch(0.555 0.135 249);
   --color-pole-fiches-tint: oklch(0.918 0.034 249);
   --color-pole-documents: oklch(0.58 0.132 152);
@@ -212,7 +212,7 @@
     padding-inline: var(--gutter);
   }
 
-  /* Faint paper grain — keeps large cream areas from looking flat. */
+  /* Faint paper grain: keeps large cream areas from looking flat. */
   .grain {
     position: relative;
     isolation: isolate;
@@ -243,7 +243,7 @@
     background-color: var(--color-line);
   }
 
-  /* Highlighter swipe behind a word — repeats correctly on wrapped lines. */
+  /* Highlighter swipe behind a word: repeats correctly on wrapped lines. */
   .mark-saffron {
     background-image: linear-gradient(
       to top,

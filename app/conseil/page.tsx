@@ -34,7 +34,7 @@ const services = [
 const steps = [
   { title: "Vous exposez", text: "Votre situation, votre besoin, le délai dans lequel vous travaillez." },
   { title: "Nous cadrons", text: "Le format de l’accompagnement, sa durée et son tarif, validés ensemble." },
-  { title: "Nous travaillons", text: "Évaluation, conseils, ajustements — en présentiel ou à distance." },
+  { title: "Nous travaillons", text: "Évaluation, conseils, ajustements, en présentiel ou à distance." },
   { title: "Vous repartez", text: "Avec des décisions concrètes et des supports à réutiliser en classe." },
 ];
 
@@ -151,7 +151,7 @@ export default function ConseilPage() {
                   >
                     {site.phone2}
                   </a>{" "}
-                  — sur rendez-vous, à distance ou dans votre établissement.
+                  Sur rendez-vous, à distance ou dans votre établissement.
                 </p>
               </div>
               <ButtonLink href="/contact" variant="light" size="lg" className="shrink-0">

@@ -12,7 +12,7 @@ import { byKind, filterResources, levelsFor, uniqueDomaines } from "@/lib/catalo
 import { plural } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Librairie — livrets de soutien scolaire en français",
+  title: "Librairie : livrets de soutien scolaire en français",
   description:
     "Des livrets de soutien en français, du préscolaire au collège : une notion par livret, une progression claire, des exercices et leurs corrigés, en PDF.",
   alternates: { canonical: "/librairie" },
@@ -111,7 +111,7 @@ export default async function LibrairiePage({
           <div>
             <p className="text-micro uppercase text-paper/50">Abonnement</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em]">
-              Tous les livrets, toutes les fiches, tous les documents d’exploitation — et les
+              Tous les livrets, toutes les fiches, tous les documents d’exploitation, et les
               nouveautés, chaque mois.
             </p>
             <p className="mt-2 text-[0.85rem] text-paper/65">

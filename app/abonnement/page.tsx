@@ -24,7 +24,7 @@ const comparison = [
   ["Nouveautés mensuelles", "Incluses", "Incluses"],
   ["Accès à l’espace membre", "1 compte", "1 compte établissement"],
   ["Commandes sur mesure", "2 / mois", "1 livret / mois"],
-  ["Réunion pédagogique annuelle", "—", "1 / an"],
+  ["Réunion pédagogique annuelle", "non", "1 / an"],
   ["Facturation", "Au nom de l’enseignant", "Au nom de l’établissement"],
 ];
 
@@ -96,14 +96,14 @@ export default function AbonnementPage() {
                       {label}
                     </th>
                     <td className="py-3.5 text-center text-[0.85rem] text-ink-2">
-                      {teacher === "—" ? (
+                      {teacher === "non" ? (
                         <X className="mx-auto h-4 w-4 text-ink-3/60" aria-label="Non inclus" />
                       ) : (
                         teacher
                       )}
                     </td>
                     <td className="py-3.5 text-center text-[0.85rem] font-medium text-ink">
-                      {school === "—" ? (
+                      {school === "non" ? (
                         <X className="mx-auto h-4 w-4 text-ink-3/60" aria-label="Non inclus" />
                       ) : (
                         school

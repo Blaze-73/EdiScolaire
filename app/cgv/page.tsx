@@ -83,7 +83,7 @@ export default function CgvPage() {
           heading: "10. Droit applicable",
           body: [
             "Les présentes conditions sont soumises au droit marocain. En cas de litige, une solution amiable sera recherchée en priorité.",
-            `Pour toute question : ${site.email} — ${site.phone}.`,
+            `Pour toute question : ${site.email} · ${site.phone}.`,
           ],
         },
       ]}

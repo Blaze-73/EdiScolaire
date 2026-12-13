@@ -170,7 +170,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
     <div className="mx-auto w-full max-w-[36rem]">
       <div
         role="group"
-        aria-label={`Feuilleteur — ${title}`}
+        aria-label={`Feuilleter ${title}`}
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
@@ -203,7 +203,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
             {baseUrl ? (
               <img
                 src={baseUrl}
-                alt={`${title} — page ${basePage}`}
+                alt={`${title}, page ${basePage}`}
                 className="block h-full w-full object-contain"
                 draggable={false}
               />

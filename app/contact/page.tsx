@@ -44,9 +44,9 @@ export default async function ContactPage({
   const periodLabel = yearly ? "annuel" : "mensuel";
   const amount = offer ? (yearly ? offer.yearly : offer.monthly) : 0;
 
-  const intent = offer ? `souscription — offre ${offer.name} (${periodLabel})` : "message depuis le site";
+  const intent = offer ? `souscription · offre ${offer.name} (${periodLabel})` : "message depuis le site";
   const context = offer
-    ? `Offre choisie : ${offer.name} — ${formatPrice(amount)} / ${yearly ? "an" : "mois"}.`
+    ? `Offre choisie : ${offer.name} · ${formatPrice(amount)} / ${yearly ? "an" : "mois"}.`
     : undefined;
   const directMessage = offer
     ? `Bonjour Ecolic, je souhaite souscrire à l’offre ${offer.name} (${periodLabel}, ${formatPrice(amount)}).`
@@ -112,7 +112,7 @@ export default async function ContactPage({
                 <div className="mb-5 rounded-card border border-saffron/45 bg-saffron-3/45 p-5">
                   <p className="text-micro uppercase text-ink-3">Votre choix</p>
                   <p className="mt-2 font-display text-[1.3rem] leading-tight tracking-[-0.02em] text-ink">
-                    Offre {offer.name} — {formatPrice(amount)}
+                    Offre {offer.name} · {formatPrice(amount)}
                     <span className="text-ink-2"> / {yearly ? "an" : "mois"}</span>
                   </p>
                   <p className="mt-2 text-[0.84rem] leading-relaxed text-ink-2">
@@ -141,7 +141,7 @@ export default async function ContactPage({
                   offer
                     ? {
                         sujet: offer.subject,
-                        formulation: `${offer.name} — ${periodLabel}`,
+                        formulation: `${offer.name} · ${periodLabel}`,
                         message: `Je souhaite souscrire à l’offre ${offer.name} (${periodLabel}, ${formatPrice(amount)} / ${yearly ? "an" : "mois"}).`,
                       }
                     : undefined
@@ -157,8 +157,8 @@ export default async function ContactPage({
                           label: "Formule",
                           type: "select" as const,
                           options: [
-                            `${offer.name} — mensuel`,
-                            `${offer.name} — annuel`,
+                            `${offer.name} · mensuel`,
+                            `${offer.name} · annuel`,
                           ],
                           span: 2 as const,
                         },

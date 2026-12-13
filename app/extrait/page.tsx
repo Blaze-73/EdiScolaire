@@ -6,10 +6,10 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 
 const pdfPath = "/pdf/livret-3-lecture-7-ans.pdf";
-const title = "Lecture, méthode syllabique 3 — dès 7 ans";
+const title = "Lecture, méthode syllabique 3 · dès 7 ans";
 
 export const metadata: Metadata = {
-  title: "Extrait gratuit — Lecture, méthode syllabique 3 (dès 7 ans)",
+  title: "Extrait gratuit · Lecture, méthode syllabique 3 (dès 7 ans)",
   description:
     "Feuilletez en ligne le livret 3 de la collection À petits pas : révision des sons composés, lecture de syllabes, de mots, de phrases et de textes courts. 40 pages, à tourner comme un livre.",
   alternates: { canonical: "/extrait" },
