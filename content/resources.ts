@@ -18,7 +18,7 @@ export const resources: Resource[] = [
     summary:
       "Une fiche de leçons de 2 pages sur le sujet de production écrite : reconnaître le type de sujet, lire la consigne, puis poser le plan du développement — causes, conséquences, solutions.",
     pages: 2,
-    tone: "ink",
+    tone: "paper",
     publishedAt: "2026-12-12",
   },
   {
@@ -31,7 +31,7 @@ export const resources: Resource[] = [
     summary:
       "Une fiche de leçons de 2 pages pour découvrir la lettre et le son a : la lettre en majuscule et en minuscule, le repérage dans des mots illustrés, puis la lecture de syllabes et de mots.",
     pages: 2,
-    tone: "saffron",
+    tone: "clay",
     publishedAt: "2026-12-12",
   },
 ];

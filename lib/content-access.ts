@@ -3,18 +3,17 @@ import type { Resource, ResourceKind } from "@/content/types";
 /**
  * Politique d'accès au catalogue.
  *
- * Trois fiches restent offertes — c'est la promesse de la page /fiches
- * (« Prenez-en trois, testez-les avec vos élèves »). Tout le reste (livrets,
- * cours, formations et les trois autres fiches) demande un abonnement actif.
+ * Les deux fiches déjà en ligne restent offertes — c'est la promesse de la
+ * page /fiches (essayer avant de s'abonner). Tout le reste (livrets, cours,
+ * formations, autres fiches) demande un abonnement actif.
  *
  * Pour changer la politique, il suffit d'ajouter `visibility: "public"` ou
  * `visibility: "abonnes"` sur l'entrée concernée dans content/resources.ts :
  * le champ explicite l'emporte toujours sur la règle ci-dessous.
  */
 export const FREE_FICHE_SLUGS = [
-  "confusions-bdpq",
-  "methode-dissertation",
-  "cartes-vocabulaire-classe",
+  "sujet-plan-developpement-1re-bac",
+  "lettre-a-lecture-du-code-niveau-1",
 ] as const;
 
 type AccessShape = Pick<Resource, "kind" | "slug"> &

@@ -26,10 +26,13 @@ export async function ResourceDetail({
   resource,
   backHref,
   backLabel,
+  showCover = true,
 }: {
   resource: Resource;
   backHref: string;
   backLabel: string;
+  /** Une fiche se lit sans couverture : le titre et le fichier suffisent. */
+  showCover?: boolean;
 }) {
   const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
   const kindLabel = kinds[resource.kind].label;
@@ -70,19 +73,27 @@ export async function ResourceDetail({
         </nav>
       </div>
 
-      <section className="shell grid gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12">
-        <div className="lg:col-span-5">
-          <div className="mx-auto w-full max-w-[21rem] lg:sticky lg:top-28">
-            <Reveal>
-              <BookCover resource={resource} size="lg" />
-              <p className="mt-4 text-center text-[0.72rem] text-ink-3">
-                PDF · {resource.pages} pages · prêt à imprimer
-              </p>
-            </Reveal>
+      <section
+        className={
+          showCover
+            ? "shell grid gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12"
+            : "shell max-w-3xl py-8 lg:py-12"
+        }
+      >
+        {showCover ? (
+          <div className="lg:col-span-5">
+            <div className="mx-auto w-full max-w-[21rem] lg:sticky lg:top-28">
+              <Reveal>
+                <BookCover resource={resource} size="lg" />
+                <p className="mt-4 text-center text-[0.72rem] text-ink-3">
+                  PDF · {resource.pages} pages · prêt à imprimer
+                </p>
+              </Reveal>
+            </div>
           </div>
-        </div>
+        ) : null}
 
-        <div className="lg:col-span-7">
+        <div className={showCover ? "lg:col-span-7" : undefined}>
           <Reveal delay={0.05}>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-ink px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-paper">

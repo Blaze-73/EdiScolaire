@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { Search } from "lucide-react";
 import { CatalogueFilters } from "@/components/catalogue-filters";
 import { PageHeader } from "@/components/page-header";
 import { ResourceCard } from "@/components/resource-card";
+import { ResourceRow } from "@/components/resource-row";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
@@ -18,6 +20,7 @@ export async function CataloguePage({
   cycle,
   domaine,
   niveau,
+  recherche,
   footer,
 }: {
   kind: ResourceKind;
@@ -29,12 +32,30 @@ export async function CataloguePage({
   domaine?: Domaine;
   /** Valeur brute de l’URL : ignorée si elle n’existe pas dans le cycle. */
   niveau?: string;
+  /** Valeur brute de l’URL : recherche libre sur le titre, le résumé, le niveau. */
+  recherche?: string;
   footer?: ReactNode;
 }) {
   const availableNiveaux = await levelsFor({ kind, cycle });
   const selectedNiveau = availableNiveaux.includes(niveau ?? "") ? niveau : undefined;
 
-  const items = await filterResources({ kind, cycle, domaine, niveau: selectedNiveau });
+  const all = await filterResources({ kind, cycle, domaine, niveau: selectedNiveau });
+  const query = (recherche ?? "").trim();
+  const needle = query.toLowerCase();
+  const items = needle
+    ? all.filter((resource) =>
+        [
+          resource.title,
+          resource.summary,
+          resource.niveau,
+          resource.domaine ? domaines[resource.domaine] : "",
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle),
+      )
+    : all;
+
   const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
   const available = await uniqueDomaines(kind);
 
@@ -50,28 +71,84 @@ export async function CataloguePage({
           availableNiveaux={availableNiveaux}
           showDomaines={available.length > 0}
         />
+
+        <form
+          action={basePath}
+          method="get"
+          role="search"
+          className="mt-5 flex max-w-md items-center gap-2"
+        >
+          {cycle ? <input type="hidden" name="cycle" value={cycle} /> : null}
+          {selectedNiveau ? <input type="hidden" name="niveau" value={selectedNiveau} /> : null}
+          {domaine ? <input type="hidden" name="domaine" value={domaine} /> : null}
+          <label htmlFor="catalogue-recherche" className="sr-only">
+            Rechercher dans le catalogue
+          </label>
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 transition-colors focus-within:border-saffron-2">
+            <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
+            <input
+              id="catalogue-recherche"
+              type="search"
+              name="q"
+              defaultValue={query}
+              placeholder="Titre, niveau, mot-clé…"
+              className="min-w-0 flex-1 bg-transparent text-[0.88rem] text-ink outline-none placeholder:text-ink-3"
+            />
+          </div>
+          <button
+            type="submit"
+            className="shrink-0 rounded-full border border-ink/15 bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors hover:bg-ink/90"
+          >
+            Chercher
+          </button>
+        </form>
       </PageHeader>
 
       <section className="shell py-10 md:py-14">
-        <p className="text-[0.8rem] text-ink-3">
-          {items.length} {label}
-          {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
-          {selectedNiveau ? ` · ${selectedNiveau}` : ""}
-          {domaine ? ` · ${domaines[domaine]}` : ""}
-        </p>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="text-[0.8rem] text-ink-3">
+            {items.length} {label}
+            {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
+            {selectedNiveau ? ` · ${selectedNiveau}` : ""}
+            {domaine ? ` · ${domaines[domaine]}` : ""}
+            {query ? ` · « ${query} »` : ""}
+          </p>
+          {query ? (
+            <a
+              href={basePath}
+              className="text-[0.8rem] text-ink-2 underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+            >
+              Effacer la recherche
+            </a>
+          ) : null}
+        </div>
 
         {items.length ? (
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-            {items.map((resource, index) => (
-              <Reveal key={resource.slug} delay={(index % 4) * 0.05}>
-                <ResourceCard resource={resource} />
-              </Reveal>
-            ))}
-          </div>
+          kind === "fiche" ? (
+            <ul className="mt-8 grid gap-3">
+              {items.map((resource, index) => (
+                <li key={resource.slug}>
+                  <Reveal delay={Math.min(index, 6) * 0.04}>
+                    <ResourceRow resource={resource} />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+              {items.map((resource, index) => (
+                <Reveal key={resource.slug} delay={(index % 4) * 0.05}>
+                  <ResourceCard resource={resource} />
+                </Reveal>
+              ))}
+            </div>
+          )
         ) : (
           <div className="mt-10 rounded-card border border-line bg-paper-2/50 px-6 py-14 text-center">
             <p className="font-display text-[1.3rem] text-ink">
-              Rien ici pour ce filtre, pour le moment.
+              {query
+                ? `Rien ne correspond à « ${query} ».`
+                : "Rien ici pour ce filtre, pour le moment."}
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
               Nous publions de nouveaux supports chaque mois. Dites-nous ce qu’il vous

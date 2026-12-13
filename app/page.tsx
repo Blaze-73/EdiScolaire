@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/home/cta-band";
 import { FaqSection } from "@/components/home/faq-section";
 import { Poles } from "@/components/home/poles";
 import { PricingPreview } from "@/components/home/pricing-preview";
+import { Redacteur } from "@/components/home/redacteur";
 import { SurMesure } from "@/components/home/sur-mesure";
 import { CycleStrip } from "@/components/cycle-strip";
 import { Hero } from "@/components/hero";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <Hero />
       <CycleStrip />
+      <Redacteur />
       <Abonnement />
       <Poles />
       <ApercuLivre />

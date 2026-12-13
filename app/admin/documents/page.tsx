@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, Search } from "lucide-react";
 import { deleteDocument, uploadDocument } from "./actions";
 import { UploadForm } from "@/components/admin/upload-form";
 import { ButtonLink } from "@/components/ui/button";
@@ -42,6 +42,7 @@ export default async function AdminDocumentsPage({
     supprime?: string;
     erreur?: string;
     doc?: string;
+    q?: string;
   }>;
 }) {
   const account = await getAccount();
@@ -61,8 +62,19 @@ export default async function AdminDocumentsPage({
     );
   }
 
-  const { envoye, cree, retire, supprime, erreur, doc } = await searchParams;
-  const documents = await getAllResources();
+  const { envoye, cree, retire, supprime, erreur, doc, q } = await searchParams;
+  const allDocuments = await getAllResources();
+  const query = (q ?? "").trim();
+  const needle = query.toLowerCase();
+  // Recherche simple : titre, niveau, slug ou collection.
+  const documents = needle
+    ? allDocuments.filter((item) =>
+        [item.title, item.niveau, item.slug, kinds[item.kind].label]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle),
+      )
+    : allDocuments;
   const supabase = await getServerSupabase();
 
   // Un PDF est « en ligne » dès qu'un objet porte son chemin dans le bucket.
@@ -93,7 +105,7 @@ export default async function AdminDocumentsPage({
   })).filter((section) => section.items.length > 0);
 
   const titleOf = (slug: string | undefined) =>
-    documents.find((item) => item.slug === slug)?.title ?? slug;
+    allDocuments.find((item) => item.slug === slug)?.title ?? slug;
 
   return (
     <main className="shell max-w-4xl py-10 md:py-14">
@@ -120,6 +132,46 @@ export default async function AdminDocumentsPage({
         Créez une fiche, modifiez son titre ou son niveau, envoyez son PDF. Le site et la
         bibliothèque des abonnés se mettent à jour tout de suite.
       </p>
+
+      <form
+        action="/admin/documents"
+        method="get"
+        role="search"
+        className="mt-6 flex max-w-md items-center gap-2"
+      >
+        <label htmlFor="admin-recherche" className="sr-only">
+          Rechercher un document
+        </label>
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 transition-colors focus-within:border-saffron-2">
+          <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
+          <input
+            id="admin-recherche"
+            type="search"
+            name="q"
+            defaultValue={query}
+            placeholder="Titre, niveau, collection…"
+            className="min-w-0 flex-1 bg-transparent text-[0.88rem] text-ink outline-none placeholder:text-ink-3"
+          />
+        </div>
+        <button
+          type="submit"
+          className="shrink-0 rounded-full border border-ink/15 bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-colors hover:bg-ink/90"
+        >
+          Chercher
+        </button>
+      </form>
+
+      {query ? (
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-[0.85rem] text-ink-2">
+          {documents.length} résultat{documents.length > 1 ? "s" : ""} pour « {query} »
+          <Link
+            href="/admin/documents"
+            className="underline decoration-line underline-offset-4 hover:text-ink"
+          >
+            Effacer la recherche
+          </Link>
+        </p>
+      ) : null}
 
       <div className="rise rise-2 mt-6 rounded-card border border-saffron-2/25 bg-saffron-3/60 p-5 shadow-card">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -201,11 +253,20 @@ export default async function AdminDocumentsPage({
 
       {!total ? (
         <div className="mt-8 rounded-card border border-line bg-paper p-6 text-center shadow-card">
-          <p className="font-display text-[1.2rem] text-ink">Le catalogue est vide.</p>
-          <p className="mt-2 text-[0.88rem] text-ink-2">
-            Créez le premier document : il s’affiche tout de suite sur le site.
+          <p className="font-display text-[1.2rem] text-ink">
+            {query ? `Aucun document ne correspond à « ${query} ».` : "Le catalogue est vide."}
           </p>
-          <div className="mt-5 flex justify-center">
+          <p className="mt-2 text-[0.88rem] text-ink-2">
+            {query
+              ? "Essayez le nom d’une collection, un niveau ou un mot du titre."
+              : "Créez le premier document : il s’affiche tout de suite sur le site."}
+          </p>
+          <div className="mt-5 flex justify-center gap-2">
+            {query ? (
+              <ButtonLink href="/admin/documents" variant="outline">
+                Tout afficher
+              </ButtonLink>
+            ) : null}
             <ButtonLink href="/admin/documents/nouveau">Nouveau document</ButtonLink>
           </div>
         </div>

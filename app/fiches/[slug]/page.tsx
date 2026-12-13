@@ -40,5 +40,12 @@ export default async function FicheDetailPage({ params }: { params: Promise<{ sl
 
   if (!resource || resource.kind !== "fiche") notFound();
 
-  return <ResourceDetail resource={resource} backHref="/fiches" backLabel="Fiches" />;
+  return (
+    <ResourceDetail
+      resource={resource}
+      backHref="/fiches"
+      backLabel="Fiches"
+      showCover={false}
+    />
+  );
 }
