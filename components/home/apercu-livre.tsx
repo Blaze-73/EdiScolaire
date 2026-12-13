@@ -7,6 +7,8 @@ import { ButtonLink } from "@/components/ui/button";
 /**
  * Aperçu du vrai document : la page 1 devant, la page 2 derrière.
  * Les images viennent du PDF envoyé par l'école (documents/*.pdf).
+ * Le texte reste général : il décrit ce que contient un support, sans
+ * détailler un document en particulier.
  */
 const PAGES = {
   first: "/images/pages/lettre-a-1.jpg",
@@ -31,19 +33,19 @@ export function ApercuLivre() {
             id="apercu-titre"
             className="mt-4 max-w-[24ch] font-display text-h2 text-ink max-sm:max-w-none"
           >
-            Feuilletez une fiche, page par page.
+            Feuilletez un support, page par page.
           </h2>
           <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-2">
-            Voici « La lettre a — lecture du code », niveau 1. La première page devant,
-            la seconde derrière : les exercices de reconnaissance, de connaissance et de
-            réemploi, tels que vos élèves les reçoivent.
+            Chaque document du catalogue se regarde avant l’abonnement. Vous voyez les
+            pages telles que l’élève les reçoit : la consigne, l’exercice, la trace
+            écrite. Rien n’est caché.
           </p>
 
           <ul className="mt-6 grid gap-2.5 text-[0.9rem] text-ink-2">
             {[
-              "Écouter, montrer, entourer la lettre a.",
-              "Lire les syllabes et les mots illustrés.",
-              "Un petit jeu pour finir la séance.",
+              "Une consigne par étape, lisible seule.",
+              "Des exercices qui suivent la progression du niveau.",
+              "Un PDF prêt à imprimer, sans retouche.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span
@@ -56,13 +58,9 @@ export function ApercuLivre() {
           </ul>
 
           <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <ButtonLink
-              href="/fiches/lettre-a-lecture-du-code-niveau-1"
-              size="lg"
-              className="group"
-            >
+            <ButtonLink href="/fiches" size="lg" className="group">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Voir la fiche
+              Voir les fiches
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -80,7 +78,7 @@ export function ApercuLivre() {
             <div className="absolute inset-x-0 top-4 origin-bottom-left rotate-[3.5deg] translate-x-3 transition-transform duration-700 ease-out-quart group-hover:rotate-[6deg] motion-reduce:transition-none">
               <Image
                 src={PAGES.second}
-                alt="Deuxième page de la fiche : les exercices de reconnaissance et de connaissance de la lettre a."
+                alt="Deuxième page d’un support : les exercices, avec leur consigne numérotée."
                 width={1406}
                 height={1988}
                 sizes="(min-width: 1024px) 22rem, 78vw"
@@ -92,7 +90,7 @@ export function ApercuLivre() {
             <div className="relative -rotate-[1.5deg] transition-transform duration-700 ease-out-quart group-hover:-translate-y-1 group-hover:rotate-0 motion-reduce:transition-none">
               <Image
                 src={PAGES.first}
-                alt="Première page de la fiche : la lettre a en majuscule et en minuscule, avec des mots illustrés."
+                alt="Première page d’un support : le titre, la leçon et des mots illustrés."
                 width={1406}
                 height={1988}
                 sizes="(min-width: 1024px) 22rem, 78vw"
@@ -105,7 +103,7 @@ export function ApercuLivre() {
             </div>
 
             <p className="mt-6 text-center text-[0.78rem] text-ink-3">
-              2 pages · 1re année primaire ·{" "}
+              Des pages complètes en PDF ·{" "}
               <Link
                 href="/fiches"
                 className="text-ink underline decoration-saffron-2/60 underline-offset-4 transition-colors hover:decoration-saffron-2"
