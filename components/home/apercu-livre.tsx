@@ -28,10 +28,9 @@ export function ApercuLivre() {
 
       <div className="shell relative grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
         <Reveal>
-          <p className="text-micro font-semibold uppercase text-ochre">Avant l’abonnement</p>
           <h2
             id="apercu-titre"
-            className="mt-4 max-w-[24ch] font-display text-h2 text-ink max-sm:max-w-none"
+            className="max-w-[24ch] font-display text-h2 text-ink max-sm:max-w-none"
           >
             Feuilletez un support, page par page.
           </h2>

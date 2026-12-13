@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { FaqList } from "@/components/faq-list";
 import { Reveal } from "@/components/reveal";
 import { faq } from "@/content/faq";
-import { Eyebrow } from "@/components/ui/section";
 
 export function FaqSection() {
   return (
@@ -11,8 +10,7 @@ export function FaqSection() {
       <div className="shell grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4 max-sm:text-center">
           <Reveal>
-            <Eyebrow>Questions fréquentes</Eyebrow>
-            <h2 id="faq-titre" className="mt-4 text-h2">
+            <h2 id="faq-titre" className="text-h2">
               Ce que les enseignants nous demandent.
             </h2>
             <Link

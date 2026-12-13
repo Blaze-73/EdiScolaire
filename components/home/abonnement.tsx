@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { GraduationCap, Layers } from "lucide-react";
-import { Eyebrow } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
 const PHRASE =
@@ -111,7 +110,7 @@ function Phrase() {
       ref={ref}
       id="abonnement-titre"
       data-phrase
-      className="mt-6 text-[clamp(1.6rem,1.05rem+2.6vw,2.95rem)] leading-[1.06] tracking-[-0.03em] text-ink"
+      className="text-[clamp(1.6rem,1.05rem+2.6vw,2.95rem)] leading-[1.06] tracking-[-0.03em] text-ink"
     >
       <span className="sr-only">{PHRASE}</span>
       <span aria-hidden="true">
@@ -250,7 +249,6 @@ export function Abonnement() {
 
       <div className="shell relative">
         <div className="max-w-[46rem] max-sm:mx-auto max-sm:text-center">
-          <Eyebrow>L’abonnement</Eyebrow>
           <Phrase />
         </div>
 

@@ -17,10 +17,10 @@ export default function HomePage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <Hero />
       <CycleStrip />
-      <ApercuLivre />
-      <Redacteur />
       <Abonnement />
       <Poles />
+      <ApercuLivre />
+      <Redacteur />
       <PricingPreview />
       <SurMesure />
       <FaqSection />

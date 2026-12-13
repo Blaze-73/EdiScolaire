@@ -1,7 +1,6 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/section";
 import { whatsappLink } from "@/lib/site";
 
 export function CtaBand() {
@@ -14,8 +13,7 @@ export function CtaBand() {
       <div className="shell relative grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20">
         <div className="md:col-span-7 max-sm:text-center">
           <Reveal>
-            <Eyebrow>Commencer</Eyebrow>
-            <h2 id="cta-titre" className="mt-4 text-h2 text-ink">
+            <h2 id="cta-titre" className="text-h2 text-ink">
               Commencez par un extrait gratuit.
             </h2>
             <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-ink-2 max-sm:mx-auto">
