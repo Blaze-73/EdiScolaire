@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/home/cta-band";
 import { FaqSection } from "@/components/home/faq-section";
 import { Poles } from "@/components/home/poles";
 import { PricingPreview } from "@/components/home/pricing-preview";
-import { Redacteur } from "@/components/home/redacteur";
+import { Equipe } from "@/components/home/equipe";
 import { SurMesure } from "@/components/home/sur-mesure";
 import { CycleStrip } from "@/components/cycle-strip";
 import { Hero } from "@/components/hero";
@@ -20,7 +20,7 @@ export default function HomePage() {
       <Abonnement />
       <Poles />
       <ApercuLivre />
-      <Redacteur />
+      <Equipe />
       <PricingPreview />
       <SurMesure />
       <FaqSection />
