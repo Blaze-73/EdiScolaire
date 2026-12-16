@@ -2,21 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 import { Eyebrow } from "@/components/ui/section";
 import { buttonClass } from "@/components/ui/button";
 
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image
-          src="/images/landing-library.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        <Parallax speed={44} className="absolute inset-x-0 -inset-y-[8%]">
+          <Image
+            src="/images/landing-library.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </Parallax>
         <div className="absolute inset-0 bg-ink/45 lg:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/68 to-ink/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20" />

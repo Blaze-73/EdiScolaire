@@ -3,6 +3,7 @@ import { Fraunces, Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { OfflineNotice } from "@/components/offline-notice";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
+        <ScrollProgress />
         <Navbar />
         {children}
         <Footer />

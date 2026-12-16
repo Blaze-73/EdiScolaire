@@ -164,7 +164,7 @@ function Plaquette() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-fine font-medium leading-snug text-balance text-ink-2"
         >
@@ -177,7 +177,7 @@ function Plaquette() {
               key={axe.n}
               initial={reduce ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.55, delay: 0.16 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
                 "group relative overflow-hidden rounded-[1rem] bg-gradient-to-br p-4 ps-5 ring-1 max-sm:text-center",

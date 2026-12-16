@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 import { ButtonLink } from "@/components/ui/button";
 
 /**
@@ -72,6 +73,7 @@ export function ApercuLivre() {
         </Reveal>
 
         <Reveal delay={0.1}>
+          <Parallax speed={34}>
           <div className="group relative mx-auto w-[min(78vw,20rem)] py-4 sm:w-[21rem] lg:w-[22rem]">
             {/* Page 2, derrière : elle glisse au survol. */}
             <div className="absolute inset-x-0 top-4 origin-bottom-left rotate-[3.5deg] translate-x-3 transition-transform duration-700 ease-out-quart group-hover:rotate-[6deg] motion-reduce:transition-none">
@@ -111,6 +113,7 @@ export function ApercuLivre() {
               </Link>
             </p>
           </div>
+          </Parallax>
         </Reveal>
       </div>
     </section>
