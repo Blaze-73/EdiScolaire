@@ -116,11 +116,6 @@ export default async function EditDocumentPage({
             domaine: resource.domaine ?? "",
             niveau: resource.niveau,
             summary: resource.summary,
-            pages: resource.pages,
-            price: resource.price ?? null,
-            tone: resource.tone,
-            visibility: resource.visibility ?? "abonnes",
-            published_at: resource.publishedAt,
           }}
         />
       </div>

@@ -83,7 +83,7 @@ Coordonnées actuelles : `+212 621 01 09 78` (`lib/site.ts`).
 ## Règles de style
 
 - Ne jamais utiliser l'icône `Sparkles` de lucide-react (ni aucun dessin d'étincelles).
-- Ne jamais écrire de tiret cadratin « — ».
+- Ne jamais écrire de tiret cadratin (tiret long).
 
 ## Accessibilité & SEO
 
