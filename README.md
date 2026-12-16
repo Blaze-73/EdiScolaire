@@ -80,6 +80,11 @@ Les textes de positionnement viennent du document **« NOM SITE »** fourni par 
 
 Coordonnées actuelles : `+212 621 01 09 78` (`lib/site.ts`).
 
+## Règles de style
+
+- Ne jamais utiliser l'icône `Sparkles` de lucide-react (ni aucun dessin d'étincelles).
+- Ne jamais écrire de tiret cadratin « — ».
+
 ## Accessibilité & SEO
 
 - Navigation clavier, `skip link`, `aria-current`, `aria-expanded`, focus visible.

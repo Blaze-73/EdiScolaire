@@ -6,7 +6,6 @@ import {
   FileText,
   Library,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { StatTile } from "@/components/member/stat-tile";
@@ -168,7 +167,7 @@ export default async function EspaceDashboard({
           hint="dans la bibliothèque"
           icon={Library}
         />
-        <StatTile label="Offre" value={planShort} hint={`${monthlyPrice} DH / mois`} icon={Sparkles} accent="sage" />
+        <StatTile label="Offre" value={planShort} hint={`${monthlyPrice} DH / mois`} icon={FileText} accent="sage" />
         <StatTile
           label="Échéance"
           value={account.active ? echeance : "aucune"}

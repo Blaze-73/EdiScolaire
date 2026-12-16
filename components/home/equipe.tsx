@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Award, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowRight, Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -264,7 +264,7 @@ export function Equipe() {
                 }
                 transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Sparkles className="h-5 w-5" />
+                <BookOpen className="h-5 w-5" />
               </motion.span>
             </div>
 
