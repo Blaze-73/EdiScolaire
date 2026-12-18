@@ -55,7 +55,7 @@ export function BookCover({
   quiet = false,
   className,
 }: {
-  resource: Pick<Resource, "title" | "cycle" | "domaine" | "niveau" | "pages" | "tone">;
+  resource: Pick<Resource, "title" | "cycle" | "domaine" | "niveau" | "pages" | "tone" | "image">;
   size?: keyof typeof sizes;
   /** Couverture d’arrière-plan : on masque le titre, qui serait coupé par la pile. */
   quiet?: boolean;
@@ -64,6 +64,39 @@ export function BookCover({
   const tone = tones[resource.tone];
   const scale = sizes[size];
   const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
+
+  // Image prise dans le PDF : elle remplace la couverture dessinée.
+  if (resource.image) {
+    return (
+      <div
+        className={cn(
+          "relative aspect-[3/4] overflow-hidden rounded-[3px] bg-paper-2",
+          "shadow-[0_1px_1px_rgba(18,33,31,0.10),0_8px_18px_-10px_rgba(18,33,31,0.45),0_24px_40px_-30px_rgba(18,33,31,0.55)]",
+          className,
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={resource.image}
+          alt={quiet ? "" : `Couverture de ${resource.title}`}
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 start-0 w-[7%] bg-gradient-to-r from-ink/25 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 start-[7%] w-px bg-white/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[3px] ring-1 ring-ink/10 ring-inset"
+        />
+      </div>
+    );
+  }
 
   return (
     <div

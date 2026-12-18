@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, Paperclip, Save } from "lucide-react";
+import { CoverPicker, usePdfCover } from "@/components/admin/pdf-cover";
 import { allLevels, cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { buttonClass } from "@/components/ui/button";
@@ -12,14 +13,6 @@ const label = "block text-[0.75rem] font-medium uppercase tracking-[0.08em] text
 const field =
   "mt-1.5 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-2.5 text-[0.9rem] text-ink transition-colors focus:border-saffron-2 focus:bg-paper focus:outline-none";
 
-const tones = [
-  { value: "paper", label: "Papier" },
-  { value: "sage", label: "Sauge" },
-  { value: "saffron", label: "Safran" },
-  { value: "clay", label: "Terre" },
-  { value: "ink", label: "Encre" },
-];
-
 export type DocumentFormValues = {
   title: string;
   kind: ResourceKind;
@@ -27,28 +20,24 @@ export type DocumentFormValues = {
   domaine: Domaine | "";
   niveau: string;
   summary: string;
-  pages: number;
-  price: number | null;
-  tone: string;
-  visibility: "public" | "abonnes";
-  published_at: string;
 };
 
-function Submit({ label: text }: { label: string }) {
+function Submit({ label: text, busy }: { label: string; busy?: boolean }) {
   const { pending } = useFormStatus();
+  const waiting = pending || busy;
 
   return (
     <button
       type="submit"
-      disabled={pending}
+      disabled={waiting}
       className={cn(buttonClass({ variant: "saffron", size: "lg" }), "max-sm:w-full")}
     >
-      {pending ? (
+      {waiting ? (
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
       ) : (
         <Save className="h-4 w-4" aria-hidden="true" />
       )}
-      {pending ? "Enregistrement…" : text}
+      {pending ? "Enregistrement…" : busy ? "Préparation de l’image…" : text}
     </button>
   );
 }
@@ -66,10 +55,11 @@ export function DocumentForm({
   submitLabel: string;
   pdfHint?: string;
 }) {
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const cover = usePdfCover(file);
 
   function onChange(event: ChangeEvent<HTMLInputElement>) {
-    setFileName(event.currentTarget.files?.[0]?.name ?? null);
+    setFile(event.currentTarget.files?.[0] ?? null);
   }
 
   return (
@@ -153,7 +143,7 @@ export function DocumentForm({
             type="text"
             required
             defaultValue={values?.niveau ?? ""}
-            placeholder="1re année primaire, Tronc commun…"
+            placeholder="Niveau 1, 1re année primaire, Tronc commun…"
             list="niveaux"
             className={field}
           />
@@ -178,78 +168,6 @@ export function DocumentForm({
           />
         </div>
 
-        <div>
-          <label htmlFor="pages" className={label}>
-            Pages
-          </label>
-          <input
-            id="pages"
-            name="pages"
-            type="number"
-            min={0}
-            max={2000}
-            defaultValue={values?.pages ?? 0}
-            className={field}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="price" className={label}>
-            Prix à l’unité (DH)
-          </label>
-          <input
-            id="price"
-            name="price"
-            type="number"
-            min={0}
-            max={99999}
-            defaultValue={values?.price ?? ""}
-            placeholder="Vide = inclus dans l’abonnement"
-            className={field}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="tone" className={label}>
-            Couleur de la couverture
-          </label>
-          <select id="tone" name="tone" defaultValue={values?.tone ?? "paper"} className={field}>
-            {tones.map((tone) => (
-              <option key={tone.value} value={tone.value}>
-                {tone.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="published_at" className={label}>
-            Date de parution
-          </label>
-          <input
-            id="published_at"
-            name="published_at"
-            type="date"
-            defaultValue={values?.published_at ?? new Date().toISOString().slice(0, 10)}
-            className={field}
-          />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label htmlFor="visibility" className={label}>
-            Accès
-          </label>
-          <select
-            id="visibility"
-            name="visibility"
-            defaultValue={values?.visibility ?? "abonnes"}
-            className={field}
-          >
-            <option value="abonnes">Réservé aux abonnés</option>
-            <option value="public">Offert à tous (fiche gratuite)</option>
-          </select>
-        </div>
-
         <div className="sm:col-span-2">
           <label htmlFor="file" className={label}>
             Fichier PDF
@@ -257,13 +175,13 @@ export function DocumentForm({
           <label
             className={cn(
               "mt-1.5 flex min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-dashed px-3.5 py-3 text-[0.85rem] transition-colors duration-200 focus-within:border-saffron-2",
-              fileName
+              file
                 ? "border-saffron-2/60 bg-saffron-3/30 text-ink"
                 : "border-line bg-paper-2/40 text-ink-2 hover:border-saffron-2 hover:bg-saffron-3/30",
             )}
           >
             <Paperclip className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
-            <span className="truncate">{fileName ?? "Choisir un PDF (facultatif)"}</span>
+            <span className="truncate">{file?.name ?? "Choisir un PDF (facultatif)"}</span>
             <input
               id="file"
               type="file"
@@ -276,11 +194,15 @@ export function DocumentForm({
           <p className="mt-1.5 text-[0.75rem] text-ink-3">
             {pdfHint ?? "25 Mo maximum. Sans fichier, le document reste listé comme « sans PDF »."}
           </p>
+          <CoverPicker
+            cover={cover}
+            hint="Choisissez une page du PDF : elle devient l’image de couverture du document."
+          />
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line-soft pt-5">
-        <Submit label={submitLabel} />
+        <Submit label={submitLabel} busy={cover.loading} />
       </div>
     </form>
   );

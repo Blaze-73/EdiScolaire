@@ -2,19 +2,23 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
-import type { CoverTone, Cycle, Domaine, ResourceKind } from "@/content/types";
+import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { getResource } from "@/lib/catalogue";
 import { documentPath } from "@/lib/content-access";
 import { slugify } from "@/lib/documents";
+import { SUPABASE_URL } from "@/lib/supabase/env";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { getAccount } from "@/lib/supabase/session";
 
 const BUCKET = "ressources";
+const COVER_BUCKET = "couvertures";
 /** Limite du bucket : 25 Mo. Un PDF de livret complet tient dessous. */
 const MAX_BYTES = 25 * 1024 * 1024;
+/** L'image de couverture est une petite page JPEG. */
+const MAX_COVER_BYTES = 5 * 1024 * 1024;
 
-const TONES: CoverTone[] = ["paper", "sage", "saffron", "clay", "ink"];
 const KIND_IDS = Object.keys(kinds) as ResourceKind[];
 const CYCLE_IDS = cycles.map((cycle) => cycle.id) as Cycle[];
 const DOMAINE_IDS = Object.keys(domaines) as Domaine[];
@@ -32,11 +36,6 @@ type Values = {
   domaine: Domaine | null;
   niveau: string;
   summary: string;
-  pages: number;
-  price: number | null;
-  tone: CoverTone;
-  visibility: "public" | "abonnes";
-  published_at: string;
 };
 
 /**
@@ -50,8 +49,6 @@ function readValues(formData: FormData): { ok: true; values: Values } | { ok: fa
   const kindRaw = String(formData.get("kind") ?? "");
   const cycleRaw = String(formData.get("cycle") ?? "");
   const domaineRaw = String(formData.get("domaine") ?? "");
-  const toneRaw = String(formData.get("tone") ?? "paper");
-  const visibilityRaw = String(formData.get("visibility") ?? "abonnes");
 
   if (!KIND_IDS.includes(kindRaw as ResourceKind)) {
     return { ok: false, error: "Choisissez un type de document." };
@@ -64,23 +61,7 @@ function readValues(formData: FormData): { ok: true; values: Values } | { ok: fa
   }
 
   const niveau = String(formData.get("niveau") ?? "").trim();
-  if (!niveau) return { ok: false, error: "Indiquez le niveau (CE1, 4e, Tronc commun…)." };
-
-  const pagesRaw = Number(formData.get("pages") ?? 0);
-  if (!Number.isFinite(pagesRaw) || pagesRaw < 0 || pagesRaw > 2000) {
-    return { ok: false, error: "Le nombre de pages doit être compris entre 0 et 2000." };
-  }
-
-  const priceRaw = String(formData.get("price") ?? "").trim();
-  const price = priceRaw === "" ? null : Number(priceRaw);
-  if (price !== null && (!Number.isFinite(price) || price < 0 || price > 99999)) {
-    return { ok: false, error: "Le prix doit être un nombre positif, ou vide." };
-  }
-
-  const dateRaw = String(formData.get("published_at") ?? "").trim();
-  const publishedAt = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw)
-    ? dateRaw
-    : new Date().toISOString().slice(0, 10);
+  if (!niveau) return { ok: false, error: "Indiquez le niveau (Niveau 1, 1re année primaire…)." };
 
   return {
     ok: true,
@@ -91,11 +72,6 @@ function readValues(formData: FormData): { ok: true; values: Values } | { ok: fa
       domaine: domaineRaw ? (domaineRaw as Domaine) : null,
       niveau,
       summary: String(formData.get("summary") ?? "").trim(),
-      pages: Math.round(pagesRaw),
-      price,
-      tone: TONES.includes(toneRaw as CoverTone) ? (toneRaw as CoverTone) : "paper",
-      visibility: visibilityRaw === "public" ? "public" : "abonnes",
-      published_at: publishedAt,
     },
   };
 }
@@ -103,6 +79,47 @@ function readValues(formData: FormData): { ok: true; values: Values } | { ok: fa
 function readFile(formData: FormData): File | null {
   const file = formData.get("file");
   return file instanceof File && file.size > 0 ? file : null;
+}
+
+function readCover(formData: FormData): File | null {
+  const file = formData.get("cover");
+  return file instanceof File && file.size > 0 ? file : null;
+}
+
+/** Nombre de pages du PDF, envoyé par le sélecteur de couverture. */
+function readPages(formData: FormData): number | null {
+  const raw = formData.get("pages");
+  if (raw === null || String(raw).trim() === "") return null;
+  const pages = Number(raw);
+  if (!Number.isInteger(pages) || pages < 1 || pages > 2000) return null;
+  return pages;
+}
+
+function coverUrl(slug: string) {
+  return `${SUPABASE_URL}/storage/v1/object/public/${COVER_BUCKET}/${slug}.jpg?v=${Date.now()}`;
+}
+
+/** Envoie l'image de couverture dans le bucket public et renvoie son adresse. */
+async function saveCover(
+  supabase: SupabaseClient,
+  slug: string,
+  formData: FormData,
+): Promise<{ url: string } | { error: string } | null> {
+  const cover = readCover(formData);
+  if (!cover) return null;
+  if (cover.size > MAX_COVER_BYTES) {
+    return { error: "Image de couverture trop lourde : 5 Mo maximum." };
+  }
+
+  const { error } = await supabase.storage
+    .from(COVER_BUCKET)
+    .upload(`${slug}.jpg`, cover, { contentType: "image/jpeg", upsert: true });
+
+  if (error) {
+    console.error("upload cover:", error.message);
+    return { error: `Couverture non envoyée : ${error.message}` };
+  }
+  return { url: coverUrl(slug) };
 }
 
 /** Met à jour les pages publiques d'un document, tout de suite. */
@@ -148,7 +165,10 @@ export async function createDocument(formData: FormData) {
     fail(`L’adresse « ${slug} » est déjà prise. Changez un mot du titre.`);
   }
 
-  const { error } = await supabase.from("documents").insert({ slug, ...values });
+  const pages = readPages(formData);
+  const { error } = await supabase
+    .from("documents")
+    .insert({ slug, ...values, ...(pages !== null ? { pages } : {}) });
   if (error) {
     console.error("create document:", error.message);
     fail(`Création impossible : ${error.message}`);
@@ -173,6 +193,19 @@ export async function createDocument(formData: FormData) {
     }
   }
 
+  const cover = await saveCover(supabase, slug, formData);
+  if (cover && "error" in cover) fail(cover.error, slug);
+  if (cover && "url" in cover) {
+    const { error: coverError } = await supabase
+      .from("documents")
+      .update({ image: cover.url })
+      .eq("slug", slug);
+    if (coverError) {
+      console.error("cover url:", coverError.message);
+      fail(`Couverture non enregistrée : ${coverError.message}`, slug);
+    }
+  }
+
   revalidateDocument(values.kind, slug);
   redirect(back(`cree=${slug}`));
 }
@@ -190,9 +223,14 @@ export async function updateDocument(formData: FormData) {
   const supabase = await getServerSupabase();
   if (!supabase) fail("Espace membre non configuré.");
 
+  const pages = readPages(formData);
   const { error } = await supabase
     .from("documents")
-    .update({ ...values, updated_at: new Date().toISOString() })
+    .update({
+      ...values,
+      ...(pages !== null ? { pages } : {}),
+      updated_at: new Date().toISOString(),
+    })
     .eq("slug", slug);
 
   if (error) {
@@ -212,6 +250,19 @@ export async function updateDocument(formData: FormData) {
     if (uploadError) {
       console.error("upload document:", uploadError.message);
       fail(`PDF non envoyé : ${uploadError.message}`, slug);
+    }
+  }
+
+  const cover = await saveCover(supabase, slug, formData);
+  if (cover && "error" in cover) fail(cover.error, slug);
+  if (cover && "url" in cover) {
+    const { error: coverError } = await supabase
+      .from("documents")
+      .update({ image: cover.url, updated_at: new Date().toISOString() })
+      .eq("slug", slug);
+    if (coverError) {
+      console.error("cover url:", coverError.message);
+      fail(`Couverture non enregistrée : ${coverError.message}`, slug);
     }
   }
 
@@ -244,8 +295,27 @@ export async function uploadDocument(formData: FormData) {
     fail(`Envoi impossible : ${error.message}`, slug);
   }
 
-  revalidatePath("/admin/documents");
-  revalidatePath(`/espace/lire/${slug}`);
+  const updates: Record<string, unknown> = {};
+  const pages = readPages(formData);
+  if (pages !== null) updates.pages = pages;
+
+  const cover = await saveCover(supabase, slug, formData);
+  if (cover && "error" in cover) fail(cover.error, slug);
+  if (cover && "url" in cover) updates.image = cover.url;
+
+  if (Object.keys(updates).length) {
+    updates.updated_at = new Date().toISOString();
+    const { error: updateError } = await supabase
+      .from("documents")
+      .update(updates)
+      .eq("slug", slug);
+    if (updateError) {
+      console.error("upload metadata:", updateError.message);
+      fail(`Métadonnées non enregistrées : ${updateError.message}`, slug);
+    }
+  }
+
+  revalidateDocument(resource.kind, slug);
   redirect(back(`envoye=${slug}`));
 }
 
@@ -271,7 +341,7 @@ export async function deleteDocument(formData: FormData) {
   redirect(back(`retire=${slug}`));
 }
 
-/** Supprime le document du catalogue et son PDF. */
+/** Supprime le document du catalogue, son PDF et sa couverture. */
 export async function deleteEntry(formData: FormData) {
   await requireAdmin();
 
@@ -288,6 +358,11 @@ export async function deleteEntry(formData: FormData) {
       .remove([documentPath(resource)]);
     if (storageError) console.error("delete file:", storageError.message);
   }
+
+  const { error: coverError } = await supabase.storage
+    .from(COVER_BUCKET)
+    .remove([`${slug}.jpg`]);
+  if (coverError) console.error("delete cover:", coverError.message);
 
   const { error } = await supabase.from("documents").delete().eq("slug", slug);
   if (error) {

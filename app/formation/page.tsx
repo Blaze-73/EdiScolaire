@@ -3,6 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { CataloguePage } from "@/components/catalogue-page";
 import { ButtonLink } from "@/components/ui/button";
 import { ProgrammeFormation } from "@/components/programme-formation";
+import { cycles } from "@/content/taxonomy";
+import type { Cycle, Domaine } from "@/content/types";
+import { uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: "Formation : actualiser et enrichir vos pratiques",
@@ -11,7 +14,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/formation" },
 };
 
-export default function FormationPage() {
+const first = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? value[0] : value;
+
+export default async function FormationPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const cycleParam = first(params.cycle);
+  const domaineParam = first(params.domaine);
+  const niveauParam = first(params.niveau);
+
+  const cycle = cycles.some((item) => item.id === cycleParam)
+    ? (cycleParam as Cycle)
+    : undefined;
+  const domaine = (await uniqueDomaines("formation")).includes(domaineParam as Domaine)
+    ? (domaineParam as Domaine)
+    : undefined;
+
   return (
     <CataloguePage
       kind="formation"
@@ -19,6 +41,10 @@ export default function FormationPage() {
       title="Des leçons pour la pratique, pas pour la théorie."
       lead="Des leçons qui se lisent seules et s’animent aussi en groupe, du préscolaire au lycée."
       basePath="/formation"
+      cycle={cycle}
+      domaine={domaine}
+      niveau={niveauParam}
+      recherche={first(params.q)}
       footer={
         <>
           <ProgrammeFormation />

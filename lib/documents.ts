@@ -28,6 +28,20 @@ export type DocumentRow = {
 export const DOCUMENT_COLUMNS =
   "slug, title, kind, cycle, domaine, niveau, summary, pages, price, free, visibility, storage_path, image, featured, tone, published_at, objectifs, sommaire";
 
+/**
+ * Anciens libellés du préscolaire encore présents en base : ils sont alignés
+ * sur les trois niveaux pour que les filtres et les fiches restent cohérents.
+ */
+const LEGACY_LEVELS: Record<string, string> = {
+  "petite section": "Niveau 1",
+  "moyenne section": "Niveau 2",
+  "grande section": "Niveau 3",
+};
+
+export function normalizeLevel(value: string): string {
+  return LEGACY_LEVELS[value.trim().toLowerCase()] ?? value;
+}
+
 export function rowToResource(row: DocumentRow): Resource {
   return {
     slug: row.slug,
@@ -35,7 +49,7 @@ export function rowToResource(row: DocumentRow): Resource {
     kind: row.kind,
     cycle: row.cycle,
     domaine: row.domaine ?? undefined,
-    niveau: row.niveau,
+    niveau: normalizeLevel(row.niveau),
     summary: row.summary,
     pages: row.pages,
     price: row.price ?? undefined,

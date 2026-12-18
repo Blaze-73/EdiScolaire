@@ -115,7 +115,7 @@ export async function countByCycle(kind?: ResourceKind) {
 
 /**
  * Niveaux du cycle, dans l’ordre scolaire : toute la liste officielle du cycle
- * (préscolaire : 3 sections, primaire : 6 années, collège : 3 années, lycée :
+ * (préscolaire : 3 niveaux, primaire : 6 années, collège : 3 années, lycée :
  * tronc commun et 2 années de bac), plus les libellés déjà saisis en base qui
  * ne figurent pas dans cette liste.
  */

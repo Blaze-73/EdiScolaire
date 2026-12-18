@@ -7,8 +7,8 @@ export const cycles: CycleInfo[] = [
     ages: "3 – 5 ans",
     description:
       "Langage, graphisme, conscience phonologique : des supports qui installent le goût d’apprendre et préparent l’entrée au primaire.",
-    // Préscolaire marocain : trois sections, une par tranche d’âge.
-    levels: ["Petite section", "Moyenne section", "Grande section"],
+    // Préscolaire : trois niveaux, un par tranche d’âge.
+    levels: ["Niveau 1", "Niveau 2", "Niveau 3"],
   },
   {
     id: "primaire",

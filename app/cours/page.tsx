@@ -43,6 +43,7 @@ export default async function CoursPage({
       cycle={cycle}
       domaine={domaine}
       niveau={niveauParam}
+      recherche={first(params.q)}
       footer={
         <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-line bg-ink px-6 py-8 text-paper md:flex-row md:items-center md:px-10">
           <div>
