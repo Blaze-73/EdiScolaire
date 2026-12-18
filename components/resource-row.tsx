@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { BookCover } from "@/components/book-cover";
 import { cycles, domaines } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
 import { priceLabel, resourceHref } from "@/lib/catalogue";
 import { isPublic } from "@/lib/content-access";
 import { cn, titleText } from "@/lib/utils";
 
-/** Une fiche se présente en ligne de texte : titre, repères, lien. Pas de couverture. */
+/** Une fiche se présente en ligne : couverture, titre, repères, lien. */
 export function ResourceRow({
   resource,
   className,
@@ -25,12 +26,9 @@ export function ResourceRow({
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-clay/10 text-clay ring-1 ring-clay/20"
-      >
-        <FileText className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.9} />
-      </span>
+      <div className="w-16 shrink-0 sm:w-20">
+        <BookCover resource={resource} size="sm" />
+      </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.66rem] uppercase tracking-[0.1em] text-ink-3">

@@ -10,7 +10,6 @@ import {
 import { ButtonLink } from "@/components/ui/button";
 import { StatTile } from "@/components/member/stat-tile";
 import { getAllResources } from "@/lib/catalogue";
-import { isGated } from "@/lib/content-access";
 import { site, whatsappLink } from "@/lib/site";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { formatDateFr, getAccount, planLabel } from "@/lib/supabase/session";
@@ -44,7 +43,7 @@ export default async function EspaceDashboard({
   }
 
   const catalogue = await getAllResources();
-  const libraryCount = catalogue.filter((resource) => isGated(resource)).length;
+  const libraryCount = catalogue.length;
   const firstName = (account.profile.full_name || account.user.email || "").split(" ")[0];
   const subscription = account.subscription;
   const waiting = !account.active;

@@ -5,7 +5,6 @@ import { LibraryCard } from "@/components/member/library-card";
 import { kinds } from "@/content/taxonomy";
 import type { ResourceKind } from "@/content/types";
 import { byKind } from "@/lib/catalogue";
-import { isGated } from "@/lib/content-access";
 import { getAccount } from "@/lib/supabase/session";
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ export default async function BibliothequePage() {
     await Promise.all(
       order.map(async (kind) => ({
         kind,
-        items: (await byKind(kind)).filter((resource) => isGated(resource)),
+        items: await byKind(kind),
       })),
     )
   ).filter((section) => section.items.length > 0);

@@ -45,7 +45,6 @@ export default async function FicheDetailPage({ params }: { params: Promise<{ sl
       resource={resource}
       backHref="/fiches"
       backLabel="Fiches"
-      showCover={false}
     />
   );
 }

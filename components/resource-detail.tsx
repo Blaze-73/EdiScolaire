@@ -19,6 +19,7 @@ import type { Resource } from "@/content/types";
 import { formatDate, priceLabel, related, resourceHref } from "@/lib/catalogue";
 import { isGated } from "@/lib/content-access";
 import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
+import { getAccount } from "@/lib/supabase/session";
 import { whatsappLink } from "@/lib/site";
 import { titleText } from "@/lib/utils";
 
@@ -37,6 +38,8 @@ export async function ResourceDetail({
   const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
   const kindLabel = kinds[resource.kind].label;
   const gated = isGated(resource);
+  const account = gated ? await getAccount() : null;
+  const canRead = Boolean(account?.active);
   const isPurchasable = typeof resource.price === "number";
   const isIncluded = typeof resource.price !== "number";
   const suggestions = await related(resource, 3);
@@ -144,31 +147,54 @@ export async function ResourceDetail({
               {gated ? (
                 <>
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                    <ButtonLink
-                      href={`/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`}
-                      size="lg"
-                      className="w-full sm:w-auto"
-                    >
-                      <Lock className="h-4 w-4" aria-hidden="true" />
-                      Se connecter
-                    </ButtonLink>
-                    <ButtonLink
-                      href="/abonnement"
-                      variant="outline"
-                      size="lg"
-                      className="w-full sm:w-auto"
-                    >
-                      Voir l’abonnement
-                    </ButtonLink>
+                    {canRead ? (
+                      <ButtonLink
+                        href={`/espace/lire/${resource.slug}`}
+                        size="lg"
+                        className="w-full sm:w-auto"
+                      >
+                        <FileText className="h-4 w-4" aria-hidden="true" />
+                        Lire le document
+                      </ButtonLink>
+                    ) : account ? (
+                      <ButtonLink
+                        href="/espace"
+                        size="lg"
+                        className="w-full sm:w-auto"
+                      >
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                        Activer mon accès
+                      </ButtonLink>
+                    ) : (
+                      <ButtonLink
+                        href={`/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`}
+                        size="lg"
+                        className="w-full sm:w-auto"
+                      >
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                        Se connecter
+                      </ButtonLink>
+                    )}
+                    {!canRead ? (
+                      <ButtonLink
+                        href="/abonnement"
+                        variant="outline"
+                        size="lg"
+                        className="w-full sm:w-auto"
+                      >
+                        Voir l’abonnement
+                      </ButtonLink>
+                    ) : null}
                   </div>
 
                   <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
                     <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Document réservé aux abonnés : lecture en ligne et téléchargement
-                    immédiat dès l’accès ouvert.
+                    {canRead
+                      ? "Votre accès est ouvert : lecture en ligne et téléchargement immédiat."
+                      : "Document réservé aux abonnés : lecture en ligne et téléchargement immédiat dès l’accès ouvert."}
                   </p>
 
-                  {isPurchasable ? (
+                  {isPurchasable && !canRead ? (
                     <Link
                       href={whatsappLink(orderMessage)}
                       className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
