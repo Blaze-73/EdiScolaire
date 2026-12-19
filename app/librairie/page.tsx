@@ -55,9 +55,7 @@ export default async function LibrairiePage({
         <CatalogueFilters
           basePath="/librairie"
           cycle={cycle}
-          domaine={domaine}
           niveau={niveau}
-          availableDomaines={availableDomaines}
           availableNiveaux={availableNiveaux}
         />
       </PageHeader>

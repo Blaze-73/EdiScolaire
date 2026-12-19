@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
-import { filterResources, levelsFor, uniqueDomaines } from "@/lib/catalogue";
+import { filterResources, levelsFor } from "@/lib/catalogue";
 import { plural } from "@/lib/utils";
 
 export async function CataloguePage({
@@ -57,7 +57,6 @@ export async function CataloguePage({
     : all;
 
   const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
-  const available = await uniqueDomaines(kind);
 
   return (
     <main id="contenu">
@@ -65,11 +64,8 @@ export async function CataloguePage({
         <CatalogueFilters
           basePath={basePath}
           cycle={cycle}
-          domaine={domaine}
           niveau={selectedNiveau}
-          availableDomaines={available}
           availableNiveaux={availableNiveaux}
-          showDomaines={available.length > 0}
         />
 
         <form

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { cycles, domaines } from "@/content/taxonomy";
-import type { Cycle, Domaine } from "@/content/types";
+import { cycles } from "@/content/taxonomy";
+import type { Cycle } from "@/content/types";
 import { cn, withParams } from "@/lib/utils";
 
 function Pill({
@@ -50,33 +50,31 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export function CatalogueFilters({
   basePath,
   cycle,
-  domaine,
   niveau,
-  availableDomaines,
   availableNiveaux = [],
-  showDomaines = true,
 }: {
   basePath: string;
   cycle?: string;
-  domaine?: string;
   niveau?: string;
-  availableDomaines: Domaine[];
   availableNiveaux?: string[];
-  showDomaines?: boolean;
 }) {
-  // Le niveau n'a de sens qu'à l'intérieur d'un cycle : on ne l'affiche que là.
-  const showNiveaux = Boolean(cycle) && availableNiveaux.length > 1;
+  // Filtre de niveau : seulement pour le préscolaire, et seulement Niveau 1 et 2 pour l'instant.
+  const niveaux =
+    cycle === "prescolaire"
+      ? availableNiveaux.filter((item) => item === "Niveau 1" || item === "Niveau 2")
+      : [];
+  const showNiveaux = niveaux.length > 0;
 
   return (
     <div className="space-y-3">
       <Row label="Cycle">
-        <Pill href={withParams(basePath, { domaine })} active={!cycle}>
+        <Pill href={withParams(basePath, {})} active={!cycle}>
           Tous
         </Pill>
         {cycles.map((item) => (
           <Pill
             key={item.id}
-            href={withParams(basePath, { cycle: item.id as Cycle, domaine })}
+            href={withParams(basePath, { cycle: item.id as Cycle })}
             active={cycle === item.id}
           >
             {item.label}
@@ -86,39 +84,16 @@ export function CatalogueFilters({
 
       {showNiveaux ? (
         <Row label="Niveau">
-          <Pill
-            href={withParams(basePath, { cycle, domaine })}
-            active={!niveau}
-          >
+          <Pill href={withParams(basePath, { cycle })} active={!niveau}>
             Tous les niveaux
           </Pill>
-          {availableNiveaux.map((item) => (
+          {niveaux.map((item) => (
             <Pill
               key={item}
-              href={withParams(basePath, { cycle, domaine, niveau: item })}
+              href={withParams(basePath, { cycle, niveau: item })}
               active={niveau === item}
             >
               {item}
-            </Pill>
-          ))}
-        </Row>
-      ) : null}
-
-      {showDomaines && availableDomaines.length ? (
-        <Row label="Domaine">
-          <Pill
-            href={withParams(basePath, { cycle, niveau })}
-            active={!domaine}
-          >
-            Tous
-          </Pill>
-          {availableDomaines.map((item) => (
-            <Pill
-              key={item}
-              href={withParams(basePath, { cycle, niveau, domaine: item })}
-              active={domaine === item}
-            >
-              {domaines[item]}
             </Pill>
           ))}
         </Row>
