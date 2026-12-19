@@ -28,17 +28,12 @@ export function CycleStrip() {
                       "--pill": color,
                       "--pill-shadow": `color-mix(in oklch, ${color} 72%, black)`,
                       "--pill-border": `color-mix(in oklch, ${color} 40%, transparent)`,
-                      "--pill-ring": `color-mix(in oklch, ${color} 25%, transparent)`,
                       "--pill-tint": `color-mix(in oklch, ${color} 11%, var(--color-paper))`,
                     } as CSSProperties
                   }
                   className="group flex h-full flex-col gap-2.5 rounded-2xl border-2 border-[var(--pill-border)] bg-[var(--pill-tint)] p-3 text-start shadow-[0_0.3rem_0_0_var(--pill-shadow),0_0.8rem_1.2rem_-0.9rem_rgba(18,33,31,0.4)] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--pill)] hover:bg-[var(--pill)] hover:shadow-[0_0.45rem_0_0_var(--pill-shadow),0_1.1rem_1.4rem_-0.9rem_rgba(18,33,31,0.45)] active:translate-y-[0.2rem] active:shadow-[0_0.1rem_0_0_var(--pill-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill)] sm:p-4"
                 >
-                  <span className="flex items-center justify-between">
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--pill)] ring-2 ring-[var(--pill-ring)] transition-colors duration-200 group-hover:bg-white group-hover:ring-white/40"
-                    />
+                  <span className="flex items-center justify-end">
                     <span
                       aria-hidden="true"
                       className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--pill)] text-white transition-[background-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[var(--pill)]"
