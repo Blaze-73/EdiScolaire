@@ -59,8 +59,8 @@ export default async function LirePage({
           </ButtonLink>
         </div>
         <p className="mt-6 text-[0.82rem] text-ink-3">
-          Offres : {site.pricing.teacher} DH / mois (enseignant) · {site.pricing.school} DH
-          / mois (école).{" "}
+          Offres : {site.pricing.teacher} DH / an (enseignant / parent) · {site.pricing.school} DH
+          / an (école).{" "}
           <Link href="/abonnement" className="underline underline-offset-4">
             Voir le détail
           </Link>

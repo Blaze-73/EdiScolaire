@@ -6,7 +6,7 @@ import { faq } from "@/content/faq";
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-titre" className="py-20 md:py-28">
+    <section aria-labelledby="faq-titre" className="py-12 md:py-16">
       <div className="shell grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4 max-sm:text-center">
           <Reveal>

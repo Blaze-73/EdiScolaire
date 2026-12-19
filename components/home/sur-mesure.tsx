@@ -26,7 +26,7 @@ export function SurMesure() {
   return (
     <section
       aria-labelledby="sur-mesure-titre"
-      className="border-t border-line bg-paper-2/45 py-20 md:py-28"
+      className="border-t border-line bg-paper-2/45 py-12 md:py-16"
     >
       <div className="shell">
         <Reveal>
@@ -41,7 +41,7 @@ export function SurMesure() {
           />
         </Reveal>
 
-        <ol className="mt-14 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
+        <ol className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
             <li key={step.n}>
               <Reveal
@@ -66,7 +66,7 @@ export function SurMesure() {
         </ol>
 
         <Reveal delay={0.12}>
-          <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 max-sm:items-center max-sm:text-center sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 max-sm:items-center max-sm:text-center sm:flex-row sm:items-center sm:gap-6">
             <ButtonLink href="/demande">
               Commander un support
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

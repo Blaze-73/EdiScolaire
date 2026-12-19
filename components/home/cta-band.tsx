@@ -10,7 +10,7 @@ export function CtaBand() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 ruled opacity-60"
       />
-      <div className="shell relative grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20">
+      <div className="shell relative grid gap-8 py-10 md:grid-cols-12 md:items-center md:py-14">
         <div className="md:col-span-7 max-sm:text-center">
           <Reveal>
             <h2 id="cta-titre" className="text-h2 text-ink">

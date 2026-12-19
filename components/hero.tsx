@@ -25,7 +25,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20" />
       </div>
 
-      <div className="shell relative py-20 md:py-28">
+      <div className="shell relative py-14 md:py-20">
         <div
           className="max-w-[38rem] max-sm:mx-auto max-sm:text-center"
           style={{ textShadow: "0 1px 3px rgba(18,33,31,0.5)" }}

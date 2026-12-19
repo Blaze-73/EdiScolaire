@@ -25,7 +25,7 @@ export default function CgvPage() {
         {
           heading: "2. Offres et prix",
           body: [
-            `L’abonnement enseignant est proposé à ${site.pricing.teacher}\u00A0DH par mois et l’abonnement école à ${site.pricing.school}\u00A0DH par mois, au tarif en vigueur.`,
+            `L’abonnement enseignant / parent est proposé à ${site.pricing.teacher}\u00A0DH par an et l’abonnement école à ${site.pricing.school}\u00A0DH par an, au tarif en vigueur.`,
             "Les livrets peuvent également être achetés à l’unité, au prix indiqué sur leur fiche.",
             "Les prix sont exprimés en dirhams marocains. Ecolic se réserve le droit de modifier ses tarifs, les abonnements en cours restant au prix souscrit jusqu’à leur prochaine échéance.",
           ],

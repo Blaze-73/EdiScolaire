@@ -52,7 +52,7 @@ export default async function EspaceDashboard({
   const planShort = subscription?.plan === "ecole" ? "École" : "Enseignant";
   const monthlyPrice =
     site.pricing[subscription?.plan === "ecole" ? "school" : "teacher"];
-  const message = `Bonjour Ecolic, je viens de créer mon compte (${account.user.email}). Je souhaite activer mon ${planName.toLowerCase()} (${monthlyPrice} DH / mois).`;
+  const message = `Bonjour Ecolic, je viens de créer mon compte (${account.user.email}). Je souhaite activer mon ${planName.toLowerCase()} (${monthlyPrice} DH / an).`;
   const isAdmin = account.profile.role === "admin";
 
   return (
@@ -166,7 +166,7 @@ export default async function EspaceDashboard({
           hint="dans la bibliothèque"
           icon={Library}
         />
-        <StatTile label="Offre" value={planShort} hint={`${monthlyPrice} DH / mois`} icon={FileText} accent="sage" />
+        <StatTile label="Offre" value={planShort} hint={`${monthlyPrice} DH / an`} icon={FileText} accent="sage" />
         <StatTile
           label="Échéance"
           value={account.active ? echeance : "aucune"}

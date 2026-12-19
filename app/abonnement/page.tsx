@@ -12,7 +12,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Abonnement & tarifs",
   description:
-    "150\u00A0DH par mois pour un enseignant, 500\u00A0DH pour une école : tous les livrets, fiches et documents d’exploitation, sans engagement.",
+    "350\u00A0DH par an pour un enseignant ou un parent, 600\u00A0DH par an pour une école : tous les livrets, fiches et documents d’exploitation.",
   alternates: { canonical: "/abonnement" },
 };
 
@@ -118,13 +118,13 @@ export default function AbonnementPage() {
                   <td className="py-4 text-center font-display text-[1.1rem] text-ink">
                     {formatPrice(site.pricing.teacher)}
                     <span className="block font-sans text-[0.65rem] uppercase tracking-[0.1em] text-ink-3">
-                      / mois
+                      / an
                     </span>
                   </td>
                   <td className="py-4 text-center font-display text-[1.1rem] text-ink">
                     {formatPrice(site.pricing.school)}
                     <span className="block font-sans text-[0.65rem] uppercase tracking-[0.1em] text-ink-3">
-                      / mois
+                      / an
                     </span>
                   </td>
                 </tr>

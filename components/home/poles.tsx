@@ -82,7 +82,7 @@ const pills: Record<PillId, { label: string; className: string }> = {
 
 export function Poles() {
   return (
-    <section aria-labelledby="poles-titre" className="border-t border-line py-20 md:py-28">
+    <section aria-labelledby="poles-titre" className="border-t border-line py-12 md:py-16">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -97,7 +97,7 @@ export function Poles() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
           {poles.map((pole, index) => {
             const accent = accents[pole.accent];
             const Icon = accent.icon;

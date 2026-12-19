@@ -12,16 +12,16 @@ const cycleColors: Record<string, string> = {
 
 export function CycleStrip() {
   return (
-    <section aria-label="Les cycles" className="shell py-10 md:py-14">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <section aria-label="Les cycles" className="shell py-6 md:py-8">
+      <div className="grid grid-cols-4 gap-2 md:gap-3">
         {cycles.map((cycle, index) => (
-          <Reveal key={cycle.id} delay={index * 0.08} y={22} className="h-full">
+          <Reveal key={cycle.id} delay={index * 0.08} y={22} className="min-w-0">
             <Link
               href={`/librairie?cycle=${cycle.id}`}
               style={{ backgroundColor: cycleColors[cycle.id] }}
-              className="flex h-full min-h-[6rem] items-center justify-center rounded-[0.9rem] px-4 py-7 text-center transition-[transform,filter] duration-300 ease-out-quart hover:-translate-y-0.5 hover:brightness-110"
+              className="flex h-full items-center justify-center rounded-[0.8rem] px-2 py-4 text-center transition-[transform,filter] duration-300 ease-out-quart hover:-translate-y-0.5 hover:brightness-110 md:py-5"
             >
-              <h3 className="font-display text-[clamp(1.35rem,1.05rem+1.1vw,1.9rem)] leading-none tracking-[-0.03em] text-white">
+              <h3 className="whitespace-nowrap font-display text-[clamp(0.82rem,0.6rem+0.9vw,1.5rem)] leading-none tracking-[-0.03em] text-white">
                 {cycle.label}
               </h3>
             </Link>

@@ -5,7 +5,6 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -31,13 +30,6 @@ const CONSULTANT = {
   publications:
     "Découvrez les publications de notre consultant. Elles accompagnent les élèves depuis 2013.",
 };
-
-const ROLE_STYLES = [
-  "bg-saffron/25 text-ochre ring-saffron/50",
-  "bg-sage-3/80 text-sage ring-sage/25",
-  "bg-clay/12 text-clay ring-clay/25",
-  "bg-pole-fiches-tint text-pole-fiches ring-pole-fiches/25",
-];
 
 /** Compteur qui monte de 0 au nombre affiché quand le bloc entre dans l'écran. */
 function Counter({ to }: { to: number }) {
@@ -75,7 +67,7 @@ export function Equipe() {
   return (
     <section
       aria-labelledby="equipe-titre"
-      className="relative overflow-hidden border-t border-line bg-paper py-20 md:py-28"
+      className="relative overflow-hidden border-t border-line bg-paper py-12 md:py-16"
     >
       {/* Halos colorés qui flottent doucement */}
       <div
@@ -103,47 +95,20 @@ export function Equipe() {
         }}
       />
 
-      <div className="shell relative grid items-start gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+      <div className="shell relative grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
         <Reveal>
-          <h2
-            id="equipe-titre"
-            className="relative inline-block font-display text-h2 text-ink"
-          >
-            Notre{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10">équipe</span>
-              <motion.svg
-                aria-hidden="true"
-                viewBox="0 0 240 24"
-                preserveAspectRatio="none"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1 start-[-4%] z-0 h-[0.42em] w-[108%]"
-              >
-                <motion.path
-                  d="M5 15 C 55 5, 120 21, 235 9"
-                  stroke="var(--color-saffron)"
-                  strokeWidth="9"
-                  strokeLinecap="round"
-                  initial={reduce ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: false, amount: 0.6 }}
-                  transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
-                />
-              </motion.svg>
-            </span>
-          </h2>
-
           <motion.p
+            id="equipe-titre"
             initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-            className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-2"
+            className="text-[0.98rem] leading-relaxed text-ink-2"
           >
             Rencontrez notre consultant pédagogique.
           </motion.p>
 
-          <div className="relative mt-8 ps-5">
+          <div className="relative mt-4 ps-5">
             <motion.span
               aria-hidden="true"
               className="absolute inset-y-0 start-0 w-[3px] origin-top rounded-full bg-gradient-to-b from-saffron-2 via-clay to-sage-2"
@@ -153,74 +118,57 @@ export function Equipe() {
               transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             />
 
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.5 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-              className="font-display text-[1.9rem] leading-tight text-ink sm:text-[2.2rem]"
-            >
-              {CONSULTANT.prenom}{" "}
-              <span className="bg-gradient-to-r from-clay via-saffron-2 to-ochre bg-clip-text text-transparent">
-                {CONSULTANT.nom}
-              </span>
-            </motion.p>
-
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {CONSULTANT.roles.map((role, index) => (
-                <motion.li
-                  key={role}
-                  initial={reduce ? false : { opacity: 0, y: 10, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.5 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.25 + index * 0.08,
-                    ease: EASE,
-                  }}
-                  className={cn(
-                    "rounded-full px-3 py-1.5 text-[0.8rem] font-medium ring-1",
-                    ROLE_STYLES[index % ROLE_STYLES.length],
-                  )}
-                >
-                  {role}
-                </motion.li>
-              ))}
-            </ul>
-
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.5 }}
-              transition={{ duration: 0.55, delay: 0.45, ease: EASE }}
-              className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-clay/20 bg-gradient-to-r from-clay/12 via-saffron/20 to-transparent py-3 pe-5 ps-3 shadow-[0_1.2rem_2rem_-1.6rem_oklch(0.552_0.108_42/0.6)]"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-clay text-paper shadow-[0_6px_14px_-6px_oklch(0.552_0.108_42/0.9)]"
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <motion.p
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.5 }}
+                transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+                className="font-display text-[clamp(1.45rem,1.1rem+1.4vw,2rem)] leading-tight text-ink"
               >
-                <Award className="h-5 w-5" strokeWidth={1.9} />
-              </span>
-              <p
+                {CONSULTANT.prenom}{" "}
+                <span className="bg-gradient-to-r from-clay via-saffron-2 to-ochre bg-clip-text text-transparent">
+                  {CONSULTANT.nom}
+                </span>
+              </motion.p>
+
+              <motion.span
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.5 }}
+                transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
                 aria-label={`${CONSULTANT.experience} ans d’expérience`}
-                className="flex items-baseline gap-1.5"
+                className="inline-flex items-center gap-2 rounded-full border border-saffron/50 bg-gradient-to-r from-saffron/30 via-saffron-3 to-clay/15 py-1 pe-3.5 ps-1.5 shadow-[0_0.8rem_1.4rem_-1.1rem_oklch(0.552_0.108_42/0.7)]"
               >
                 <span
                   aria-hidden="true"
-                  className="font-display text-[2rem] leading-none text-clay"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-clay text-paper"
                 >
-                  <Counter to={CONSULTANT.experience} />
+                  <Award className="h-3.5 w-3.5" strokeWidth={1.9} />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-[0.82rem] font-medium leading-tight text-ink-2"
+                  className="flex items-baseline gap-1 whitespace-nowrap"
                 >
-                  ans
-                  <br />
-                  d’expérience
+                  <span className="font-display text-[1.35rem] leading-none text-clay">
+                    <Counter to={CONSULTANT.experience} />
+                  </span>
+                  <span className="text-[0.75rem] font-semibold leading-none text-ink">
+                    ans d’expérience
+                  </span>
                 </span>
-              </p>
-            </motion.div>
+              </motion.span>
+            </div>
+
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 0.45, delay: 0.35, ease: EASE }}
+              className="mt-3 text-[0.9rem] font-medium leading-relaxed text-ink"
+            >
+              {CONSULTANT.roles.join(", ")}
+            </motion.p>
           </div>
         </Reveal>
 
@@ -248,14 +196,9 @@ export function Equipe() {
               >
                 <GraduationCap className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.9} />
               </span>
-              <div className="min-w-0">
-                <p className="text-[0.95rem] font-medium text-ink">
-                  Parcours et formation
-                </p>
-                <p className="text-[0.8rem] text-ink-3">
-                  {CONSULTANT.prenom} {CONSULTANT.nom}
-                </p>
-              </div>
+              <p className="min-w-0 text-[0.95rem] font-medium text-ink">
+                Parcours et formation
+              </p>
               <motion.span
                 aria-hidden="true"
                 className="ms-auto text-saffron-2"
@@ -268,13 +211,13 @@ export function Equipe() {
               </motion.span>
             </div>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[0.9rem] border border-clay/15 bg-gradient-to-br from-clay/10 via-paper/80 to-transparent p-4 transition-colors duration-500 hover:border-clay/35">
+            <div className="mt-5 grid gap-5">
+              <div>
                 <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-clay">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
                   Parcours
                 </p>
-                <ul className="mt-3 space-y-2.5 text-[0.82rem] leading-relaxed text-ink-2">
+                <ul className="mt-3 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
                   {CONSULTANT.parcours.map((item, index) => (
                     <motion.li
                       key={item}
@@ -290,7 +233,7 @@ export function Equipe() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-clay"
+                        className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-clay"
                       />
                       <span>{item}</span>
                     </motion.li>
@@ -298,16 +241,16 @@ export function Equipe() {
                 </ul>
               </div>
 
-              <div className="rounded-[0.9rem] border border-sage/15 bg-gradient-to-br from-sage-3/70 via-paper/80 to-transparent p-4 transition-colors duration-500 hover:border-sage/35">
-                <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-sage">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sage" />
+              <div className="border-t border-line pt-5">
+                <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-clay">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
                   Formation
                 </p>
-                <ul className="mt-3 space-y-2.5 text-[0.82rem] leading-relaxed text-ink-2">
+                <ul className="mt-3 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
                   {CONSULTANT.formation.map((item, index) => (
                     <motion.li
                       key={item}
-                      initial={reduce ? false : { opacity: 0, x: 10 }}
+                      initial={reduce ? false : { opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: false, amount: 0.5 }}
                       transition={{
@@ -319,7 +262,7 @@ export function Equipe() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-sage-2"
+                        className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-clay"
                       />
                       <span>{item}</span>
                     </motion.li>

@@ -18,10 +18,10 @@ export const site = {
   email: "contact@ecolic.ma",
   pricing: {
     currency: "DH",
-    teacher: 150,
-    school: 500,
-    teacherYearly: 1500,
-    schoolYearly: 5000,
+    teacher: 350,
+    school: 600,
+    teacherYearly: 350,
+    schoolYearly: 600,
   },
 } as const;
 

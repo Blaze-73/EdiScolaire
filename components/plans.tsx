@@ -7,7 +7,7 @@ type Period = "monthly" | "yearly";
 const plans = [
   {
     id: "enseignant",
-    name: "Enseignant",
+    name: "Enseignant / Parent",
     tagline: "Tous les domaines du français.",
     price: { monthly: site.pricing.teacher, yearly: site.pricing.teacherYearly },
     cta: { label: "Choisir" },
@@ -24,7 +24,7 @@ const plans = [
 ];
 
 export function Plans({
-  period = "monthly",
+  period = "yearly",
   className,
 }: {
   period?: Period;
@@ -99,25 +99,14 @@ export function Plans({
                 {"\u00A0"}DH / {period === "monthly" ? "mois" : "an"}
               </span>
             </p>
-            {period === "yearly" ? (
-              <p
-                className={cn(
-                  "mt-1.5 text-[0.75rem]",
-                  plan.featured ? "text-saffron" : "text-ochre",
-                )}
-              >
-                Deux mois offerts
-              </p>
-            ) : (
-              <p
-                className={cn(
-                  "mt-1.5 text-[0.75rem]",
-                  plan.featured ? "text-paper/45" : "text-ink-3",
-                )}
-              >
-                Sans engagement, résiliable à tout moment
-              </p>
-            )}
+            <p
+              className={cn(
+                "mt-1.5 text-[0.75rem]",
+                plan.featured ? "text-paper/45" : "text-ink-3",
+              )}
+            >
+              Accès complet pendant un an
+            </p>
 
             <div className="mt-auto pt-8">
               <ButtonLink

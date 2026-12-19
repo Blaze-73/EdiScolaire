@@ -237,7 +237,7 @@ export function Abonnement() {
   return (
     <section
       aria-labelledby="abonnement-titre"
-      className="relative overflow-hidden border-t border-line bg-paper-2/45 py-20 md:py-28"
+      className="relative overflow-hidden border-t border-line bg-paper-2/45 py-12 md:py-16"
     >
       <div
         aria-hidden="true"
@@ -252,7 +252,7 @@ export function Abonnement() {
           <Phrase />
         </div>
 
-        <div className="mt-10 lg:mt-14">
+        <div className="mt-7 lg:mt-10">
           <Plaquette />
         </div>
       </div>

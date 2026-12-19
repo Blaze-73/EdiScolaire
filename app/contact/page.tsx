@@ -40,9 +40,9 @@ export default async function ContactPage({
   const params = await searchParams;
   const offerId = params.offre as OfferId | undefined;
   const offer = offerId && offerId in offers ? offers[offerId] : null;
-  const yearly = params.periode === "annuel";
-  const periodLabel = yearly ? "annuel" : "mensuel";
-  const amount = offer ? (yearly ? offer.yearly : offer.monthly) : 0;
+  const yearly = true;
+  const periodLabel = "annuel";
+  const amount = offer ? offer.yearly : 0;
 
   const intent = offer ? `souscription · offre ${offer.name} (${periodLabel})` : "message depuis le site";
   const context = offer

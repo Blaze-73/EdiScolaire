@@ -72,7 +72,7 @@ Les textes de positionnement viennent du document **« NOM SITE »** fourni par 
 ## À personnaliser avant mise en ligne
 
 1. **Domaine** : `lib/site.ts` → `url` (utilisé par le sitemap, les OG et les canoniques).
-2. **Tarifs** : `lib/site.ts` → `pricing` (150 DH enseignant / 500 DH école, mensuel).
+2. **Tarifs** : `lib/site.ts` → `pricing` (350 DH enseignant-parent / 600 DH école, annuel).
 3. **Catalogue** : remplacer `content/resources.ts` par les vrais titres et métadonnées
    quand les PDF arrivent ; ajouter `file` (URL Supabase) le moment venu.
 4. **Pages légales** : `app/cgv`, `app/mentions-legales`, `app/confidentialite`
