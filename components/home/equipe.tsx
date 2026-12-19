@@ -211,65 +211,31 @@ export function Equipe() {
               </motion.span>
             </div>
 
-            <div className="mt-5 grid gap-5">
-              <div>
-                <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-clay">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
-                  Parcours
-                </p>
-                <ul className="mt-3 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
-                  {CONSULTANT.parcours.map((item, index) => (
-                    <motion.li
-                      key={item}
-                      initial={reduce ? false : { opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false, amount: 0.5 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: 0.25 + index * 0.09,
-                        ease: EASE,
-                      }}
-                      className="flex gap-2.5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-clay"
-                      />
-                      <span>{item}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border-t border-line pt-5">
-                <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-clay">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
-                  Formation
-                </p>
-                <ul className="mt-3 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
-                  {CONSULTANT.formation.map((item, index) => (
-                    <motion.li
-                      key={item}
-                      initial={reduce ? false : { opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false, amount: 0.5 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: 0.35 + index * 0.1,
-                        ease: EASE,
-                      }}
-                      className="flex gap-2.5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-clay"
-                      />
-                      <span>{item}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <ul className="mt-5 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
+              {[
+                ...CONSULTANT.parcours.map((item) => ({ item, dot: "bg-clay" })),
+                ...CONSULTANT.formation.map((item) => ({ item, dot: "bg-sage-2" })),
+              ].map(({ item, dot }, index) => (
+                <motion.li
+                  key={item}
+                  initial={reduce ? false : { opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.5 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.25 + index * 0.08,
+                    ease: EASE,
+                  }}
+                  className="flex gap-2.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full ${dot}`}
+                  />
+                  <span>{item}</span>
+                </motion.li>
+              ))}
+            </ul>
 
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 14 }}
