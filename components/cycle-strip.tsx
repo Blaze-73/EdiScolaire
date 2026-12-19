@@ -32,22 +32,22 @@ export function CycleStrip() {
                       "--pill-tint": `color-mix(in oklch, ${color} 11%, var(--color-paper))`,
                     } as CSSProperties
                   }
-                  className="group flex h-full items-center justify-between gap-2 rounded-2xl border-2 border-[var(--pill-border)] bg-[var(--pill-tint)] px-3.5 py-3 text-start shadow-[0_0.3rem_0_0_var(--pill-shadow),0_0.8rem_1.2rem_-0.9rem_rgba(18,33,31,0.4)] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--pill)] hover:bg-[var(--pill)] hover:shadow-[0_0.45rem_0_0_var(--pill-shadow),0_1.1rem_1.4rem_-0.9rem_rgba(18,33,31,0.45)] active:translate-y-[0.2rem] active:shadow-[0_0.1rem_0_0_var(--pill-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill)] sm:px-4 sm:py-3.5"
+                  className="group flex h-full flex-col gap-2.5 rounded-2xl border-2 border-[var(--pill-border)] bg-[var(--pill-tint)] p-3 text-start shadow-[0_0.3rem_0_0_var(--pill-shadow),0_0.8rem_1.2rem_-0.9rem_rgba(18,33,31,0.4)] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--pill)] hover:bg-[var(--pill)] hover:shadow-[0_0.45rem_0_0_var(--pill-shadow),0_1.1rem_1.4rem_-0.9rem_rgba(18,33,31,0.45)] active:translate-y-[0.2rem] active:shadow-[0_0.1rem_0_0_var(--pill-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill)] sm:p-4"
                 >
-                  <span className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                  <span className="flex items-center justify-between">
                     <span
                       aria-hidden="true"
                       className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--pill)] ring-2 ring-[var(--pill-ring)] transition-colors duration-200 group-hover:bg-white group-hover:ring-white/40"
                     />
-                    <span className="truncate font-display text-base leading-none tracking-[-0.02em] text-[var(--pill)] transition-colors duration-200 group-hover:text-white sm:text-lg">
-                      {cycle.label}
+                    <span
+                      aria-hidden="true"
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--pill)] text-white transition-[background-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[var(--pill)]"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--pill)] text-white transition-[background-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[var(--pill)]"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                  <span className="whitespace-nowrap font-display text-[0.95rem] leading-none tracking-[-0.02em] text-[var(--pill)] transition-colors duration-200 group-hover:text-white sm:text-lg">
+                    {cycle.label}
                   </span>
                 </Link>
               </Reveal>
