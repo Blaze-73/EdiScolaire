@@ -28,7 +28,7 @@ const CONSULTANT = {
     "Agrégation de français",
   ],
   publications:
-    "Découvrez les publications de notre consultant. Elles accompagnent les élèves depuis 2013.",
+    "Les publications de notre consultant accompagnent les élèves depuis 2013.",
 };
 
 /** Couvertures des collections personnelles du consultant (source : son CV). */
@@ -84,7 +84,8 @@ function Counter({ to }: { to: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: false, amount: 0.6 });
-  const [value, setValue] = useState(0);
+  // Valeur finale par défaut : le HTML statique et les lecteurs d’écran voient 36, pas 0.
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
     if (reduce) {
@@ -184,16 +185,16 @@ export function Equipe() {
 
       <div className="shell relative grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
         <Reveal>
-          <motion.p
+          <motion.h2
             id="equipe-titre"
             initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-            className="text-[0.98rem] leading-relaxed text-ink-2 max-sm:text-center"
+            className="font-display text-h2 text-ink max-sm:text-center"
           >
             Rencontrez notre consultant pédagogique.
-          </motion.p>
+          </motion.h2>
 
           <div className="relative mt-4 ps-5 max-sm:ps-0">
             <motion.span

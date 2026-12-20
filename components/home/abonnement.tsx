@@ -110,10 +110,7 @@ export function Phrase({ id, center = false }: { id?: string; center?: boolean }
       ref={ref}
       id={id}
       data-phrase
-      className={cn(
-        "text-[clamp(1.6rem,1.05rem+2.6vw,2.95rem)] leading-[1.06] tracking-[-0.03em] text-ink",
-        center && "text-center",
-      )}
+      className={cn("font-display text-h2 text-ink", center && "text-center")}
     >
       <span className="sr-only">{PHRASE}</span>
       <span aria-hidden="true">
@@ -249,7 +246,7 @@ export function Abonnement() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-[52rem] text-center font-display text-[clamp(1.8rem,1.1rem+2.9vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-balance text-ink"
+          className="mx-auto max-w-[52rem] text-center font-display text-h2 text-balance text-ink"
         >
           {INTRO}
         </motion.h2>
