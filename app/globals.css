@@ -185,6 +185,16 @@
   }
 }
 
+/* Défilement lent des couvertures, de gauche à droite. */
+@keyframes cover-drift {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

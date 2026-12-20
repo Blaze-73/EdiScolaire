@@ -109,6 +109,45 @@ function Counter({ to }: { to: number }) {
   return <span ref={ref}>{value}</span>;
 }
 
+/** Une couverture de livre, avec son ombre et son effet au survol. */
+function Cover({
+  collection,
+  cover,
+  index,
+  decorative = false,
+}: {
+  collection: string;
+  cover: { src: string; caption: string };
+  index: number;
+  decorative?: boolean;
+}) {
+  const reduce = useReducedMotion();
+
+  return (
+    <motion.li
+      aria-hidden={decorative || undefined}
+      initial={reduce ? false : { opacity: 0, y: 26, rotate: index % 2 ? 1.2 : -1.2 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      whileHover={
+        reduce
+          ? undefined
+          : { y: -8, scale: 1.04, transition: { duration: 0.25, ease: "easeOut" } }
+      }
+      viewport={{ once: false, amount: 0.25 }}
+      transition={{ duration: 0.6, delay: index * 0.07, ease: EASE }}
+      className="relative aspect-[197/256] w-[7.5rem] shrink-0 rounded-[4px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.16),0_16px_24px_-16px_rgba(18,33,31,0.65)] sm:w-[8.5rem] xl:w-[8.8rem]"
+    >
+      <Image
+        src={`/images/publications/${cover.src}.webp`}
+        alt={decorative ? "" : `Couverture : ${cover.caption}, ${collection}`}
+        fill
+        sizes="(min-width: 1280px) 8.8rem, (min-width: 640px) 8.5rem, 7.5rem"
+        className="rounded-[3px] object-cover"
+      />
+    </motion.li>
+  );
+}
+
 export function Equipe() {
   const reduce = useReducedMotion();
 
@@ -318,33 +357,41 @@ export function Equipe() {
               </p>
             </div>
 
-            <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] pb-2 lg:mx-0 lg:snap-none lg:overflow-visible lg:px-0 lg:pb-0">
-              {collection.covers.map((cover, i) => (
-                <motion.li
-                  key={cover.src}
-                  initial={
-                    reduce ? false : { opacity: 0, y: 26, rotate: i % 2 ? 1.2 : -1.2 }
-                  }
-                  whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                  whileHover={
-                    reduce
-                      ? undefined
-                      : { y: -8, scale: 1.04, transition: { duration: 0.25, ease: "easeOut" } }
-                  }
-                  viewport={{ once: false, amount: 0.25 }}
-                  transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}
-                  className="relative aspect-[197/256] w-[38%] shrink-0 snap-start rounded-[4px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.16),0_16px_24px_-16px_rgba(18,33,31,0.65)] sm:w-[8.4rem] lg:w-[6.8rem] xl:w-[8.2rem]"
-                >
-                  <Image
-                    src={`/images/publications/${cover.src}.webp`}
-                    alt={`Couverture : ${cover.caption}, ${collection.title}`}
-                    fill
-                    sizes="(min-width: 1280px) 8.2rem, (min-width: 1024px) 6.8rem, (min-width: 640px) 8.4rem, 38vw"
-                    className="rounded-[3px] object-cover"
+            {reduce ? (
+              <ul className="flex flex-wrap gap-3">
+                {collection.covers.map((cover, i) => (
+                  <Cover
+                    key={cover.src}
+                    collection={collection.title}
+                    cover={cover}
+                    index={i}
                   />
-                </motion.li>
-              ))}
-            </ul>
+                ))}
+              </ul>
+            ) : (
+              <div className="group/marquee relative -mx-[var(--gutter)] -my-2 overflow-hidden py-2 lg:mx-0 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+                <div
+                  className="flex w-max animate-[cover-drift_linear_infinite] group-hover/marquee:[animation-play-state:paused]"
+                  style={{ animationDuration: `${collection.covers.length * 8}s` }}
+                >
+                  {[0, 1].map((half) => (
+                    <ul key={half} className="flex shrink-0 gap-3 pr-3">
+                      {[0, 1].map((rep) =>
+                        collection.covers.map((cover, i) => (
+                          <Cover
+                            key={`${half}-${rep}-${cover.src}`}
+                            collection={collection.title}
+                            cover={cover}
+                            index={i}
+                            decorative={half === 1 || rep === 1}
+                          />
+                        )),
+                      )}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            )}
           </Reveal>
         ))}
       </div>
