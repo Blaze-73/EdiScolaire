@@ -151,22 +151,22 @@ export function Equipe() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-            className="text-[0.98rem] leading-relaxed text-ink-2"
+            className="text-[0.98rem] leading-relaxed text-ink-2 max-sm:text-center"
           >
             Rencontrez notre consultant pédagogique.
           </motion.p>
 
-          <div className="relative mt-4 ps-5">
+          <div className="relative mt-4 ps-5 max-sm:ps-0">
             <motion.span
               aria-hidden="true"
-              className="absolute inset-y-0 start-0 w-[3px] origin-top rounded-full bg-gradient-to-b from-saffron-2 via-clay to-sage-2"
+              className="absolute inset-y-0 start-0 w-[3px] origin-top rounded-full bg-gradient-to-b from-saffron-2 via-clay to-sage-2 max-sm:hidden"
               initial={reduce ? false : { scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
               viewport={{ once: false, amount: 0.5 }}
               transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             />
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:justify-center">
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -213,7 +213,7 @@ export function Equipe() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.5 }}
               transition={{ duration: 0.45, delay: 0.35, ease: EASE }}
-              className="mt-3 text-[0.9rem] font-medium leading-relaxed text-ink"
+              className="mt-3 text-[0.9rem] font-medium leading-relaxed text-ink max-sm:text-center"
             >
               {CONSULTANT.roles.join(", ")}
             </motion.p>
@@ -237,7 +237,7 @@ export function Equipe() {
               transition={{ duration: 1, delay: 0.2, ease: EASE }}
             />
 
-            <div className="flex items-center gap-3 border-b border-line pb-4">
+            <div className="flex items-center gap-3 border-b border-line pb-4 max-sm:justify-center">
               <span
                 aria-hidden="true"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-saffron to-clay text-paper shadow-[0_6px_14px_-6px_oklch(0.552_0.108_42/0.9)] transition-transform duration-500 ease-out-quart group-hover/card:rotate-[-8deg] group-hover/card:scale-105"
@@ -249,7 +249,7 @@ export function Equipe() {
               </p>
               <motion.span
                 aria-hidden="true"
-                className="ms-auto text-saffron-2"
+                className="ms-auto text-saffron-2 max-sm:hidden"
                 animate={
                   reduce ? undefined : { y: [0, -5, 0], rotate: [0, 12, 0] }
                 }
@@ -259,7 +259,7 @@ export function Equipe() {
               </motion.span>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2">
+            <ul className="mt-5 space-y-2.5 text-[0.84rem] leading-relaxed text-ink-2 max-sm:text-center">
               {[
                 ...CONSULTANT.parcours.map((item) => ({ item, dot: "bg-clay" })),
                 ...CONSULTANT.formation.map((item) => ({ item, dot: "bg-sage-2" })),
@@ -274,11 +274,11 @@ export function Equipe() {
                     delay: 0.25 + index * 0.08,
                     ease: EASE,
                   }}
-                  className="flex gap-2.5"
+                  className="flex gap-2.5 max-sm:justify-center"
                 >
                   <span
                     aria-hidden="true"
-                    className={`mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full ${dot}`}
+                    className={`mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full max-sm:hidden ${dot}`}
                   />
                   <span>{item}</span>
                 </motion.li>
@@ -292,7 +292,7 @@ export function Equipe() {
               transition={{ duration: 0.55, delay: 0.55, ease: EASE }}
               className="mt-5 rounded-[0.9rem] border border-saffron/40 bg-gradient-to-br from-saffron-3 via-saffron/20 to-clay/10 px-4 py-3.5 sm:px-5"
             >
-              <p className="text-[0.86rem] leading-relaxed text-ink-2">
+              <p className="text-[0.86rem] leading-relaxed text-ink-2 max-sm:text-center">
                 {CONSULTANT.publications}
               </p>
             </motion.div>
@@ -309,7 +309,7 @@ export function Equipe() {
             y={20}
             className="lg:grid lg:grid-cols-[10.5rem_1fr] lg:items-center lg:gap-8"
           >
-            <div className="mb-3 lg:mb-0">
+            <div className="mb-3 max-sm:text-center lg:mb-0">
               <p className="font-display text-[1.05rem] leading-tight tracking-[-0.01em] text-ink">
                 {collection.title}
               </p>
