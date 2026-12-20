@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -30,6 +31,30 @@ const CONSULTANT = {
   publications:
     "Découvrez les publications de notre consultant. Elles accompagnent les élèves depuis 2013.",
 };
+
+/** Couvertures des collections personnelles du consultant (source : son CV). */
+const PUBLICATIONS = [
+  { src: "techniques-redaction-1", alt: "Couverture : Des idées au texte, Techniques de rédaction" },
+  { src: "techniques-redaction-2", alt: "Couverture : De l’image au texte, Techniques de rédaction" },
+  { src: "techniques-redaction-3", alt: "Couverture : La structure du texte, Techniques de rédaction" },
+  { src: "techniques-redaction-4", alt: "Couverture : Autour du personnage, Techniques de rédaction" },
+  { src: "grammaire-textuelle-1", alt: "Couverture : Description, Grammaire textuelle" },
+  { src: "grammaire-textuelle-2", alt: "Couverture : Argumentation, Grammaire textuelle" },
+  { src: "grammaire-textuelle-3", alt: "Couverture : Récit, Grammaire textuelle" },
+  { src: "grammaire-textuelle-4", alt: "Couverture : Typologie textuelle, Grammaire textuelle" },
+  { src: "dictees-1", alt: "Couverture : Dictées CE1, Activités Plus" },
+  { src: "dictees-2", alt: "Couverture : Dictées CE2, Activités Plus" },
+  { src: "dictees-3", alt: "Couverture : Dictées CM1, Activités Plus" },
+  { src: "dictees-4", alt: "Couverture : Dictées CM2, Activités Plus" },
+  { src: "dictees-5", alt: "Couverture : Dictées 6e, Activités Plus" },
+  { src: "dictees-6", alt: "Couverture : Dictées CP, Activités Plus" },
+  { src: "conjugaison-1", alt: "Couverture : Conjugaison CE2, Activités Plus" },
+  { src: "conjugaison-2", alt: "Couverture : Conjugaison CE1, Activités Plus" },
+  { src: "conjugaison-3", alt: "Couverture : Conjugaison CP, Activités Plus" },
+  { src: "conjugaison-4", alt: "Couverture : Conjugaison CM1, Activités Plus" },
+  { src: "conjugaison-5", alt: "Couverture : Conjugaison CM2, Activités Plus" },
+  { src: "conjugaison-6", alt: "Couverture : Conjugaison 6e, Activités Plus" },
+].map((p) => ({ ...p, src: `/images/publications/${p.src}.webp` }));
 
 /** Compteur qui monte de 0 au nombre affiché quand le bloc entre dans l'écran. */
 function Counter({ to }: { to: number }) {
@@ -262,6 +287,26 @@ export function Equipe() {
           </motion.div>
         </Reveal>
       </div>
+
+      <Reveal delay={0.12} className="shell relative mt-10 md:mt-12">
+        <h3 className="sr-only">Publications du consultant</h3>
+        <ul className="grid grid-cols-4 gap-2.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
+          {PUBLICATIONS.map((p) => (
+            <li
+              key={p.src}
+              className="relative aspect-[197/256] overflow-hidden rounded-[3px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.14),0_14px_22px_-16px_rgba(18,33,31,0.6)] transition-transform duration-500 ease-out-quart hover:-translate-y-1"
+            >
+              <Image
+                src={p.src}
+                alt={p.alt}
+                fill
+                sizes="(min-width: 1024px) 8rem, (min-width: 640px) 17vw, 21vw"
+                className="object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }
