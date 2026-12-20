@@ -3,18 +3,18 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { cycles } from "@/content/taxonomy";
 
-/** Couleur de chaque niveau, assombrie juste ce qu'il faut pour un texte lisible. */
+/** Couleur de chaque niveau, assez profonde pour un texte clair par-dessus. */
 const cycleColors: Record<string, string> = {
-  prescolaire: "color-mix(in oklch, var(--color-cycle-prescolaire) 90%, black)",
-  primaire: "color-mix(in oklch, var(--color-cycle-primaire) 68%, black)",
-  college: "color-mix(in oklch, var(--color-cycle-college) 92%, black)",
-  lycee: "color-mix(in oklch, var(--color-cycle-lycee) 94%, black)",
+  prescolaire: "color-mix(in oklch, var(--color-cycle-prescolaire) 82%, black)",
+  primaire: "color-mix(in oklch, var(--color-cycle-primaire) 58%, black)",
+  college: "color-mix(in oklch, var(--color-cycle-college) 82%, black)",
+  lycee: "color-mix(in oklch, var(--color-cycle-lycee) 92%, black)",
 };
 
 export function CycleStrip() {
   return (
     <section aria-label="Les cycles" className="shell py-6 md:py-8">
-      <ul className="flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3">
+      <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4 lg:flex lg:flex-nowrap lg:items-center lg:justify-center lg:gap-4">
         {cycles.map((cycle, index) => {
           const color = cycleColors[cycle.id];
           return (
@@ -25,14 +25,17 @@ export function CycleStrip() {
                   style={
                     {
                       "--pill": color,
-                      "--pill-shadow": `color-mix(in oklch, ${color} 72%, black)`,
-                      "--pill-border": `color-mix(in oklch, ${color} 40%, transparent)`,
-                      "--pill-tint": `color-mix(in oklch, ${color} 11%, var(--color-paper))`,
+                      "--pill-deep": `color-mix(in oklch, ${color} 80%, black)`,
+                      "--pill-light": `color-mix(in oklch, ${color} 76%, white)`,
                     } as CSSProperties
                   }
-                  className="group inline-flex items-center rounded-full border-2 border-[var(--pill-border)] bg-[var(--pill-tint)] px-3 py-2 shadow-[0_0.2rem_0_0_var(--pill-shadow),0_0.7rem_1rem_-0.8rem_rgba(18,33,31,0.4)] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--pill)] hover:bg-[var(--pill)] hover:shadow-[0_0.32rem_0_0_var(--pill-shadow),0_1rem_1.3rem_-0.8rem_rgba(18,33,31,0.45)] active:translate-y-[0.12rem] active:shadow-[0_0.06rem_0_0_var(--pill-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill)] sm:px-6 sm:py-3"
+                  className="group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-[var(--pill-deep)] bg-[linear-gradient(180deg,var(--pill-light)_0%,var(--pill)_48%,var(--pill-deep)_100%)] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),inset_0_-1px_0_rgba(0,0,0,0.18),0_0.28rem_0_0_var(--pill-deep),0_0.9rem_1.1rem_-0.8rem_rgba(18,33,31,0.55)] transition-[transform,box-shadow,filter] duration-200 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-[0.16rem] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0.05rem_0_0_var(--pill-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill-deep)] lg:w-auto lg:px-7 lg:py-3.5"
                 >
-                  <span className="whitespace-nowrap font-display text-[clamp(0.72rem,0.52rem+1vw,1.15rem)] leading-none tracking-[-0.02em] text-[var(--pill)] transition-colors duration-200 group-hover:text-white">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out-quart group-hover:translate-x-[300%]"
+                  />
+                  <span className="relative whitespace-nowrap font-sans text-[clamp(0.68rem,0.5rem+0.55vw,0.86rem)] font-extrabold uppercase leading-none tracking-[0.14em] text-paper [text-shadow:0_1px_1px_rgba(0,0,0,0.25)]">
                     {cycle.label}
                   </span>
                 </Link>

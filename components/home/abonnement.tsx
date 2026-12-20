@@ -99,7 +99,7 @@ function Word({
   );
 }
 
-function Phrase() {
+export function Phrase({ id, center = false }: { id?: string; center?: boolean }) {
   const reduce = useReducedMotion();
   const animated = !reduce;
   const ref = useRef<HTMLHeadingElement>(null);
@@ -108,9 +108,12 @@ function Phrase() {
   return (
     <h2
       ref={ref}
-      id="abonnement-titre"
+      id={id}
       data-phrase
-      className="text-[clamp(1.6rem,1.05rem+2.6vw,2.95rem)] leading-[1.06] tracking-[-0.03em] text-ink"
+      className={cn(
+        "text-[clamp(1.6rem,1.05rem+2.6vw,2.95rem)] leading-[1.06] tracking-[-0.03em] text-ink",
+        center && "text-center",
+      )}
     >
       <span className="sr-only">{PHRASE}</span>
       <span aria-hidden="true">
@@ -161,17 +164,7 @@ function Plaquette() {
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-saffron-2 via-clay to-sage-2"
         />
 
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.4 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-fine font-medium leading-snug text-balance text-ink-2"
-        >
-          {INTRO}
-        </motion.p>
-
-        <ol className="mt-5 grid gap-4 md:grid-cols-2">
+        <ol className="grid gap-4 md:grid-cols-2">
           {AXES.map((axe, index) => (
             <motion.li
               key={axe.n}
@@ -234,6 +227,8 @@ function Plaquette() {
 }
 
 export function Abonnement() {
+  const reduce = useReducedMotion();
+
   return (
     <section
       aria-labelledby="abonnement-titre"
@@ -248,9 +243,16 @@ export function Abonnement() {
       />
 
       <div className="shell relative">
-        <div className="max-w-[46rem] max-sm:mx-auto max-sm:text-center">
-          <Phrase />
-        </div>
+        <motion.h2
+          id="abonnement-titre"
+          initial={reduce ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-[52rem] text-center font-display text-[clamp(1.8rem,1.1rem+2.9vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-balance text-ink"
+        >
+          {INTRO}
+        </motion.h2>
 
         <div className="mt-7 lg:mt-10">
           <Plaquette />

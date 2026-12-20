@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Award, BookOpen, GraduationCap } from "lucide-react";
+import { Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink } from "@/components/ui/button";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -33,28 +32,52 @@ const CONSULTANT = {
 };
 
 /** Couvertures des collections personnelles du consultant (source : son CV). */
-const PUBLICATIONS = [
-  { src: "techniques-redaction-1", alt: "Couverture : Des idées au texte, Techniques de rédaction" },
-  { src: "techniques-redaction-2", alt: "Couverture : De l’image au texte, Techniques de rédaction" },
-  { src: "techniques-redaction-3", alt: "Couverture : La structure du texte, Techniques de rédaction" },
-  { src: "techniques-redaction-4", alt: "Couverture : Autour du personnage, Techniques de rédaction" },
-  { src: "grammaire-textuelle-1", alt: "Couverture : Description, Grammaire textuelle" },
-  { src: "grammaire-textuelle-2", alt: "Couverture : Argumentation, Grammaire textuelle" },
-  { src: "grammaire-textuelle-3", alt: "Couverture : Récit, Grammaire textuelle" },
-  { src: "grammaire-textuelle-4", alt: "Couverture : Typologie textuelle, Grammaire textuelle" },
-  { src: "dictees-1", alt: "Couverture : Dictées CE1, Activités Plus" },
-  { src: "dictees-2", alt: "Couverture : Dictées CE2, Activités Plus" },
-  { src: "dictees-3", alt: "Couverture : Dictées CM1, Activités Plus" },
-  { src: "dictees-4", alt: "Couverture : Dictées CM2, Activités Plus" },
-  { src: "dictees-5", alt: "Couverture : Dictées 6e, Activités Plus" },
-  { src: "dictees-6", alt: "Couverture : Dictées CP, Activités Plus" },
-  { src: "conjugaison-1", alt: "Couverture : Conjugaison CE2, Activités Plus" },
-  { src: "conjugaison-2", alt: "Couverture : Conjugaison CE1, Activités Plus" },
-  { src: "conjugaison-3", alt: "Couverture : Conjugaison CP, Activités Plus" },
-  { src: "conjugaison-4", alt: "Couverture : Conjugaison CM1, Activités Plus" },
-  { src: "conjugaison-5", alt: "Couverture : Conjugaison CM2, Activités Plus" },
-  { src: "conjugaison-6", alt: "Couverture : Conjugaison 6e, Activités Plus" },
-].map((p) => ({ ...p, src: `/images/publications/${p.src}.webp` }));
+const COLLECTIONS = [
+  {
+    title: "Techniques de rédaction",
+    count: "4 ouvrages",
+    covers: [
+      { src: "techniques-redaction-1", caption: "Des idées au texte" },
+      { src: "techniques-redaction-2", caption: "De l’image au texte" },
+      { src: "techniques-redaction-3", caption: "La structure du texte" },
+      { src: "techniques-redaction-4", caption: "Autour du personnage" },
+    ],
+  },
+  {
+    title: "Grammaire textuelle",
+    count: "4 ouvrages",
+    covers: [
+      { src: "grammaire-textuelle-1", caption: "Description" },
+      { src: "grammaire-textuelle-2", caption: "Argumentation" },
+      { src: "grammaire-textuelle-3", caption: "Récit" },
+      { src: "grammaire-textuelle-4", caption: "Typologie textuelle" },
+    ],
+  },
+  {
+    title: "Activités Plus · Dictées",
+    count: "6 ouvrages, du CP à la 6e",
+    covers: [
+      { src: "dictees-1", caption: "CE1" },
+      { src: "dictees-2", caption: "CE2" },
+      { src: "dictees-3", caption: "CM1" },
+      { src: "dictees-4", caption: "CM2" },
+      { src: "dictees-5", caption: "6e" },
+      { src: "dictees-6", caption: "CP" },
+    ],
+  },
+  {
+    title: "Activités Plus · Conjugaison",
+    count: "6 ouvrages, du CP à la 6e",
+    covers: [
+      { src: "conjugaison-1", caption: "CE2" },
+      { src: "conjugaison-2", caption: "CE1" },
+      { src: "conjugaison-3", caption: "CP" },
+      { src: "conjugaison-4", caption: "CM1" },
+      { src: "conjugaison-5", caption: "CM2" },
+      { src: "conjugaison-6", caption: "6e" },
+    ],
+  },
+] as const;
 
 /** Compteur qui monte de 0 au nombre affiché quand le bloc entre dans l'écran. */
 function Counter({ to }: { to: number }) {
@@ -267,46 +290,64 @@ export function Equipe() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.55, delay: 0.55, ease: EASE }}
-              className="mt-5 flex flex-col gap-3 rounded-[0.9rem] border border-saffron/40 bg-gradient-to-br from-saffron-3 via-saffron/20 to-clay/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              className="mt-5 rounded-[0.9rem] border border-saffron/40 bg-gradient-to-br from-saffron-3 via-saffron/20 to-clay/10 px-4 py-3.5 sm:px-5"
             >
-              <p className="max-w-md text-[0.86rem] leading-relaxed text-ink-2">
+              <p className="text-[0.86rem] leading-relaxed text-ink-2">
                 {CONSULTANT.publications}
               </p>
-              <ButtonLink
-                href="/fiches"
-                variant="clay"
-                className="group shrink-0 shadow-[0_0.9rem_1.4rem_-0.9rem_oklch(0.552_0.108_42/0.8)] transition-transform hover:-translate-y-0.5"
-              >
-                Voir les publications
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </ButtonLink>
             </motion.div>
           </motion.div>
         </Reveal>
       </div>
 
-      <Reveal delay={0.12} className="shell relative mt-10 md:mt-12">
+      <div className="shell relative mt-12 space-y-9 md:mt-14 md:space-y-11">
         <h3 className="sr-only">Publications du consultant</h3>
-        <ul className="grid grid-cols-4 gap-2.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
-          {PUBLICATIONS.map((p) => (
-            <li
-              key={p.src}
-              className="relative aspect-[197/256] overflow-hidden rounded-[3px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.14),0_14px_22px_-16px_rgba(18,33,31,0.6)] transition-transform duration-500 ease-out-quart hover:-translate-y-1"
-            >
-              <Image
-                src={p.src}
-                alt={p.alt}
-                fill
-                sizes="(min-width: 1024px) 8rem, (min-width: 640px) 17vw, 21vw"
-                className="object-cover"
-              />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+        {COLLECTIONS.map((collection, cIndex) => (
+          <Reveal
+            key={collection.title}
+            delay={cIndex * 0.05}
+            y={20}
+            className="lg:grid lg:grid-cols-[10.5rem_1fr] lg:items-center lg:gap-8"
+          >
+            <div className="mb-3 lg:mb-0">
+              <p className="font-display text-[1.05rem] leading-tight tracking-[-0.01em] text-ink">
+                {collection.title}
+              </p>
+              <p className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink-3">
+                {collection.count}
+              </p>
+            </div>
+
+            <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] pb-2 lg:mx-0 lg:snap-none lg:overflow-visible lg:px-0 lg:pb-0">
+              {collection.covers.map((cover, i) => (
+                <motion.li
+                  key={cover.src}
+                  initial={
+                    reduce ? false : { opacity: 0, y: 26, rotate: i % 2 ? 1.2 : -1.2 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                  whileHover={
+                    reduce
+                      ? undefined
+                      : { y: -8, scale: 1.04, transition: { duration: 0.25, ease: "easeOut" } }
+                  }
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}
+                  className="relative aspect-[197/256] w-[38%] shrink-0 snap-start rounded-[4px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.16),0_16px_24px_-16px_rgba(18,33,31,0.65)] sm:w-[8.4rem] lg:w-[6.8rem] xl:w-[8.2rem]"
+                >
+                  <Image
+                    src={`/images/publications/${cover.src}.webp`}
+                    alt={`Couverture : ${cover.caption}, ${collection.title}`}
+                    fill
+                    sizes="(min-width: 1280px) 8.2rem, (min-width: 1024px) 6.8rem, (min-width: 640px) 8.4rem, 38vw"
+                    className="rounded-[3px] object-cover"
+                  />
+                </motion.li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
