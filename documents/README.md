@@ -20,8 +20,22 @@ exécutée, le site lit le catalogue du code (rien ne casse) mais
 l'enregistrement échoue.
 
 Les couvertures d'exemple ont été retirées : le site dessine la couverture à
-partir du titre, du cycle et du niveau. Les deux pages de « La lettre a » sont
+partir du titre, du cycle et du niveau. Les deux pages de « La lettre m » sont
 affichées en aperçu sur l'accueil (`public/images/pages/`).
+
+## Aperçus publics
+
+Les visiteurs sans abonnement voient seulement la première page d'une fiche et
+les quatre premières pages du livret 3 :
+
+- `public/pdf/apercu/<slug>.pdf` : première page de chaque fiche (celle-ci est
+  publique, sans la suite) ;
+- `public/pdf/livret-3-lecture-7-ans-apercu.pdf` : les 4 premières pages du
+  livret 3 ; le fichier complet est dans `private/` et n'est servi qu'aux
+  abonnés actifs par `/api/livret`.
+
+Quand un nouveau PDF est envoyé dans Supabase, créer aussi son aperçu d'une
+page dans `public/pdf/apercu/<slug>.pdf` (première page seulement).
 
 ## Envoyer un PDF
 

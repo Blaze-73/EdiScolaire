@@ -9,7 +9,7 @@ import { uniqueDomaines } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Fiches : fiches de leçons, posters et cartes",
   description:
-    "Une fiche complète et gratuite, à télécharger : objectifs, exercices et corrigés. Posters pour la classe et cartes à découper pour consolider une notion.",
+    "Fiches de leçons en français : découvrez la première page de chaque fiche en aperçu, puis retrouvez la fiche complète dans l’espace enseignant.",
   alternates: { canonical: "/fiches" },
 };
 
@@ -38,7 +38,7 @@ export default async function FichesPage({
       kind="fiche"
       eyebrow="Fiches de leçons"
       title="Des fiches à exploiter en leçon ou en consolidation."
-      lead="Fiches de leçons, posters pour la classe et cartes à découper. Pas un aperçu publicitaire : une fiche complète, avec ses exercices et ses corrigés. Prenez-en trois, testez-les avec vos élèves, puis décidez."
+      lead="Fiches de leçons, posters pour la classe et cartes à découper. Chaque fiche s’ouvre sur sa première page en aperçu ; la version complète, avec ses exercices et ses corrigés, vous attend dans l’espace enseignant."
       basePath="/fiches"
       cycle={cycle}
       domaine={domaine}
@@ -47,7 +47,7 @@ export default async function FichesPage({
       footer={
         <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-line bg-saffron-3 px-6 py-8 md:flex-row md:items-center md:px-10">
           <div>
-            <p className="text-micro uppercase text-ink-3">Extraits gratuits</p>
+            <p className="text-micro uppercase text-ink-3">Aperçu des fiches</p>
             <p className="mt-2 font-display text-[1.5rem] leading-tight tracking-[-0.02em] text-ink">
               Envie de la bibliothèque complète{"\u00A0"}?
             </p>

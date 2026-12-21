@@ -176,7 +176,7 @@ export function priceLabel(
   resource: Pick<Resource, "free" | "price" | "kind" | "slug"> &
     Partial<Pick<Resource, "visibility">>,
 ) {
-  if (isPublic(resource)) return "Gratuit";
+  if (isPublic(resource)) return "Aperçu";
   if (typeof resource.price === "number") return formatPrice(resource.price);
   return "Inclus dans l’abonnement";
 }

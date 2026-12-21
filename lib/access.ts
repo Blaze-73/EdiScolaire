@@ -1,5 +1,4 @@
 import { getResource } from "@/lib/catalogue";
-import { isGated } from "@/lib/content-access";
 import { getAccount, type Account } from "@/lib/supabase/session";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -21,10 +20,14 @@ export async function requireSubscriber(): Promise<Guard> {
   return { ok: true, account };
 }
 
-/** Vérifie qu'une ressource existe et qu'elle est bien réservée aux abonnés. */
+/**
+ * Vérifie qu'une ressource existe. Le fichier complet demande toujours un
+ * abonnement actif, y compris pour une fiche dont la première page est ouverte
+ * en aperçu sur le site public.
+ */
 export async function requireResource(slug: string) {
   const resource = await getResource(slug);
-  if (!resource || !isGated(resource)) {
+  if (!resource) {
     return { ok: false as const, reason: "unknown" as const };
   }
 

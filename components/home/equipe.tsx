@@ -20,8 +20,8 @@ const CONSULTANT = {
   parcours: [
     "Professeur de français (langue et littérature)",
     "Formateur en Techniques de communication",
-    "Auteur d’ouvrages parascolaires",
-    "Consultant pédagogique chez éditeur",
+    "Auteur de livres parascolaires",
+    "Consultant pédagogique chez Edisoft",
   ],
   formation: [
     "Formation pédagogique : Collège / Lycée",
@@ -35,7 +35,7 @@ const CONSULTANT = {
 const COLLECTIONS = [
   {
     title: "Techniques de rédaction",
-    count: "4 ouvrages",
+    count: "4 livres",
     covers: [
       { src: "techniques-redaction-1", caption: "Des idées au texte" },
       { src: "techniques-redaction-2", caption: "De l’image au texte" },
@@ -45,7 +45,7 @@ const COLLECTIONS = [
   },
   {
     title: "Grammaire textuelle",
-    count: "4 ouvrages",
+    count: "4 livres",
     covers: [
       { src: "grammaire-textuelle-1", caption: "Description" },
       { src: "grammaire-textuelle-2", caption: "Argumentation" },
@@ -55,7 +55,7 @@ const COLLECTIONS = [
   },
   {
     title: "Activités Plus · Dictées",
-    count: "6 ouvrages, du CP à la 6e",
+    count: "6 livres, du CP à la 6e",
     covers: [
       { src: "dictees-1", caption: "CE1" },
       { src: "dictees-2", caption: "CE2" },
@@ -67,7 +67,7 @@ const COLLECTIONS = [
   },
   {
     title: "Activités Plus · Conjugaison",
-    count: "6 ouvrages, du CP à la 6e",
+    count: "6 livres, du CP à la 6e",
     covers: [
       { src: "conjugaison-1", caption: "CE2" },
       { src: "conjugaison-2", caption: "CE1" },
@@ -110,6 +110,86 @@ function Counter({ to }: { to: number }) {
   return <span ref={ref}>{value}</span>;
 }
 
+/**
+ * Rangée de couvertures qui défile en boucle. Chaque moitié contient chaque
+ * livre une seule fois, avec un espacement calculé pour couvrir la largeur
+ * disponible : aucune couverture n’apparaît en double à l’écran.
+ */
+function CoverMarquee({ collection }: { collection: (typeof COLLECTIONS)[number] }) {
+  const reduce = useReducedMotion();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [gap, setGap] = useState(12);
+  const count = collection.covers.length;
+
+  useEffect(() => {
+    if (reduce) return;
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+
+    const measure = () => {
+      const cover = wrap.querySelector<HTMLElement>("[data-cover]");
+      if (!cover) return;
+      const coverWidth = cover.getBoundingClientRect().width;
+      const width = wrap.clientWidth;
+      if (!width || !coverWidth) return;
+      const next = Math.max(12, (width - count * coverWidth) / count);
+      setGap(Math.round(next * 100) / 100);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(wrap);
+    const cover = wrap.querySelector<HTMLElement>("[data-cover]");
+    if (cover) observer.observe(cover);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [count, reduce]);
+
+  if (reduce) {
+    return (
+      <ul className="flex flex-wrap gap-3">
+        {collection.covers.map((cover, i) => (
+          <Cover
+            key={cover.src}
+            collection={collection.title}
+            cover={cover}
+            index={i}
+          />
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div
+      ref={wrapRef}
+      className="group/marquee relative -mx-[var(--gutter)] -my-2 overflow-hidden py-2 lg:mx-0 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+    >
+      <div
+        className="flex w-max animate-[cover-drift_linear_infinite] group-hover/marquee:[animation-play-state:paused]"
+        style={{ animationDuration: `${count * 8}s` }}
+      >
+        {[0, 1].map((half) => (
+          <ul key={half} className="flex shrink-0" style={{ gap, paddingRight: gap }}>
+            {collection.covers.map((cover, i) => (
+              <Cover
+                key={`${half}-${cover.src}`}
+                collection={collection.title}
+                cover={cover}
+                index={i}
+                decorative={half === 1}
+              />
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Une couverture de livre, avec son ombre et son effet au survol. */
 function Cover({
   collection,
@@ -136,6 +216,7 @@ function Cover({
       }
       viewport={{ once: false, amount: 0.25 }}
       transition={{ duration: 0.6, delay: index * 0.07, ease: EASE }}
+      data-cover
       className="relative aspect-[197/256] w-[7.5rem] shrink-0 rounded-[4px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.16),0_16px_24px_-16px_rgba(18,33,31,0.65)] sm:w-[8.5rem] xl:w-[8.8rem]"
     >
       <Image
@@ -358,41 +439,7 @@ export function Equipe() {
               </p>
             </div>
 
-            {reduce ? (
-              <ul className="flex flex-wrap gap-3">
-                {collection.covers.map((cover, i) => (
-                  <Cover
-                    key={cover.src}
-                    collection={collection.title}
-                    cover={cover}
-                    index={i}
-                  />
-                ))}
-              </ul>
-            ) : (
-              <div className="group/marquee relative -mx-[var(--gutter)] -my-2 overflow-hidden py-2 lg:mx-0 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-                <div
-                  className="flex w-max animate-[cover-drift_linear_infinite] group-hover/marquee:[animation-play-state:paused]"
-                  style={{ animationDuration: `${collection.covers.length * 8}s` }}
-                >
-                  {[0, 1].map((half) => (
-                    <ul key={half} className="flex shrink-0 gap-3 pr-3">
-                      {[0, 1].map((rep) =>
-                        collection.covers.map((cover, i) => (
-                          <Cover
-                            key={`${half}-${rep}-${cover.src}`}
-                            collection={collection.title}
-                            cover={cover}
-                            index={i}
-                            decorative={half === 1 || rep === 1}
-                          />
-                        )),
-                      )}
-                    </ul>
-                  ))}
-                </div>
-              </div>
-            )}
+            <CoverMarquee collection={collection} />
           </Reveal>
         ))}
       </div>

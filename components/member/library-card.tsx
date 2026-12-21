@@ -15,7 +15,8 @@ export function LibraryCard({
   unlocked: boolean;
 }) {
   const free = isPublic(resource);
-  const href = free ? resourceHref(resource) : `/espace/lire/${resource.slug}`;
+  const href =
+    free && !unlocked ? resourceHref(resource) : `/espace/lire/${resource.slug}`;
   const canOpen = unlocked || free;
 
   return (
@@ -44,7 +45,7 @@ export function LibraryCard({
             href={href}
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.82rem] font-medium text-paper transition-colors duration-200 hover:bg-sage sm:flex-none"
           >
-            {free ? "Voir la fiche" : "Lire"}
+            {free && !unlocked ? "Aperçu" : "Lire"}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
               aria-hidden="true"

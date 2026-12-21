@@ -30,7 +30,7 @@ export function ResourceCard({
           <BookCover resource={resource} size={size} />
           {free ? (
             <span className="absolute -top-2.5 -end-2 rounded-full bg-saffron px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm">
-              Fiche offerte
+              Aperçu
             </span>
           ) : null}
         </div>
@@ -52,7 +52,7 @@ export function ResourceCard({
         <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem] max-sm:justify-center">
           <span className="font-medium text-ink">{priceLabel(resource)}</span>
           <span className="inline-flex items-center gap-1.5 text-ink-2 transition-colors group-hover:text-ink">
-            {free ? "Télécharger" : "Découvrir"}
+            {free ? "Aperçu" : "Découvrir"}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
               aria-hidden="true"

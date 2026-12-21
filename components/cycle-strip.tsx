@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { cycles } from "@/content/taxonomy";
 
-/** Couleur de chaque niveau, assez profonde pour un texte clair par-dessus. */
+/** Même couleur que les pastilles de « Nos ressources ». */
 const cycleColors: Record<string, string> = {
-  prescolaire: "color-mix(in oklch, var(--color-cycle-prescolaire) 82%, black)",
-  primaire: "color-mix(in oklch, var(--color-cycle-primaire) 58%, black)",
-  college: "color-mix(in oklch, var(--color-cycle-college) 82%, black)",
-  lycee: "color-mix(in oklch, var(--color-cycle-lycee) 92%, black)",
+  prescolaire: "var(--color-cycle-prescolaire)",
+  primaire: "var(--color-cycle-primaire)",
+  college: "var(--color-cycle-college)",
+  lycee: "var(--color-cycle-lycee)",
 };
 
 export function CycleStrip() {
@@ -25,8 +25,8 @@ export function CycleStrip() {
                   style={
                     {
                       "--pill": color,
-                      "--pill-deep": `color-mix(in oklch, ${color} 80%, black)`,
-                      "--pill-light": `color-mix(in oklch, ${color} 76%, white)`,
+                      "--pill-deep": `color-mix(in oklch, ${color} 82%, black)`,
+                      "--pill-light": `color-mix(in oklch, ${color} 86%, white)`,
                     } as CSSProperties
                   }
                   className="group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-[var(--pill-deep)] bg-[linear-gradient(180deg,var(--pill-light)_0%,var(--pill)_48%,var(--pill-deep)_100%)] px-3 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),inset_0_-1px_0_rgba(0,0,0,0.18),0_0.28rem_0_0_var(--pill-deep),0_0.9rem_1.1rem_-0.8rem_rgba(18,33,31,0.55)] transition-[transform,box-shadow,filter] duration-200 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-[0.16rem] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0.05rem_0_0_var(--pill-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pill-deep)] md:px-5 lg:w-auto lg:px-7 lg:py-3.5"

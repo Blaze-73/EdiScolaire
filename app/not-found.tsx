@@ -30,7 +30,7 @@ export default function NotFound() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.88rem] text-ink-2">
             <li>
               <Link href="/fiches" className="link-underline">
-                Extraits gratuits
+                Fiches de leçons
               </Link>
             </li>
             <li>

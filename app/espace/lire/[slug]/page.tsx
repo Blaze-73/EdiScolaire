@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeft, Download, Lock, MessageCircle } from "lucide-react";
 import { BookCover } from "@/components/book-cover";
 import { PdfFlipbook } from "@/components/pdf-flipbook";
 import { ButtonLink } from "@/components/ui/button";
-import { getResource, resourceHref } from "@/lib/catalogue";
-import { isGated } from "@/lib/content-access";
+import { getResource } from "@/lib/catalogue";
 import { site, whatsappLink } from "@/lib/site";
 import { getAccount } from "@/lib/supabase/session";
 
@@ -33,9 +32,6 @@ export default async function LirePage({
   const { slug } = await params;
   const resource = await getResource(slug);
   if (!resource) notFound();
-
-  // Les fiches offertes restent sur leur page publique.
-  if (!isGated(resource)) redirect(resourceHref(resource));
 
   const account = await getAccount();
   if (!account?.active) {

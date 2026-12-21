@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
@@ -11,7 +11,22 @@ const shadow =
 
 type Direction = "next" | "prev";
 
-export function PdfFlipbook({ src, title }: { src: string; title: string }) {
+export function PdfFlipbook({
+  src,
+  title,
+  previewPages,
+  totalPages,
+  lockedNotice,
+}: {
+  src: string;
+  title: string;
+  /** Nombre de pages visibles avant de bloquer l’aperçu. */
+  previewPages?: number;
+  /** Nombre réel de pages, quand le fichier servi ne contient que l’aperçu. */
+  totalPages?: number;
+  /** Message affiché quand le lecteur demande la page suivante de l’aperçu. */
+  lockedNotice?: ReactNode;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const docRef = useRef<PDFDocumentProxy | null>(null);
   const taskRef = useRef<PDFDocumentLoadingTask | null>(null);
@@ -28,6 +43,12 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
   const [width, setWidth] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [flip, setFlip] = useState<{ from: number; to: number; dir: Direction } | null>(null);
+  const [locked, setLocked] = useState(false);
+  const noticeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setLocked(false);
+  }, [src]);
 
   useEffect(() => {
     let cancelled = false;
@@ -130,9 +151,18 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
     };
   }, [page, numPages, width, renderPage]);
 
+  const total = totalPages ?? numPages;
+  const limit = previewPages ? Math.min(previewPages, total || previewPages) : total;
+  const hasMore = Boolean(previewPages) && total > limit;
+  const atPreviewEnd = hasMore && page >= limit;
+
   const go = useCallback(
     (dir: Direction) => {
       if (turning.current) return;
+      if (dir === "next" && atPreviewEnd) {
+        setLocked(true);
+        return;
+      }
       const target = dir === "next" ? page + 1 : page - 1;
       if (target < 1 || target > numPages) return;
       if (!cache.current.has(target)) return;
@@ -150,7 +180,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
         turning.current = false;
       }, FLIP_MS);
     },
-    [page, numPages, reduce],
+    [page, numPages, reduce, atPreviewEnd],
   );
 
   useEffect(() => {
@@ -159,12 +189,16 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (locked) noticeRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [locked]);
+
   const basePage = flip ? (flip.dir === "next" ? flip.to : flip.from) : page;
   const leafPage = flip ? (flip.dir === "next" ? flip.from : flip.to) : null;
   const baseUrl = images[basePage];
   const leafUrl = leafPage ? images[leafPage] : undefined;
   const canPrev = page > 1 && prefetched.includes(page - 1);
-  const canNext = page < numPages && prefetched.includes(page + 1);
+  const canNext = atPreviewEnd ? true : page < limit && prefetched.includes(page + 1);
 
   return (
     <div className="mx-auto w-full max-w-[36rem]">
@@ -259,7 +293,7 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
         </button>
 
         <p aria-live="polite" className="text-[0.82rem] text-ink-3 tabular-nums">
-          Page {page} sur {numPages || "…"}
+          Page {page} sur {total || "…"}
         </p>
 
         <button
@@ -277,6 +311,12 @@ export function PdfFlipbook({ src, title }: { src: string; title: string }) {
         Balayez la page vers la gauche ou la droite, ou utilisez les flèches (et ← → au
         clavier).
       </p>
+
+      {locked && lockedNotice ? (
+        <div ref={noticeRef} role="status" className="mt-6">
+          {lockedNotice}
+        </div>
+      ) : null}
     </div>
   );
 }

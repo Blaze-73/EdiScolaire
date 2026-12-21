@@ -7,10 +7,10 @@ import {
   FileText,
   Layers,
   Lock,
-  MessageCircle,
 } from "lucide-react";
 import { BookCover } from "@/components/book-cover";
 import { JsonLd } from "@/components/json-ld";
+import { PdfFlipbook } from "@/components/pdf-flipbook";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
@@ -28,18 +28,24 @@ export async function ResourceDetail({
   backHref,
   backLabel,
   showCover = true,
+  previewSrc,
 }: {
   resource: Resource;
   backHref: string;
   backLabel: string;
   /** Une fiche se lit sans couverture : le titre et le fichier suffisent. */
   showCover?: boolean;
+  /** Première page publique d’une fiche, affichée aux visiteurs sans accès. */
+  previewSrc?: string;
 }) {
   const cycleLabel = cycles.find((cycle) => cycle.id === resource.cycle)?.label ?? "";
   const kindLabel = kinds[resource.kind].label;
   const gated = isGated(resource);
-  const account = gated ? await getAccount() : null;
+  const account = await getAccount();
   const canRead = Boolean(account?.active);
+  const showPreview = resource.kind === "fiche" && Boolean(previewSrc) && !canRead;
+  const signinHref = `/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`;
+  const subscribeHref = account ? "/espace" : signinHref;
   const isPurchasable = typeof resource.price === "number";
   const isIncluded = typeof resource.price !== "number";
   const suggestions = await related(resource, 3);
@@ -207,35 +213,114 @@ export async function ResourceDetail({
               ) : (
                 <>
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                    <ButtonLink
-                      href={whatsappLink(orderMessage)}
-                      external
-                      size="lg"
-                      className="w-full sm:w-auto"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Recevoir la fiche
-                    </ButtonLink>
-                    <ButtonLink
-                      href={`/contact?ressource=${resource.slug}`}
-                      variant="outline"
-                      size="lg"
-                      className="w-full sm:w-auto"
-                    >
-                      Poser une question
-                    </ButtonLink>
+                    {canRead ? (
+                      <ButtonLink
+                        href={`/espace/lire/${resource.slug}`}
+                        size="lg"
+                        className="w-full sm:w-auto"
+                      >
+                        <FileText className="h-4 w-4" aria-hidden="true" />
+                        Lire le document
+                      </ButtonLink>
+                    ) : (
+                      <>
+                        <ButtonLink
+                          href={subscribeHref}
+                          size="lg"
+                          className="w-full sm:w-auto"
+                        >
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          {account ? "Activer mon accès" : "Se connecter"}
+                        </ButtonLink>
+                        <ButtonLink
+                          href="/abonnement"
+                          variant="outline"
+                          size="lg"
+                          className="w-full sm:w-auto"
+                        >
+                          Voir l’abonnement
+                        </ButtonLink>
+                      </>
+                    )}
                   </div>
 
                   <p className="mt-4 flex items-center gap-2 text-[0.75rem] text-ink-3">
                     <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Fiche offerte : envoi en PDF par WhatsApp ou par e-mail.
+                    {canRead
+                      ? "Votre accès est ouvert : lecture en ligne et téléchargement immédiat."
+                      : "Aperçu : la première page est ouverte à tous. La fiche complète est dans l’espace enseignant."}
                   </p>
+
+                  {!canRead ? (
+                    <Link
+                      href={`/contact?ressource=${resource.slug}`}
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                    >
+                      Poser une question
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </>
               )}
             </div>
           </Reveal>
         </div>
       </section>
+
+      {showPreview && previewSrc ? (
+        <section
+          aria-labelledby="apercu-fiche-titre"
+          className="border-t border-line py-12 md:py-14"
+        >
+          <div className="shell max-w-3xl">
+            <h2
+              id="apercu-fiche-titre"
+              className="text-center font-display text-h3 text-ink"
+            >
+              Aperçu de la fiche.
+            </h2>
+            <p className="mt-3 text-center text-[0.9rem] leading-relaxed text-ink-2">
+              La première page est ouverte à tous. La fiche complète ({resource.pages}{" "}
+              pages) s’ouvre dans l’espace enseignant.
+            </p>
+            <div className="mt-6">
+              <PdfFlipbook
+                src={previewSrc}
+                title={resource.title}
+                previewPages={1}
+                totalPages={resource.pages}
+                lockedNotice={
+                  <div className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-6">
+                    <p className="text-center font-display text-[1.2rem] leading-tight tracking-[-0.01em] text-ink">
+                      La fiche complète s’ouvre dans l’espace enseignant.
+                    </p>
+                    <p className="mt-2 text-center text-[0.86rem] leading-relaxed text-ink-2">
+                      Connectez-vous avec un accès actif pour lire les {resource.pages} pages et
+                      télécharger le PDF.
+                    </p>
+                    <div className="mt-4 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center">
+                      <ButtonLink href={subscribeHref} size="lg" className="w-full sm:w-auto">
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                        {account ? "Activer mon accès" : "Se connecter"}
+                      </ButtonLink>
+                      {!account ? (
+                        <ButtonLink
+                          href="/abonnement"
+                          variant="outline"
+                          size="lg"
+                          className="w-full sm:w-auto"
+                        >
+                          Voir l’abonnement
+                        </ButtonLink>
+                      ) : null}
+                    </div>
+                  </div>
+                }
+              />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {resource.objectifs || resource.sommaire ? (
         <section className="border-t border-line">

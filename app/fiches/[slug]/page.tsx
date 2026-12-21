@@ -1,8 +1,9 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
-import { isPublic } from "@/lib/content-access";
 import { resourceImageUrl } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -22,7 +23,7 @@ export async function generateMetadata({
   if (!resource || resource.kind !== "fiche") return {};
 
   return {
-    title: isPublic(resource) ? `${resource.title} · Fiche offerte` : resource.title,
+    title: resource.title,
     description: resource.summary,
     alternates: { canonical: `/fiches/${resource.slug}` },
     openGraph: {
@@ -40,11 +41,23 @@ export default async function FicheDetailPage({ params }: { params: Promise<{ sl
 
   if (!resource || resource.kind !== "fiche") notFound();
 
+  const previewPath = path.join(
+    process.cwd(),
+    "public",
+    "pdf",
+    "apercu",
+    `${resource.slug}.pdf`,
+  );
+  const previewSrc = existsSync(previewPath)
+    ? `/pdf/apercu/${resource.slug}.pdf`
+    : undefined;
+
   return (
     <ResourceDetail
       resource={resource}
       backHref="/fiches"
       backLabel="Fiches"
+      previewSrc={previewSrc}
     />
   );
 }

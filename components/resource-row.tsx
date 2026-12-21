@@ -56,13 +56,13 @@ export function ResourceRow({
         </p>
 
         <span className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-ink-2 transition-colors group-hover:text-ink sm:hidden">
-          {free ? "Voir la fiche" : priceLabel(resource)}
+          {free ? "Voir l’aperçu" : priceLabel(resource)}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </div>
 
       <span className="mt-1 hidden shrink-0 items-center gap-1.5 text-[0.8rem] font-medium text-ink-2 transition-colors group-hover:text-ink sm:inline-flex">
-        {free ? "Voir la fiche" : "Découvrir"}
+        {free ? "Voir l’aperçu" : "Découvrir"}
         <ArrowRight
           className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
           aria-hidden="true"

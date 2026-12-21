@@ -14,17 +14,18 @@ export function CtaBand() {
         <div className="md:col-span-7 max-sm:text-center">
           <Reveal>
             <h2 id="cta-titre" className="text-h2 text-ink">
-              Commencez par un extrait gratuit.
+              Feuilletez un livret avant de choisir.
             </h2>
             <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-ink-2 max-sm:mx-auto">
-              Téléchargez une fiche, jugez la qualité, décidez ensuite. Sans engagement.
+              Les premières pages sont ouvertes à tous. Jugez la qualité, décidez ensuite.
+              Sans engagement.
             </p>
           </Reveal>
         </div>
         <Reveal delay={0.08} className="md:col-span-5">
           <div className="flex flex-col gap-3 max-sm:items-center sm:flex-row md:justify-end">
             <ButtonLink href="/extrait" size="lg">
-              Feuilleter un extrait
+              Feuilleter un livret
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
