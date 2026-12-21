@@ -70,7 +70,7 @@ export function BookCover({
     return (
       <div
         className={cn(
-          "relative aspect-[3/4] overflow-hidden rounded-[3px] bg-paper-2",
+          "relative aspect-[210/297] overflow-hidden rounded-[3px] bg-paper-2",
           "shadow-[0_1px_1px_rgba(18,33,31,0.10),0_8px_18px_-10px_rgba(18,33,31,0.45),0_24px_40px_-30px_rgba(18,33,31,0.55)]",
           className,
         )}

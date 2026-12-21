@@ -395,6 +395,12 @@
     perspective: 140px;
   }
 
+  .book-loader--lg {
+    width: 2.9rem;
+    height: 2.05rem;
+    perspective: 230px;
+  }
+
   .book-loader__cover {
     position: absolute;
     inset: 0;

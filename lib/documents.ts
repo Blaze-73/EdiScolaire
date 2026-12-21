@@ -35,7 +35,8 @@ export const DOCUMENT_COLUMNS =
 const LEGACY_LEVELS: Record<string, string> = {
   "petite section": "Niveau 1",
   "moyenne section": "Niveau 2",
-  "grande section": "Niveau 3",
+  "grande section": "Niveau 2",
+  "niveau 3": "Niveau 2",
 };
 
 export function normalizeLevel(value: string): string {

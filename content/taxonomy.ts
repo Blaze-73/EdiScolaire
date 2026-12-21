@@ -7,8 +7,8 @@ export const cycles: CycleInfo[] = [
     ages: "3 – 5 ans",
     description:
       "Langage, graphisme, conscience phonologique : des supports qui installent le goût d’apprendre et préparent l’entrée au primaire.",
-    // Préscolaire : trois niveaux, un par tranche d’âge.
-    levels: ["Niveau 1", "Niveau 2", "Niveau 3"],
+    // Préscolaire : deux niveaux seulement.
+    levels: ["Niveau 1", "Niveau 2"],
   },
   {
     id: "primaire",

@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { OfflineNotice } from "@/components/offline-notice";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { RouteLoader } from "@/components/ui/route-loader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         <ScrollProgress />
+        <RouteLoader />
         <Navbar />
         {children}
         <Footer />
