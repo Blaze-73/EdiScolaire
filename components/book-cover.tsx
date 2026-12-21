@@ -1,5 +1,5 @@
 import type { CoverTone, Resource } from "@/content/types";
-import { cycles, domaines } from "@/content/taxonomy";
+import { cycles, domaines, kinds } from "@/content/taxonomy";
 import { cn, titleText } from "@/lib/utils";
 
 const tones: Record<
@@ -55,7 +55,10 @@ export function BookCover({
   quiet = false,
   className,
 }: {
-  resource: Pick<Resource, "title" | "cycle" | "domaine" | "niveau" | "pages" | "tone" | "image">;
+  resource: Pick<
+    Resource,
+    "title" | "kind" | "cycle" | "domaine" | "niveau" | "pages" | "tone" | "image"
+  >;
   size?: keyof typeof sizes;
   /** Couverture d’arrière-plan : on masque le titre, qui serait coupé par la pile. */
   quiet?: boolean;
@@ -148,7 +151,7 @@ export function BookCover({
         ) : (
           <div className={cn("flex flex-col", scale.gap)}>
             <span className={cn("uppercase tracking-[0.2em] opacity-60", scale.meta)}>
-              {resource.domaine ? domaines[resource.domaine] : "Formation"}
+              {resource.domaine ? domaines[resource.domaine] : kinds[resource.kind].label}
             </span>
             <p className={cn("font-display leading-[1.1] font-medium tracking-[-0.02em]", scale.title)}>
               {titleText(resource.title)}

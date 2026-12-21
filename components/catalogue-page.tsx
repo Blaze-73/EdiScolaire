@@ -21,6 +21,7 @@ export async function CataloguePage({
   domaine,
   niveau,
   recherche,
+  allowedCycles,
   footer,
 }: {
   kind: ResourceKind;
@@ -34,6 +35,8 @@ export async function CataloguePage({
   niveau?: string;
   /** Valeur brute de l’URL : recherche libre sur le titre, le résumé, le niveau. */
   recherche?: string;
+  /** Cycles proposés dans le filtre ; tous par défaut. */
+  allowedCycles?: Cycle[];
   footer?: ReactNode;
 }) {
   const availableNiveaux = await levelsFor({ kind, cycle });
@@ -66,6 +69,7 @@ export async function CataloguePage({
           cycle={cycle}
           niveau={selectedNiveau}
           availableNiveaux={availableNiveaux}
+          allowedCycles={allowedCycles}
         />
 
         <form
@@ -144,16 +148,20 @@ export async function CataloguePage({
             <p className="font-display text-[1.3rem] text-ink">
               {query
                 ? `Rien ne correspond à « ${query} ».`
-                : "Rien ici pour ce filtre, pour le moment."}
+                : cycle || domaine || selectedNiveau
+                  ? "Rien ici pour ce filtre, pour le moment."
+                  : "Rien n’est encore en ligne ici."}
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
               Nous publions de nouveaux supports chaque mois. Dites-nous ce qu’il vous
               manque : c’est peut-être le prochain.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={basePath} variant="outline">
-                Tout afficher
-              </ButtonLink>
+              {query || cycle || domaine || selectedNiveau ? (
+                <ButtonLink href={basePath} variant="outline">
+                  Tout afficher
+                </ButtonLink>
+              ) : null}
               <ButtonLink href="/demande">Demander un support</ButtonLink>
             </div>
           </div>

@@ -54,6 +54,7 @@ export const footerNavigation = [
   {
     title: "Ressources",
     links: [
+      { href: "/librairie", label: "Librairie" },
       { href: "/fiches", label: "Fiches de leçons" },
       { href: "/cours", label: "Documents d’exploitation" },
       { href: "/formation", label: "Formation" },

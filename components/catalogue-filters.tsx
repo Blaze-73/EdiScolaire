@@ -52,12 +52,18 @@ export function CatalogueFilters({
   cycle,
   niveau,
   availableNiveaux = [],
+  allowedCycles,
 }: {
   basePath: string;
   cycle?: string;
   niveau?: string;
   availableNiveaux?: string[];
+  /** Cycles proposés dans le filtre ; tous par défaut. */
+  allowedCycles?: Cycle[];
 }) {
+  const cycleChoices = allowedCycles
+    ? cycles.filter((item) => allowedCycles.includes(item.id as Cycle))
+    : cycles;
   // Filtre de niveau : les niveaux du cycle choisi.
   const niveaux = cycle ? availableNiveaux : [];
   const showNiveaux = niveaux.length > 0;
@@ -68,7 +74,7 @@ export function CatalogueFilters({
         <Pill href={withParams(basePath, {})} active={!cycle}>
           Tous
         </Pill>
-        {cycles.map((item) => (
+        {cycleChoices.map((item) => (
           <Pill
             key={item.id}
             href={withParams(basePath, { cycle: item.id as Cycle })}

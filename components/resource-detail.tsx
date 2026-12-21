@@ -125,7 +125,7 @@ export async function ResourceDetail({
               <div>
                 <dt className="text-micro uppercase text-ink-3">Domaine</dt>
                 <dd className="mt-1.5 text-[0.9rem] text-ink">
-                  {resource.domaine ? domaines[resource.domaine] : "Formation"}
+                  {resource.domaine ? domaines[resource.domaine] : "Français"}
                 </dd>
               </div>
               <div>

@@ -71,7 +71,51 @@ export default function AbonnementPage() {
             />
           </Reveal>
 
-          <Reveal delay={0.08} className="mt-10 overflow-x-auto">
+          <Reveal delay={0.08}>
+            {/* Mobile : deux cartes empilées, plus lisibles qu’un tableau coupé. */}
+            <div className="mt-10 grid gap-4 md:hidden">
+              {[
+                { name: "Enseignant", price: site.pricing.teacher, column: 1 },
+                { name: "École", price: site.pricing.school, column: 2 },
+              ].map((offer) => (
+                <div
+                  key={offer.name}
+                  className="rounded-card border border-line bg-paper p-5 shadow-card"
+                >
+                  <div className="flex items-baseline justify-between gap-3 border-b border-line pb-4">
+                    <h3 className="font-display text-[1.25rem] text-ink">{offer.name}</h3>
+                    <p className="font-display text-[1.1rem] text-ink">
+                      {formatPrice(offer.price)}
+                      <span className="ms-1 font-sans text-[0.65rem] uppercase tracking-[0.1em] text-ink-3">
+                        / an
+                      </span>
+                    </p>
+                  </div>
+                  <dl className="mt-1">
+                    {comparison.map((row) => {
+                      const value = row[offer.column];
+                      return (
+                        <div
+                          key={row[0]}
+                          className="flex items-center justify-between gap-4 border-b border-line-soft py-2.5 text-[0.85rem] last:border-b-0"
+                        >
+                          <dt className="text-ink-2">{row[0]}</dt>
+                          <dd className="shrink-0 text-end font-medium text-ink">
+                            {value === "non" ? (
+                              <X className="ms-auto h-4 w-4 text-ink-3/60" aria-label="Non inclus" />
+                            ) : (
+                              value
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 hidden overflow-x-auto md:block">
             <table className="w-full min-w-[36rem] border-collapse text-start">
               <caption className="sr-only">
                 Comparaison des offres enseignant et école
@@ -130,6 +174,7 @@ export default function AbonnementPage() {
                 </tr>
               </tbody>
             </table>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -10,12 +10,15 @@ import { uniqueDomaines } from "@/lib/catalogue";
 export const metadata: Metadata = {
   title: "Formation : actualiser et enrichir vos pratiques",
   description:
-    "Des parcours à lire seul ou à animer en équipe : actualiser ses connaissances et affiner ses gestes professionnels, du préscolaire au lycée.",
+    "Des parcours à lire seul ou à animer en équipe : actualiser ses connaissances et affiner ses gestes professionnels, du préscolaire au collège.",
   alternates: { canonical: "/formation" },
 };
 
 const first = (value: string | string[] | undefined) =>
   Array.isArray(value) ? value[0] : value;
+
+/** La formation ne couvre pas le lycée (voir les pastilles du pôle). */
+const FORMATION_CYCLES: Cycle[] = ["prescolaire", "primaire", "college"];
 
 export default async function FormationPage({
   searchParams,
@@ -27,7 +30,7 @@ export default async function FormationPage({
   const domaineParam = first(params.domaine);
   const niveauParam = first(params.niveau);
 
-  const cycle = cycles.some((item) => item.id === cycleParam)
+  const cycle = FORMATION_CYCLES.includes(cycleParam as Cycle)
     ? (cycleParam as Cycle)
     : undefined;
   const domaine = (await uniqueDomaines("formation")).includes(domaineParam as Domaine)
@@ -39,12 +42,13 @@ export default async function FormationPage({
       kind="formation"
       eyebrow="Formation"
       title="Des leçons pour la pratique, pas pour la théorie."
-      lead="Des leçons qui se lisent seules et s’animent aussi en groupe, du préscolaire au lycée."
+      lead="Des leçons qui se lisent seules et s’animent aussi en groupe, du préscolaire au collège."
       basePath="/formation"
       cycle={cycle}
       domaine={domaine}
       niveau={niveauParam}
       recherche={first(params.q)}
+      allowedCycles={FORMATION_CYCLES}
       footer={
         <>
           <ProgrammeFormation />

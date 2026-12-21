@@ -91,15 +91,19 @@ export default async function LibrairiePage({
         ) : (
           <div className="mt-10 rounded-card border border-line bg-paper-2/50 px-6 py-14 text-center">
             <p className="font-display text-[1.3rem] text-ink">
-              Aucun livret ne correspond à ce filtre.
+              {cycle || domaine || niveau
+                ? "Aucun livret ne correspond à ce filtre."
+                : "Les livrets arrivent bientôt."}
             </p>
             <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-ink-2">
               Dites-nous la notion qui manque : elle est peut-être déjà en préparation.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/librairie" variant="outline">
-                Voir tous les livrets
-              </ButtonLink>
+              {cycle || domaine || niveau ? (
+                <ButtonLink href="/librairie" variant="outline">
+                  Voir tous les livrets
+                </ButtonLink>
+              ) : null}
               <ButtonLink href="/demande">Demander un support</ButtonLink>
             </div>
           </div>
