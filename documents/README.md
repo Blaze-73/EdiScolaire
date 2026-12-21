@@ -20,8 +20,9 @@ exécutée, le site lit le catalogue du code (rien ne casse) mais
 l'enregistrement échoue.
 
 Les couvertures d'exemple ont été retirées : le site dessine la couverture à
-partir du titre, du cycle et du niveau. Les deux pages de « La lettre m » sont
-affichées en aperçu sur l'accueil (`public/images/pages/`).
+partir du titre, du cycle et du niveau. Quatre exemples réels (fiche
+enseignant, fiche élève, document d'exploitation, formation) sont affichés en
+aperçu sur l'accueil (`public/images/pages/`), tirés de « APERCU SITE.docx ».
 
 ## Aperçus publics
 

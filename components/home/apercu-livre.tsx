@@ -1,15 +1,108 @@
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
-import { Parallax } from "@/components/parallax";
 
 /**
- * Aperçu du vrai document : la page 1 devant, la page 2 derrière.
- * Les images viennent du PDF « APERCU SITE » (fiche de la lettre m).
+ * Quatre exemples réels tirés de « APERCU SITE » : fiche enseignant(e),
+ * fiche élève, document d’exploitation et formation.
  */
-const PAGES = {
-  first: "/images/pages/lettre-m-1.jpg",
-  second: "/images/pages/lettre-m-2.jpg",
-};
+const PAGE_SHADOW =
+  "shadow-[0_2px_3px_rgba(18,33,31,0.12),0_14px_26px_-18px_rgba(18,33,31,0.55)]";
+
+const EXAMPLES = [
+  {
+    id: "fiche-enseignant",
+    label: "Fiche enseignant(e)",
+    title: "La lettre m : lecture du code · Niveau 2",
+    image: {
+      src: "/images/pages/apercu-fiche-enseignant.jpg",
+      width: 594,
+      height: 842,
+      alt: "Fiche enseignant sur la lettre m : objectif, mots illustrés et exercices de lecture de syllabes.",
+    },
+  },
+  {
+    id: "fiche-eleve",
+    label: "Fiche élève",
+    title: "La lettre m : les syllabes · Niveau 2",
+    image: {
+      src: "/images/pages/apercu-fiche-eleve.jpg",
+      width: 588,
+      height: 846,
+      alt: "Fiche élève sur la lettre m : exercices à compléter, de la reconnaissance des mots aux syllabes.",
+    },
+  },
+  {
+    id: "document",
+    label: "Document d’exploitation",
+    title: "Les nombres de 1 à 9",
+    image: {
+      src: "/images/pages/apercu-document.jpg",
+      width: 793,
+      height: 673,
+      alt: "Document d’exploitation : neuf cartes illustrées et numérotées de 1 à 9.",
+    },
+  },
+] as const;
+
+const FORMATION = {
+  label: "Formation",
+  title: "Préscolaire : connaître les besoins de l’enfant",
+  pages: [
+    {
+      src: "/images/pages/apercu-formation-1.jpg",
+      width: 791,
+      height: 1120,
+      alt: "Page de formation : connaître d’abord les besoins de l’enfant.",
+      className: "h-[12.5rem] sm:h-[15rem]",
+    },
+    {
+      src: "/images/pages/apercu-formation-2.jpg",
+      width: 790,
+      height: 1121,
+      alt: "Page de formation : parlons de ces besoins, avec les familles de besoins.",
+      className: "h-[7.5rem] sm:h-[9.25rem]",
+    },
+    {
+      src: "/images/pages/apercu-formation-3.jpg",
+      width: 252,
+      height: 348,
+      alt: "Extrait de formation : les trois moteurs de l’enfant.",
+      className: "h-[4.5rem] sm:h-[5.75rem]",
+    },
+    {
+      src: "/images/pages/apercu-formation-4.jpg",
+      width: 326,
+      height: 349,
+      alt: "Extrait de formation : l’imagination, le jeu et l’imitation.",
+      className: "h-[5rem] sm:h-[6rem]",
+    },
+  ],
+} as const;
+
+function Page({
+  src,
+  width,
+  height,
+  alt,
+  className = "",
+}: {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes="(min-width: 640px) 32vw, 90vw"
+      className={`w-auto rounded-[3px] border border-ink/10 bg-white ${PAGE_SHADOW} ${className}`}
+    />
+  );
+}
 
 export function ApercuLivre() {
   return (
@@ -22,7 +115,7 @@ export function ApercuLivre() {
         className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(80%_100%_at_50%_0%,color-mix(in_oklch,var(--color-saffron)_20%,transparent),transparent_70%)]"
       />
 
-      <div className="shell relative flex flex-col items-center">
+      <div className="shell relative">
         <Reveal>
           <h2
             id="apercu-titre"
@@ -32,39 +125,78 @@ export function ApercuLivre() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-8 w-full md:mt-10">
-          <Parallax speed={34}>
-            <div className="group relative mx-auto w-[min(70vw,18rem)] py-4 sm:w-[21rem] lg:w-[22rem]">
-              {/* Page 2, derrière : elle glisse au survol. */}
-              <div className="absolute inset-x-0 top-3 origin-bottom-left rotate-[2deg] translate-x-1 transition-transform duration-700 ease-out-quart group-hover:rotate-[5deg] sm:top-4 sm:translate-x-3 sm:rotate-[3.5deg] sm:group-hover:rotate-[6deg] motion-reduce:transition-none">
-                <Image
-                  src={PAGES.second}
-                  alt="Deuxième page de la fiche sur la lettre m : les exercices et les syllabes."
-                  width={588}
-                  height={846}
-                  sizes="(min-width: 1024px) 22rem, (min-width: 640px) 21rem, 70vw"
-                  className="h-auto w-full rounded-[3px] border border-ink/10 shadow-[0_18px_36px_-24px_rgba(18,33,31,0.6)]"
-                />
-              </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-6">
+          {EXAMPLES.map((example, index) => (
+            <Reveal key={example.id} delay={index * 0.05} className="h-full">
+              <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+                <header className="max-sm:text-center">
+                  <p className="text-micro font-semibold uppercase text-ink-2">
+                    {example.label}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+                    {example.title}
+                  </h3>
+                </header>
+                <div className="mt-4 flex min-h-[0] flex-1 items-center justify-center rounded-[0.85rem] border border-line-soft bg-paper-2/60 p-3">
+                  <Page
+                    src={example.image.src}
+                    width={example.image.width}
+                    height={example.image.height}
+                    alt={example.image.alt}
+                    className="h-[12.5rem] sm:h-[15rem]"
+                  />
+                </div>
+              </article>
+            </Reveal>
+          ))}
 
-              {/* Page 1, devant. */}
-              <div className="relative -rotate-[1.5deg] transition-transform duration-700 ease-out-quart group-hover:-translate-y-1 group-hover:rotate-0 motion-reduce:transition-none">
-                <Image
-                  src={PAGES.first}
-                  alt="Première page de la fiche sur la lettre m : la leçon et les mots illustrés."
-                  width={594}
-                  height={842}
-                  sizes="(min-width: 1024px) 22rem, (min-width: 640px) 21rem, 70vw"
-                  className="h-auto w-full rounded-[3px] border border-ink/10 shadow-[0_2px_3px_rgba(18,33,31,0.12),0_18px_30px_-18px_rgba(18,33,31,0.5),0_40px_60px_-40px_rgba(18,33,31,0.55)]"
+          <Reveal delay={0.15} className="h-full">
+            <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+              <header className="max-sm:text-center">
+                <p className="text-micro font-semibold uppercase text-ink-2">
+                  {FORMATION.label}
+                </p>
+                <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+                  {FORMATION.title}
+                </h3>
+              </header>
+              <div className="mt-4 flex min-h-[0] flex-1 items-center justify-center gap-1.5 rounded-[0.85rem] border border-line-soft bg-paper-2/60 p-3 sm:gap-2">
+                <Page
+                  src={FORMATION.pages[0].src}
+                  width={FORMATION.pages[0].width}
+                  height={FORMATION.pages[0].height}
+                  alt={FORMATION.pages[0].alt}
+                  className={FORMATION.pages[0].className}
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-y-0 start-0 w-[6px] rounded-s-[3px] bg-gradient-to-r from-ink/25 to-transparent"
-                />
+                <div className="flex shrink-0 flex-col items-center justify-center gap-1.5 sm:gap-2">
+                  <Page
+                    src={FORMATION.pages[1].src}
+                    width={FORMATION.pages[1].width}
+                    height={FORMATION.pages[1].height}
+                    alt={FORMATION.pages[1].alt}
+                    className={FORMATION.pages[1].className}
+                  />
+                  <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                    <Page
+                      src={FORMATION.pages[2].src}
+                      width={FORMATION.pages[2].width}
+                      height={FORMATION.pages[2].height}
+                      alt={FORMATION.pages[2].alt}
+                      className={FORMATION.pages[2].className}
+                    />
+                    <Page
+                      src={FORMATION.pages[3].src}
+                      width={FORMATION.pages[3].width}
+                      height={FORMATION.pages[3].height}
+                      alt={FORMATION.pages[3].alt}
+                      className={FORMATION.pages[3].className}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-          </Parallax>
-        </Reveal>
+            </article>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
