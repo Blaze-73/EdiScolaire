@@ -289,7 +289,7 @@ export default async function AdminDocumentsPage({
                 kind={kind}
                 slug={item.slug}
                 title={item.title}
-                meta={`${item.niveau} · ${documentPath(item)}`}
+                meta={`${item.niveau || "Sans niveau"} · ${documentPath(item)}`}
                 isOnline={online.has(documentPath(item))}
                 highlighted={doc === item.slug}
               />

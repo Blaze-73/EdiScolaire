@@ -50,7 +50,7 @@ export async function ResourceDetail({
   const isIncluded = typeof resource.price !== "number";
   const suggestions = await related(resource, 3);
 
-  const orderMessage = `Bonjour Ecolic, je souhaite commander « ${resource.title} » (${resource.niveau}).`;
+  const orderMessage = `Bonjour Ecolic, je souhaite commander « ${resource.title} »${resource.niveau ? ` (${resource.niveau})` : ""}.`;
 
   return (
     <main id="contenu">
@@ -111,9 +111,11 @@ export async function ResourceDetail({
               <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.1em] text-ink-2">
                 {cycleLabel}
               </span>
-              <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.1em] text-ink-2">
-                {resource.niveau}
-              </span>
+              {resource.niveau ? (
+                <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.1em] text-ink-2">
+                  {resource.niveau}
+                </span>
+              ) : null}
             </div>
 
             <h1 className="mt-6 text-h1 text-ink">{titleText(resource.title)}</h1>
@@ -128,7 +130,9 @@ export async function ResourceDetail({
               </div>
               <div>
                 <dt className="text-micro uppercase text-ink-3">Niveau</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">{resource.niveau}</dd>
+                <dd className="mt-1.5 text-[0.9rem] text-ink">
+                  {resource.niveau || "Tous niveaux"}
+                </dd>
               </div>
               <div>
                 <dt className="text-micro uppercase text-ink-3">Pages</dt>

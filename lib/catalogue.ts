@@ -136,7 +136,7 @@ export async function levelsFor(options: { kind?: ResourceKind; cycle?: Cycle } 
   );
 
   const extra = Array.from(present)
-    .filter((level) => !listed.includes(level))
+    .filter((level) => level && !listed.includes(level))
     .sort((a, b) => a.localeCompare(b, "fr"));
 
   return [...listed, ...extra];

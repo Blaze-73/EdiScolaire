@@ -113,7 +113,6 @@ export default async function EditDocumentPage({
             title: resource.title,
             kind: resource.kind,
             cycle: resource.cycle,
-            domaine: resource.domaine ?? "",
             niveau: resource.niveau,
             summary: resource.summary,
           }}

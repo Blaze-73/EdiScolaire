@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { cycles, domaines, kinds } from "@/content/taxonomy";
-import type { Cycle, Domaine, ResourceKind } from "@/content/types";
+import { cycles, kinds } from "@/content/taxonomy";
+import type { Cycle, ResourceKind } from "@/content/types";
 import { getResource } from "@/lib/catalogue";
 import { documentPath } from "@/lib/content-access";
 import { slugify } from "@/lib/documents";
@@ -21,7 +21,6 @@ const MAX_COVER_BYTES = 5 * 1024 * 1024;
 
 const KIND_IDS = Object.keys(kinds) as ResourceKind[];
 const CYCLE_IDS = cycles.map((cycle) => cycle.id) as Cycle[];
-const DOMAINE_IDS = Object.keys(domaines) as Domaine[];
 
 const back = (params: string) => `/admin/documents?${params}`;
 /** Arrête l'action et revient sur la liste avec le message d'erreur. */
@@ -33,7 +32,6 @@ type Values = {
   title: string;
   kind: ResourceKind;
   cycle: Cycle;
-  domaine: Domaine | null;
   niveau: string;
   summary: string;
 };
@@ -42,13 +40,15 @@ type Values = {
  * Les champs du formulaire, vérifiés un par un. Une valeur inconnue retombe sur
  * un défaut sûr : la page ne peut pas écrire n'importe quoi dans la table.
  */
-function readValues(formData: FormData): { ok: true; values: Values } | { ok: false; error: string } {
+function readValues(
+  formData: FormData,
+  previousNiveau?: string,
+): { ok: true; values: Values } | { ok: false; error: string } {
   const title = String(formData.get("title") ?? "").trim();
   if (title.length < 3) return { ok: false, error: "Donnez un titre d’au moins 3 caractères." };
 
   const kindRaw = String(formData.get("kind") ?? "");
   const cycleRaw = String(formData.get("cycle") ?? "");
-  const domaineRaw = String(formData.get("domaine") ?? "");
 
   if (!KIND_IDS.includes(kindRaw as ResourceKind)) {
     return { ok: false, error: "Choisissez un type de document." };
@@ -56,20 +56,21 @@ function readValues(formData: FormData): { ok: true; values: Values } | { ok: fa
   if (!CYCLE_IDS.includes(cycleRaw as Cycle)) {
     return { ok: false, error: "Choisissez un cycle." };
   }
-  if (domaineRaw && !DOMAINE_IDS.includes(domaineRaw as Domaine)) {
-    return { ok: false, error: "Ce domaine n’existe pas." };
-  }
 
+  // Le niveau est facultatif : un document peut n’en avoir aucun.
+  const cycle = cycleRaw as Cycle;
   const niveau = String(formData.get("niveau") ?? "").trim();
-  if (!niveau) return { ok: false, error: "Indiquez le niveau (Niveau 1, 1re année primaire…)." };
+  const allowed = cycles.find((item) => item.id === cycle)?.levels ?? [];
+  if (niveau && !allowed.includes(niveau) && niveau !== previousNiveau) {
+    return { ok: false, error: "Choisissez un niveau du cycle, ou laissez le niveau vide." };
+  }
 
   return {
     ok: true,
     values: {
       title,
       kind: kindRaw as ResourceKind,
-      cycle: cycleRaw as Cycle,
-      domaine: domaineRaw ? (domaineRaw as Domaine) : null,
+      cycle,
       niveau,
       summary: String(formData.get("summary") ?? "").trim(),
     },
@@ -216,7 +217,10 @@ export async function updateDocument(formData: FormData) {
   const slug = String(formData.get("slug") ?? "").trim();
   if (!slug) fail("Document inconnu.");
 
-  const parsed = readValues(formData);
+  const existing = await getResource(slug);
+  if (!existing) fail("Document inconnu.", slug);
+
+  const parsed = readValues(formData, existing.niveau);
   if (!parsed.ok) fail(parsed.error, slug);
   const { values } = parsed;
 

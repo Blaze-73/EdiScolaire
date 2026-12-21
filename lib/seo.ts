@@ -90,7 +90,7 @@ export function resourceJsonLd(resource: Resource) {
     description: resource.summary,
     url,
     learningResourceType: kinds[resource.kind].label,
-    educationalLevel: resource.niveau,
+    ...(resource.niveau ? { educationalLevel: resource.niveau } : {}),
     inLanguage: "fr",
     isAccessibleForFree: isPublic(resource),
     about: resource.domaine ? domaines[resource.domaine] : "Français",

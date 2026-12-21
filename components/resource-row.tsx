@@ -32,8 +32,12 @@ export function ResourceRow({
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.66rem] uppercase tracking-[0.1em] text-ink-3">
-          <span>{resource.niveau}</span>
-          <span aria-hidden="true">·</span>
+          {resource.niveau ? (
+            <>
+              <span>{resource.niveau}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          ) : null}
           <span>{cycleLabel}</span>
           {resource.domaine ? (
             <>

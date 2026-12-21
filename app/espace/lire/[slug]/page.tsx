@@ -85,9 +85,11 @@ export default async function LirePage({
           <div className="min-w-0 flex-1">
             <h1 className="text-h2 text-ink">{resource.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-ink-3">
-              <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5">
-                {resource.niveau}
-              </span>
+              {resource.niveau ? (
+                <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5">
+                  {resource.niveau}
+                </span>
+              ) : null}
               <span>{resource.pages} pages</span>
               <span aria-hidden="true">·</span>
               <span>PDF</span>

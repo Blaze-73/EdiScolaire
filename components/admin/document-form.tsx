@@ -4,8 +4,8 @@ import { useState, type ChangeEvent } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, Paperclip, Save } from "lucide-react";
 import { CoverPicker, usePdfCover } from "@/components/admin/pdf-cover";
-import { allLevels, cycles, domaines, kinds } from "@/content/taxonomy";
-import type { Cycle, Domaine, ResourceKind } from "@/content/types";
+import { cycles, kinds } from "@/content/taxonomy";
+import type { Cycle, ResourceKind } from "@/content/types";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,6 @@ export type DocumentFormValues = {
   title: string;
   kind: ResourceKind;
   cycle: Cycle;
-  domaine: Domaine | "";
   niveau: string;
   summary: string;
 };
@@ -57,6 +56,19 @@ export function DocumentForm({
 }) {
   const [file, setFile] = useState<File | null>(null);
   const cover = usePdfCover(file);
+  const [cycle, setCycle] = useState<Cycle>(values?.cycle ?? "primaire");
+  const [niveau, setNiveau] = useState(values?.niveau ?? "");
+  const cycleLevels = cycles.find((item) => item.id === cycle)?.levels ?? [];
+  // Garde l’ancien niveau d’un document existant, même s’il n’est plus dans la liste.
+  const niveauOptions =
+    niveau && !cycleLevels.includes(niveau) ? [niveau, ...cycleLevels] : cycleLevels;
+
+  function onCycleChange(event: ChangeEvent<HTMLSelectElement>) {
+    const next = event.currentTarget.value as Cycle;
+    setCycle(next);
+    const nextLevels = cycles.find((item) => item.id === next)?.levels ?? [];
+    if (niveau && !nextLevels.includes(niveau)) setNiveau("");
+  }
 
   function onChange(event: ChangeEvent<HTMLInputElement>) {
     setFile(event.currentTarget.files?.[0] ?? null);
@@ -110,7 +122,13 @@ export function DocumentForm({
           <label htmlFor="cycle" className={label}>
             Cycle
           </label>
-          <select id="cycle" name="cycle" defaultValue={values?.cycle ?? "primaire"} className={field}>
+          <select
+            id="cycle"
+            name="cycle"
+            value={cycle}
+            onChange={onCycleChange}
+            className={field}
+          >
             {cycles.map((cycle) => (
               <option key={cycle.id} value={cycle.id}>
                 {cycle.label}
@@ -120,38 +138,26 @@ export function DocumentForm({
         </div>
 
         <div>
-          <label htmlFor="domaine" className={label}>
-            Domaine
+          <label htmlFor="niveau" className={label}>
+            Niveau (facultatif)
           </label>
-          <select id="domaine" name="domaine" defaultValue={values?.domaine ?? ""} className={field}>
-            <option value="">Aucun (formation)</option>
-            {(Object.keys(domaines) as Domaine[]).map((domaine) => (
-              <option key={domaine} value={domaine}>
-                {domaines[domaine]}
+          <select
+            id="niveau"
+            name="niveau"
+            value={niveau}
+            onChange={(event) => setNiveau(event.currentTarget.value)}
+            className={field}
+          >
+            <option value="">Sans niveau (tous niveaux)</option>
+            {niveauOptions.map((level) => (
+              <option key={level} value={level}>
+                {level}
               </option>
             ))}
           </select>
-        </div>
-
-        <div>
-          <label htmlFor="niveau" className={label}>
-            Niveau
-          </label>
-          <input
-            id="niveau"
-            name="niveau"
-            type="text"
-            required
-            defaultValue={values?.niveau ?? ""}
-            placeholder="Niveau 1, 1re année primaire, Tronc commun…"
-            list="niveaux"
-            className={field}
-          />
-          <datalist id="niveaux">
-            {allLevels.map((level) => (
-              <option key={level} value={level} />
-            ))}
-          </datalist>
+          <p className="mt-1.5 text-[0.75rem] text-ink-3">
+            La liste suit le cycle choisi. Laissez vide pour un document sans niveau.
+          </p>
         </div>
 
         <div className="sm:col-span-2">

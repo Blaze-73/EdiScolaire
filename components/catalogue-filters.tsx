@@ -58,11 +58,8 @@ export function CatalogueFilters({
   niveau?: string;
   availableNiveaux?: string[];
 }) {
-  // Filtre de niveau : seulement pour le préscolaire, et seulement Niveau 1 et 2 pour l'instant.
-  const niveaux =
-    cycle === "prescolaire"
-      ? availableNiveaux.filter((item) => item === "Niveau 1" || item === "Niveau 2")
-      : [];
+  // Filtre de niveau : les niveaux du cycle choisi.
+  const niveaux = cycle ? availableNiveaux : [];
   const showNiveaux = niveaux.length > 0;
 
   return (

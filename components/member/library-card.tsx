@@ -35,7 +35,7 @@ export function LibraryCard({
           </Link>
         </h3>
         <p className="mt-1 text-[0.78rem] text-ink-3">
-          {resource.niveau} · {resource.pages} pages
+          {[resource.niveau, `${resource.pages} pages`].filter(Boolean).join(" · ")}
         </p>
       </div>
 
