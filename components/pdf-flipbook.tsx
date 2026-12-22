@@ -58,7 +58,22 @@ export function PdfFlipbook({
       try {
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf/pdf.worker.min.mjs";
-        const task = pdfjs.getDocument({ url: src });
+
+        // Un seul téléchargement du PDF. pdf.js demande sinon le fichier par
+        // tranches de 64 Ko : chaque requête repassait par le contrôle
+        // d'abonnement et le stockage, et l'ouverture d'un livret devenait
+        // très lente (ou échouait en cours de route).
+        const response = await fetch(src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const buffer = await response.arrayBuffer();
+        if (cancelled) return;
+
+        const head = new Uint8Array(buffer, 0, Math.min(4, buffer.byteLength));
+        if (head.length < 4 || String.fromCharCode(...head) !== "%PDF") {
+          throw new Error("Réponse inattendue");
+        }
+
+        const task = pdfjs.getDocument({ data: new Uint8Array(buffer) });
         taskRef.current = task;
         const doc = await task.promise;
         if (cancelled) return;
