@@ -2,47 +2,83 @@ import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 
 /**
- * Quatre exemples réels tirés de « APERCU SITE » : fiche enseignant(e),
- * fiche élève, document d’exploitation et formation.
+ * Exemples réels tirés de « APERCU SITE » : fiches de leçons (fiche
+ * enseignant + fiche élève), fiche 1re Bac (sujet et plan), document
+ * d’exploitation et formation.
  */
 const PAGE_SHADOW =
   "shadow-[0_2px_3px_rgba(18,33,31,0.12),0_14px_26px_-18px_rgba(18,33,31,0.55)]";
 
-const EXAMPLES = [
+type FilePreview = {
+  label: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+type Support = {
+  id: string;
+  label: string;
+  title: string;
+  files: readonly FilePreview[];
+};
+
+const SUPPORTS: readonly Support[] = [
   {
-    id: "fiche-enseignant",
-    label: "Fiche enseignant(e)",
-    title: "La lettre m : lecture du code · Niveau 2",
-    image: {
-      src: "/images/pages/apercu-fiche-enseignant.jpg",
-      width: 594,
-      height: 842,
-      alt: "Fiche enseignant sur la lettre m : objectif, mots illustrés et exercices de lecture de syllabes.",
-    },
+    id: "fiches-lettre-m",
+    label: "Fiches de leçons",
+    title: "La lettre m : lecture du code et syllabes · Niveau 2",
+    files: [
+      {
+        label: "Fiche enseignant",
+        src: "/images/pages/apercu-fiche-enseignant.jpg",
+        width: 594,
+        height: 842,
+        alt: "Fiche enseignant sur la lettre m : objectif, mots illustrés et exercices de lecture de syllabes.",
+      },
+      {
+        label: "Fiche élève",
+        src: "/images/pages/apercu-fiche-eleve.jpg",
+        width: 588,
+        height: 846,
+        alt: "Fiche élève sur la lettre m : exercices à compléter, de la reconnaissance des mots aux syllabes.",
+      },
+    ],
   },
   {
-    id: "fiche-eleve",
-    label: "Fiche élève",
-    title: "La lettre m : les syllabes · Niveau 2",
-    image: {
-      src: "/images/pages/apercu-fiche-eleve.jpg",
-      width: 588,
-      height: 846,
-      alt: "Fiche élève sur la lettre m : exercices à compléter, de la reconnaissance des mots aux syllabes.",
-    },
+    id: "fiche-sujet-plan",
+    label: "Fiche de leçons",
+    title: "Sujet et plan du développement · 1re Bac",
+    files: [
+      {
+        label: "Le sujet et la consigne",
+        src: "/images/pages/apercu-sujet-plan-1.jpg",
+        width: 827,
+        height: 1170,
+        alt: "Fiche 1re Bac sur le sujet et le plan du développement : type de sujet, consigne et séances 1 et 2.",
+      },
+      {
+        label: "Les plans du développement",
+        src: "/images/pages/apercu-sujet-plan-2.jpg",
+        width: 827,
+        height: 1170,
+        alt: "Fiche 1re Bac : les plans du développement, causes, conséquences, solutions, avantages et inconvénients.",
+      },
+    ],
   },
-  {
-    id: "document",
-    label: "Document d’exploitation",
-    title: "Les nombres de 1 à 9",
-    image: {
-      src: "/images/pages/apercu-document.jpg",
-      width: 793,
-      height: 673,
-      alt: "Document d’exploitation : neuf cartes illustrées et numérotées de 1 à 9.",
-    },
+];
+
+const DOCUMENT = {
+  label: "Document d’exploitation",
+  title: "Les nombres de 1 à 9",
+  image: {
+    src: "/images/pages/apercu-document.jpg",
+    width: 793,
+    height: 673,
+    alt: "Document d’exploitation : neuf cartes illustrées et numérotées de 1 à 9.",
   },
-] as const;
+};
 
 const FORMATION = {
   label: "Formation",
@@ -98,9 +134,48 @@ function Page({
       alt={alt}
       width={width}
       height={height}
-      sizes="(min-width: 640px) 32vw, 90vw"
+      sizes="(min-width: 640px) 20vw, 42vw"
       className={`w-auto rounded-[3px] border border-ink/10 bg-white ${PAGE_SHADOW} ${className}`}
     />
+  );
+}
+
+function SupportCard({
+  support,
+  delay,
+}: {
+  support: Support;
+  delay?: number;
+}) {
+  return (
+    <Reveal delay={delay} className="h-full">
+      <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+        <header className="max-sm:text-center">
+          <p className="text-micro font-semibold uppercase text-ink-2">
+            {support.label}
+          </p>
+          <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+            {support.title}
+          </h3>
+        </header>
+        <div className="mt-4 grid min-h-[0] flex-1 grid-cols-2 items-start gap-3 rounded-[0.85rem] border border-line-soft bg-paper-2/60 p-3">
+          {support.files.map((file) => (
+            <figure key={file.label} className="flex min-w-0 flex-col items-center">
+              <figcaption className="mb-2 flex min-h-[2rem] items-center justify-center text-center text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.06em] text-ink-2">
+                {file.label}
+              </figcaption>
+              <Page
+                src={file.src}
+                width={file.width}
+                height={file.height}
+                alt={file.alt}
+                className="h-[10.5rem] sm:h-[14rem]"
+              />
+            </figure>
+          ))}
+        </div>
+      </article>
+    </Reveal>
   );
 }
 
@@ -121,34 +196,36 @@ export function ApercuLivre() {
             id="apercu-titre"
             className="text-center font-display text-h2 text-ink"
           >
-            Feuilletez un support, page par page.
+            Nos supports, page par page.
           </h2>
         </Reveal>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-6">
-          {EXAMPLES.map((example, index) => (
-            <Reveal key={example.id} delay={index * 0.05} className="h-full">
-              <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
-                <header className="max-sm:text-center">
-                  <p className="text-micro font-semibold uppercase text-ink-2">
-                    {example.label}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
-                    {example.title}
-                  </h3>
-                </header>
-                <div className="mt-4 flex min-h-[0] flex-1 items-center justify-center rounded-[0.85rem] border border-line-soft bg-paper-2/60 p-3">
-                  <Page
-                    src={example.image.src}
-                    width={example.image.width}
-                    height={example.image.height}
-                    alt={example.image.alt}
-                    className="h-[12.5rem] sm:h-[15rem]"
-                  />
-                </div>
-              </article>
-            </Reveal>
+          {SUPPORTS.map((support, index) => (
+            <SupportCard key={support.id} support={support} delay={index * 0.05} />
           ))}
+
+          <Reveal delay={0.1} className="h-full">
+            <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+              <header className="max-sm:text-center">
+                <p className="text-micro font-semibold uppercase text-ink-2">
+                  {DOCUMENT.label}
+                </p>
+                <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+                  {DOCUMENT.title}
+                </h3>
+              </header>
+              <div className="mt-4 flex min-h-[0] flex-1 items-center justify-center rounded-[0.85rem] border border-line-soft bg-paper-2/60 p-3">
+                <Page
+                  src={DOCUMENT.image.src}
+                  width={DOCUMENT.image.width}
+                  height={DOCUMENT.image.height}
+                  alt={DOCUMENT.image.alt}
+                  className="h-[12.5rem] sm:h-[15rem]"
+                />
+              </div>
+            </article>
+          </Reveal>
 
           <Reveal delay={0.15} className="h-full">
             <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
