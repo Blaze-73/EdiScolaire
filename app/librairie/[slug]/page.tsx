@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
@@ -39,5 +41,23 @@ export default async function LivretPage({ params }: { params: Promise<{ slug: s
 
   if (!resource || resource.kind !== "livret") notFound();
 
-  return <ResourceDetail resource={resource} backHref="/librairie" backLabel="Librairie" />;
+  const previewPath = path.join(
+    process.cwd(),
+    "public",
+    "pdf",
+    "apercu",
+    `${resource.slug}.pdf`,
+  );
+  const previewSrc = existsSync(previewPath)
+    ? `/pdf/apercu/${resource.slug}.pdf`
+    : undefined;
+
+  return (
+    <ResourceDetail
+      resource={resource}
+      backHref="/librairie"
+      backLabel="Librairie"
+      previewSrc={previewSrc}
+    />
+  );
 }

@@ -43,7 +43,9 @@ export async function ResourceDetail({
   const gated = isGated(resource);
   const account = await getAccount();
   const canRead = Boolean(account?.active);
-  const showPreview = resource.kind === "fiche" && Boolean(previewSrc) && !canRead;
+  const isFiche = resource.kind === "fiche";
+  const showPreview = Boolean(previewSrc) && !canRead;
+  const previewPages = isFiche ? 1 : 4;
   const signinHref = `/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`;
   const subscribeHref = account ? "/espace" : signinHref;
   const isPurchasable = typeof resource.price === "number";
@@ -281,22 +283,25 @@ export async function ResourceDetail({
               id="apercu-fiche-titre"
               className="text-center font-display text-h3 text-ink"
             >
-              Aperçu de la fiche.
+              {isFiche ? "Aperçu de la fiche." : "Aperçu du livret."}
             </h2>
             <p className="mt-3 text-center text-[0.9rem] leading-relaxed text-ink-2">
-              La première page est ouverte à tous. La fiche complète ({resource.pages}{" "}
-              pages) s’ouvre dans l’espace enseignant.
+              {isFiche
+                ? `La première page est ouverte à tous. La fiche complète (${resource.pages} pages) s’ouvre dans l’espace enseignant.`
+                : `Les quatre premières pages sont ouvertes à tous. Le livret complet (${resource.pages} pages) s’ouvre dans l’espace enseignant.`}
             </p>
             <div className="mt-6">
               <PdfFlipbook
                 src={previewSrc}
                 title={resource.title}
-                previewPages={1}
+                previewPages={previewPages}
                 totalPages={resource.pages}
                 lockedNotice={
                   <div className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-6">
                     <p className="text-center font-display text-[1.2rem] leading-tight tracking-[-0.01em] text-ink">
-                      La fiche complète s’ouvre dans l’espace enseignant.
+                      {isFiche
+                        ? "La fiche complète s’ouvre dans l’espace enseignant."
+                        : "La suite du livret s’ouvre dans l’espace enseignant."}
                     </p>
                     <p className="mt-2 text-center text-[0.86rem] leading-relaxed text-ink-2">
                       Connectez-vous avec un accès actif pour lire les {resource.pages} pages et

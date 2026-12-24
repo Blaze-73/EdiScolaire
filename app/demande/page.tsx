@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Vous décrivez", text: "Cycle, domaine du français, niveau, difficulté observée, délai." },
+  { title: "Vous décrivez", text: "Votre nom, votre téléphone et le support dont vous avez besoin." },
   { title: "Nous confirmons", text: "Faisabilité, format, tarif et date de livraison." },
   { title: "Nous produisons", text: "Conception, relecture pédagogique, mise en page." },
   { title: "Vous recevez", text: "Un PDF net, paginé, avec ses corrigés quand la notion s’y prête." },
@@ -83,43 +83,8 @@ export default function DemandePage() {
                 channel={site.whatsapp2}
                 note="Décrivez précisément votre besoin : plus la demande est claire, plus le support sera juste."
                 fields={[
-                  {
-                    name: "cycle",
-                    label: "Cycle",
-                    type: "select",
-                    options: ["Préscolaire", "Primaire", "Collège", "Lycée"],
-                    required: true,
-                  },
-                  {
-                    name: "domaine",
-                    label: "Domaine du français",
-                    type: "select",
-                    options: [
-                      "Lecture & compréhension",
-                      "Expression écrite",
-                      "Étude de la langue",
-                      "Oral",
-                      "Littérature",
-                      "Autre",
-                    ],
-                    required: true,
-                  },
-                  { name: "niveau", label: "Niveau précis", required: true, placeholder: "Ex. CE2, 2e année collège, Tronc commun…" },
-                  {
-                    name: "type",
-                    label: "Type de support",
-                    type: "select",
-                    options: ["Livret de soutien", "Fiche de leçon", "Document d’exploitation", "Évaluation", "Autre"],
-                  },
-                  {
-                    name: "delai",
-                    label: "Délai souhaité",
-                    type: "select",
-                    options: ["Urgent (moins de 5 jours)", "Sous 10 jours", "Sous 3 semaines", "Pas de contrainte"],
-                  },
                   { name: "nom", label: "Votre nom", required: true },
                   { name: "telephone", label: "Téléphone", type: "tel", required: true, placeholder: "+212 …" },
-                  { name: "email", label: "E-mail", type: "email" },
                   {
                     name: "besoin",
                     label: "Votre besoin",

@@ -21,7 +21,7 @@ export function CycleStrip() {
             <li key={cycle.id} className="min-w-0">
               <Reveal delay={index * 0.08} y={22}>
                 <Link
-                  href={`/librairie?cycle=${cycle.id}`}
+                  href={`/fiches?cycle=${cycle.id}`}
                   style={
                     {
                       "--pill": color,

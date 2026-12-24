@@ -90,19 +90,19 @@ export const poles = [
     pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
-    id: "cours",
-    href: "/cours",
-    label: "Documents d’exploitation",
-    accent: "documents",
-    description: "Supports pour l’entraînement et les projets.",
-    pills: ["prescolaire", "primaire", "college", "lycee"],
-  },
-  {
     id: "fiches",
     href: "/fiches",
     label: "Fiches de leçons",
     accent: "fiches",
     description: "Fiches de leçons, posters et cartes.",
+    pills: ["prescolaire", "primaire", "college", "lycee"],
+  },
+  {
+    id: "cours",
+    href: "/cours",
+    label: "Documents d’exploitation",
+    accent: "documents",
+    description: "Supports pour l’entraînement et les projets.",
     pills: ["prescolaire", "primaire", "college", "lycee"],
   },
   {
