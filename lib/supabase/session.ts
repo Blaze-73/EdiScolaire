@@ -105,8 +105,18 @@ export const getAccount = cache(async (): Promise<Account | null> => {
  */
 export function safeNext(value: string | null | undefined, fallback = "/espace"): string {
   if (!value) return fallback;
-  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
-  return value;
+  // Un seul slash au début : « //hôte » et « /\hôte » sortiraient du site.
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+    return fallback;
+  }
+  try {
+    const url = new URL(value, "https://ecolic.local");
+    // Toute forme qui change d’origine (espaces, tabulations, encodages) est refusée.
+    if (url.origin !== "https://ecolic.local") return fallback;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return fallback;
+  }
 }
 
 export function planLabel(plan: string | undefined): string {

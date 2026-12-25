@@ -28,7 +28,7 @@ export default function FaqPage() {
               <FaqList />
             </Reveal>
           </div>
-          <aside className="md:col-span-4 md:col-start-9">
+          <div className="md:col-span-4 md:col-start-9">
             <Reveal delay={0.08}>
               <div className="sticky top-28 rounded-card border border-line bg-paper-2/60 p-6">
                 <p className="font-display text-[1.2rem] leading-tight tracking-[-0.02em] text-ink">
@@ -45,7 +45,7 @@ export default function FaqPage() {
                 </div>
               </div>
             </Reveal>
-          </aside>
+          </div>
         </div>
       </section>
     </main>

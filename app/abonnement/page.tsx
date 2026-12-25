@@ -56,6 +56,7 @@ export default function AbonnementPage() {
         lead="Pas de crédits, pas de compteur : l’accès complet à la bibliothèque, aux nouveautés et à l’accompagnement. Sans engagement."
       />
       <section className="shell py-14 md:py-20">
+        <h2 className="sr-only">Les offres d’abonnement</h2>
         <Reveal>
           <PlansSwitch />
         </Reveal>

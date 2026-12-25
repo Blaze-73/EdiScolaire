@@ -1,9 +1,12 @@
 export function JsonLd({ data }: { data: object | object[] }) {
-  return (
-    <script
-      type="application/ld+json"
-      // Données structurées générées côté serveur, jamais saisies par l’utilisateur.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  // Les titres viennent de la base : « < » est échappé pour qu’un texte
+  // contenant « </script> » ne puisse jamais fermer la balise.
+  const json = JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }

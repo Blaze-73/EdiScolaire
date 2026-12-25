@@ -106,13 +106,13 @@ export async function CataloguePage({
 
       <section className="shell py-10 md:py-14">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <p className="text-[0.8rem] text-ink-3">
+          <h2 className="text-[0.8rem] font-normal text-ink-3">
             {items.length} {label}
             {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
             {selectedNiveau ? ` · ${selectedNiveau}` : ""}
             {domaine ? ` · ${domaines[domaine]}` : ""}
             {query ? ` · « ${query} »` : ""}
-          </p>
+          </h2>
           {query ? (
             <a
               href={basePath}

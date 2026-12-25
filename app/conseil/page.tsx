@@ -108,24 +108,29 @@ export default function ConseilPage() {
           <div className="md:col-span-7 md:col-start-6">
             <ol className="space-y-6">
               {steps.map((step, index) => (
-                <Reveal key={step.title} delay={index * 0.06}>
-                  <li className="flex gap-5 border-b border-line pb-5 last:border-0 last:pb-0">
-                    <span
-                      aria-hidden="true"
-                      className="w-7 shrink-0 font-display text-[1.2rem] leading-none text-ochre tabular-nums"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <p className="font-display text-[1.05rem] tracking-[-0.01em] text-ink">
-                        {step.title}
-                      </p>
-                      <p className="mt-1 text-[0.86rem] leading-relaxed text-ink-2">
-                        {step.text}
-                      </p>
+                <li
+                  key={step.title}
+                  className="border-b border-line pb-5 last:border-0 last:pb-0"
+                >
+                  <Reveal delay={index * 0.06}>
+                    <div className="flex gap-5">
+                      <span
+                        aria-hidden="true"
+                        className="w-7 shrink-0 font-display text-[1.2rem] leading-none text-ochre tabular-nums"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p className="font-display text-[1.05rem] tracking-[-0.01em] text-ink">
+                          {step.title}
+                        </p>
+                        <p className="mt-1 text-[0.86rem] leading-relaxed text-ink-2">
+                          {step.text}
+                        </p>
+                      </div>
                     </div>
-                  </li>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
             </ol>
           </div>

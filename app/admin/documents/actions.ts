@@ -87,6 +87,17 @@ function readCover(formData: FormData): File | null {
   return file instanceof File && file.size > 0 ? file : null;
 }
 
+/** Contrôle le contenu du fichier, pas seulement son extension. */
+async function isPdf(file: File) {
+  const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  return String.fromCharCode(...head) === "%PDF-";
+}
+
+async function isJpeg(file: File) {
+  const head = new Uint8Array(await file.slice(0, 3).arrayBuffer());
+  return head.length === 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+}
+
 /** Nombre de pages du PDF, envoyé par le sélecteur de couverture. */
 function readPages(formData: FormData): number | null {
   const raw = formData.get("pages");
@@ -110,6 +121,9 @@ async function saveCover(
   if (!cover) return null;
   if (cover.size > MAX_COVER_BYTES) {
     return { error: "Image de couverture trop lourde : 5 Mo maximum." };
+  }
+  if (!(await isJpeg(cover))) {
+    return { error: "L’image de couverture doit être un fichier JPEG." };
   }
 
   const { error } = await supabase.storage
@@ -166,6 +180,12 @@ export async function createDocument(formData: FormData) {
     fail(`L’adresse « ${slug} » est déjà prise. Changez un mot du titre.`);
   }
 
+  const file = readFile(formData);
+  if (file) {
+    if (file.size > MAX_BYTES) fail("Fichier trop lourd : 25 Mo maximum.");
+    if (!(await isPdf(file))) fail("Le fichier choisi n’est pas un PDF valide.");
+  }
+
   const pages = readPages(formData);
   const { error } = await supabase
     .from("documents")
@@ -175,12 +195,7 @@ export async function createDocument(formData: FormData) {
     fail(`Création impossible : ${error.message}`);
   }
 
-  const file = readFile(formData);
   if (file) {
-    if (file.size > MAX_BYTES) {
-      revalidatePath("/admin/documents");
-      redirect(`/admin/documents?doc=${slug}&nouveau=1&erreur=${encodeURIComponent("Fichier trop lourd : 25 Mo maximum.")}`);
-    }
     const { error: uploadError } = await supabase.storage
       .from(BUCKET)
       .upload(documentPath({ kind: values.kind, slug }), file, {
@@ -245,6 +260,7 @@ export async function updateDocument(formData: FormData) {
   const file = readFile(formData);
   if (file) {
     if (file.size > MAX_BYTES) fail("Fichier trop lourd : 25 Mo maximum.", slug);
+    if (!(await isPdf(file))) fail("Le fichier choisi n’est pas un PDF valide.", slug);
     const { error: uploadError } = await supabase.storage
       .from(BUCKET)
       .upload(documentPath({ kind: values.kind, slug }), file, {
@@ -285,6 +301,7 @@ export async function uploadDocument(formData: FormData) {
   const file = readFile(formData);
   if (!file) fail("Choisissez un fichier PDF.", slug);
   if (file.size > MAX_BYTES) fail("Fichier trop lourd : 25 Mo maximum.", slug);
+  if (!(await isPdf(file))) fail("Le fichier choisi n’est pas un PDF valide.", slug);
 
   const supabase = await getServerSupabase();
   if (!supabase) fail("Espace membre non configuré.");

@@ -314,6 +314,7 @@ export function Equipe() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.5 }}
                 transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
+                role="img"
                 aria-label={`${CONSULTANT.experience} ans d’expérience`}
                 className="inline-flex items-center gap-2 rounded-full border border-saffron/50 bg-gradient-to-r from-saffron/30 via-saffron-3 to-clay/15 py-1 pe-3.5 ps-1.5 shadow-[0_0.8rem_1.4rem_-1.1rem_oklch(0.552_0.108_42/0.7)]"
               >

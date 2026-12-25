@@ -62,12 +62,12 @@ export default async function LibrairiePage({
 
       <section className="shell py-10 md:py-14">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="text-[0.8rem] text-ink-3">
+          <h2 className="text-[0.8rem] font-normal text-ink-3">
             {items.length} {plural(items.length, "livret")}
             {cycle ? ` · ${cycles.find((item) => item.id === cycle)?.label}` : ""}
             {niveau ? ` · ${niveau}` : ""}
             {domaine ? ` · ${domaines[domaine]}` : ""}
-          </p>
+          </h2>
           <Link
             href="/fiches"
             className="group inline-flex items-center gap-2 text-[0.82rem] font-medium text-ink underline decoration-ochre/70 underline-offset-4 hover:decoration-ochre"

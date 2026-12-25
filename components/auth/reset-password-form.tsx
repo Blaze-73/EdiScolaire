@@ -87,7 +87,7 @@ export function ResetPasswordForm({ signedIn }: { signedIn: boolean }) {
           Vous pouvez maintenant vous connecter avec ce mot de passe.
         </p>
         <Link
-          href="/connexion?suite=/admin"
+          href="/connexion?suite=/espace"
           className="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-[0.92rem] font-medium text-paper transition-colors hover:bg-sage"
         >
           Aller à la connexion

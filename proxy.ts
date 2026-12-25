@@ -5,8 +5,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/sup
 /**
  * Next 16 : `middleware.ts` a été renommé `proxy.ts`.
  *
- * Le matcher ne couvre que /espace et /auth : le reste du site ne paie jamais
- * le coût d'un contrôle de session et reste statique.
+ * Le matcher ne couvre que /espace, /admin et /auth : le reste du site ne paie
+ * jamais le coût d'un contrôle de session et reste statique.
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -36,7 +36,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && pathname.startsWith("/espace")) {
+  const isPrivate =
+    pathname.startsWith("/espace") || pathname.startsWith("/admin");
+
+  if (!user && isPrivate) {
     const url = request.nextUrl.clone();
     url.pathname = "/connexion";
     url.search = "";
@@ -52,5 +55,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/espace/:path*", "/auth/:path*"],
+  matcher: ["/espace/:path*", "/admin/:path*", "/auth/:path*"],
 };
