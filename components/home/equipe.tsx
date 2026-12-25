@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { ImageZoom } from "@/components/ui/image-zoom";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -219,13 +220,20 @@ function Cover({
       data-cover
       className="relative aspect-[197/256] w-[7.5rem] shrink-0 rounded-[4px] border border-ink/10 bg-paper-2 shadow-[0_1px_2px_rgba(18,33,31,0.16),0_16px_24px_-16px_rgba(18,33,31,0.65)] sm:w-[8.5rem] xl:w-[8.8rem]"
     >
-      <Image
+      <ImageZoom
         src={`/images/publications/${cover.src}.webp`}
-        alt={decorative ? "" : `Couverture : ${cover.caption}, ${collection}`}
-        fill
-        sizes="(min-width: 1280px) 8.8rem, (min-width: 640px) 8.5rem, 7.5rem"
-        className="rounded-[3px] object-cover"
-      />
+        alt={`Couverture : ${cover.caption}, ${collection}`}
+        decorative={decorative}
+        className="h-full w-full"
+      >
+        <Image
+          src={`/images/publications/${cover.src}.webp`}
+          alt={decorative ? "" : `Couverture : ${cover.caption}, ${collection}`}
+          fill
+          sizes="(min-width: 1280px) 8.8rem, (min-width: 640px) 8.5rem, 7.5rem"
+          className="rounded-[3px] object-cover"
+        />
+      </ImageZoom>
     </motion.li>
   );
 }

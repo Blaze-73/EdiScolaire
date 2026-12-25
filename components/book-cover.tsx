@@ -1,5 +1,6 @@
 import type { CoverTone, Resource } from "@/content/types";
 import { cycles, domaines, kinds } from "@/content/taxonomy";
+import { ImageZoom } from "@/components/ui/image-zoom";
 import { cn, titleText } from "@/lib/utils";
 
 const tones: Record<
@@ -53,6 +54,7 @@ export function BookCover({
   resource,
   size = "md",
   quiet = false,
+  zoomable = false,
   className,
 }: {
   resource: Pick<
@@ -62,6 +64,8 @@ export function BookCover({
   size?: keyof typeof sizes;
   /** Couverture d’arrière-plan : on masque le titre, qui serait coupé par la pile. */
   quiet?: boolean;
+  /** Ouvre l’image en grand au clic (page de détail). */
+  zoomable?: boolean;
   className?: string;
 }) {
   const tone = tones[resource.tone];
@@ -78,13 +82,29 @@ export function BookCover({
           className,
         )}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={resource.image}
-          alt={quiet ? "" : `Couverture de ${resource.title}`}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
+        {zoomable && !quiet ? (
+          <ImageZoom
+            src={resource.image}
+            alt={`Couverture de ${resource.title}`}
+            className="h-full w-full overflow-hidden"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={resource.image}
+              alt={`Couverture de ${resource.title}`}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </ImageZoom>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={resource.image}
+            alt={quiet ? "" : `Couverture de ${resource.title}`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 start-0 w-[7%] bg-gradient-to-r from-ink/25 to-transparent"

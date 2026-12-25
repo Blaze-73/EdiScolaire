@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { ImageZoom } from "@/components/ui/image-zoom";
 
 /**
  * Exemples réels tirés de « APERCU SITE » : fiches de leçons (fiche
@@ -129,14 +130,20 @@ function Page({
   className?: string;
 }) {
   return (
-    <Image
+    <ImageZoom
       src={src}
       alt={alt}
-      width={width}
-      height={height}
-      sizes="(min-width: 640px) 20vw, 42vw"
-      className={`w-auto rounded-[3px] border border-ink/10 bg-white ${PAGE_SHADOW} ${className}`}
-    />
+      className="max-w-full transition-transform duration-300 ease-out-quart hover:-translate-y-0.5 motion-reduce:transform-none"
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(min-width: 640px) 20vw, 42vw"
+        className={`block w-auto rounded-[3px] border border-ink/10 bg-white ${PAGE_SHADOW} ${className}`}
+      />
+    </ImageZoom>
   );
 }
 

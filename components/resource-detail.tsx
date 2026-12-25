@@ -95,7 +95,7 @@ export async function ResourceDetail({
           <div className="lg:col-span-5">
             <div className="mx-auto w-full max-w-[21rem] lg:sticky lg:top-28">
               <Reveal>
-                <BookCover resource={resource} size="lg" />
+                <BookCover resource={resource} size="lg" zoomable />
                 <p className="mt-4 text-center text-[0.72rem] text-ink-3">
                   PDF · {resource.pages} pages · prêt à imprimer
                 </p>
