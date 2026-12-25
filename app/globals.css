@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─────────────────────────────────────────────────────────────
    Ecolic · design tokens
    Paper, ink, saffron. A publishing house, not a dashboard.
@@ -15,7 +17,8 @@
   --color-paper-3: oklch(0.862 0.043 74);
   --color-ink: oklch(0.238 0.017 166);
   --color-ink-2: oklch(0.395 0.016 166);
-  --color-ink-3: oklch(0.53 0.012 160);
+  /* Petit texte (repères, légendes, aides) : lisible sur les trois papiers. */
+  --color-ink-3: oklch(0.46 0.013 162);
   --color-saffron: oklch(0.762 0.128 74);
   --color-saffron-2: oklch(0.658 0.142 64);
   --color-saffron-3: oklch(0.928 0.052 82);
@@ -27,10 +30,21 @@
   /* Ocre : accent lisible sur fond crème (petits textes, chiffres). */
   --color-ochre: oklch(0.52 0.105 62);
 
+  /* Tokens fixes : surfaces toujours sombres (accueil, pied de page) et texte
+     clair posé sur les aplats colorés. Ils ne changent pas en thème sombre. */
+  --color-night: oklch(0.217 0.017 166);
+  --color-cream: oklch(0.945 0.03 82);
+  /* Variantes claires des couleurs de pôle, pour le texte et les icônes sur fond sombre. */
+  --color-pole-fiches-bright: oklch(0.74 0.12 249);
+  --color-pole-documents-bright: oklch(0.74 0.13 152);
+  --color-pole-librairie-bright: oklch(0.72 0.13 303);
+  --color-pole-formation-bright: oklch(0.72 0.16 27);
+  --color-pole-conseil-bright: oklch(0.72 0.07 42);
+
   /* Couleurs des pôles, reprises telles quelles de la plaquette. */
   --color-pole-fiches: oklch(0.555 0.135 249);
   --color-pole-fiches-tint: oklch(0.918 0.034 249);
-  --color-pole-documents: oklch(0.58 0.132 152);
+  --color-pole-documents: oklch(0.535 0.13 152);
   --color-pole-documents-tint: oklch(0.925 0.038 148);
   --color-pole-librairie: oklch(0.455 0.132 303);
   --color-pole-librairie-tint: oklch(0.918 0.026 305);
@@ -41,8 +55,8 @@
 
   /* Pastilles de cycle. */
   --color-cycle-prescolaire: oklch(0.452 0.148 303);
-  --color-cycle-primaire: oklch(0.678 0.152 55);
-  --color-cycle-college: oklch(0.575 0.138 152);
+  --color-cycle-primaire: oklch(0.52 0.15 52);
+  --color-cycle-college: oklch(0.48 0.132 152);
   --color-cycle-lycee: oklch(0.512 0.176 27);
   --color-line: oklch(0.238 0.017 166 / 0.14);
   --color-line-soft: oklch(0.238 0.017 166 / 0.07);
@@ -86,14 +100,61 @@
     0 24px 44px -28px oklch(0.238 0.017 166 / 0.55);
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Thème sombre : mêmes rôles, valeurs inversées. Les composants qui
+   posent du texte ou des icônes sur un aplat coloré utilisent night /
+   cream ou les variantes « bright » pour garder le contraste.
+   ───────────────────────────────────────────────────────────── */
+html.dark {
+  color-scheme: dark;
+  --color-paper: oklch(0.2 0.016 166);
+  --color-paper-2: oklch(0.245 0.018 166);
+  --color-paper-3: oklch(0.3 0.02 166);
+  --color-ink: oklch(0.945 0.026 82);
+  --color-ink-2: oklch(0.83 0.024 82);
+  --color-ink-3: oklch(0.72 0.02 82);
+  --color-saffron: oklch(0.78 0.128 74);
+  --color-saffron-2: oklch(0.76 0.135 68);
+  --color-saffron-3: oklch(0.31 0.04 82);
+  --color-sage: oklch(0.7 0.075 168);
+  --color-sage-2: oklch(0.78 0.07 168);
+  --color-sage-3: oklch(0.3 0.03 165);
+  --color-clay: oklch(0.7 0.11 42);
+  --color-clay-3: oklch(0.31 0.04 45);
+  --color-ochre: oklch(0.78 0.115 70);
+  --color-pole-fiches-tint: oklch(0.285 0.035 249);
+  --color-pole-documents-tint: oklch(0.285 0.035 152);
+  --color-pole-librairie-tint: oklch(0.285 0.035 303);
+  --color-pole-formation-tint: oklch(0.285 0.035 27);
+  --color-pole-conseil-tint: oklch(0.285 0.02 42);
+  --color-line: oklch(0.945 0.026 82 / 0.16);
+  --color-line-soft: oklch(0.945 0.026 82 / 0.08);
+  --shadow-card:
+    0 1px 2px oklch(0 0 0 / 0.35),
+    0 10px 24px -18px oklch(0 0 0 / 0.8);
+  --shadow-lift:
+    0 2px 4px oklch(0 0 0 / 0.4),
+    0 24px 44px -28px oklch(0 0 0 / 0.9);
+}
+
+html.dark ::selection {
+  background-color: color-mix(in oklch, var(--color-saffron) 55%, transparent);
+  color: var(--color-night);
+}
+
+html.dark .grain::after {
+  mix-blend-mode: soft-light;
+  opacity: 0.07;
+}
+
 @layer base {
   * {
     border-color: var(--color-line);
   }
 
   html {
+    background-color: var(--color-paper);
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
   }
 
   body {
@@ -111,7 +172,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-saffron-2);
+    outline: 2px solid var(--color-clay);
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -143,10 +204,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {

@@ -51,9 +51,9 @@ export function ResourceRow({
           </span>
         </div>
 
-        <p className="mt-1.5 font-display text-[1.02rem] leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
+        <h3 className="mt-1.5 font-display text-[1.02rem] font-semibold leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
           {titleText(resource.title)}
-        </p>
+        </h3>
 
         <p className="mt-1 line-clamp-2 text-[0.85rem] leading-relaxed text-ink-2">
           {resource.summary}

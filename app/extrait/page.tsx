@@ -131,7 +131,7 @@ export default async function ExtraitPage({
             <>
               <a
                 href={`${fullPdfPath}?telecharger`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-transparent px-6 py-3.5 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink/30 hover:bg-paper-2"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/30 bg-paper/60 px-6 py-3.5 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink/55 hover:bg-paper-2"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Télécharger le PDF

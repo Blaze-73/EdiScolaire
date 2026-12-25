@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "solid" | "outline" | "saffron" | "sage" | "clay" | "ghost" | "light";
+type Variant = "solid" | "outline" | "saffron" | "sage" | "clay" | "ghost" | "light" | "cream";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -10,12 +10,14 @@ const base =
 
 const variants: Record<Variant, string> = {
   solid: "bg-ink text-paper hover:bg-sage",
-  outline: "border border-line bg-transparent text-ink hover:border-ink/30 hover:bg-paper-2",
-  saffron: "bg-saffron text-ink hover:bg-saffron-2",
+  outline:
+    "border border-ink/30 bg-paper/60 text-ink hover:border-ink/55 hover:bg-paper-2 dark:border-ink/40 dark:bg-paper-2/60 dark:hover:border-ink/65 dark:hover:bg-paper-3/70",
+  saffron: "bg-saffron text-night hover:bg-saffron-2",
   sage: "bg-sage text-paper hover:bg-sage-2",
   clay: "bg-clay text-paper hover:bg-clay/90",
   ghost: "text-ink-2 hover:bg-paper-2 hover:text-ink",
   light: "bg-paper text-ink hover:bg-paper-2",
+  cream: "bg-cream text-night hover:bg-saffron-3",
 };
 
 const sizes: Record<Size, string> = {

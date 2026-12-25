@@ -87,7 +87,7 @@ export function LeadForm({
             href={`mailto:${site.email}?subject=${encodeURIComponent(
               `Demande · ${intent}`,
             )}&body=${encodeURIComponent(message)}`}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 text-[0.9rem] text-ink hover:bg-paper-2"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/30 bg-paper/60 px-5 py-2.5 text-[0.9rem] text-ink hover:border-ink/55 hover:bg-paper-2 dark:border-ink/40 dark:bg-paper-2/60 dark:hover:border-ink/65 dark:hover:bg-paper-3/70"
           >
             Envoyer par e-mail
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function LeadForm({
           <div key={field.name} className={field.span === 2 ? "sm:col-span-2" : undefined}>
             <label
               htmlFor={`field-${field.name}`}
-              className="block text-[0.78rem] font-medium uppercase tracking-[0.08em] text-ink-3"
+              className="block text-[0.78rem] font-medium uppercase tracking-[0.08em] text-ink-2"
             >
               {field.label}
               {field.required ? (
@@ -132,7 +132,7 @@ export function LeadForm({
                 placeholder={field.placeholder}
                 defaultValue={defaults?.[field.name]}
                 rows={4}
-                className="mt-2 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3/70 focus:border-saffron-2 focus:bg-paper focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-ink/25 bg-paper-2/50 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3 focus:border-ochre focus:bg-paper focus:outline-none dark:border-ink/35 dark:bg-paper-2/70 dark:focus:bg-paper-2"
               />
             ) : field.type === "select" ? (
               <div className="relative mt-2">
@@ -141,7 +141,7 @@ export function LeadForm({
                   name={field.name}
                   required={field.required}
                   defaultValue={defaults?.[field.name] ?? ""}
-                  className="w-full appearance-none rounded-lg border border-line bg-paper-2/40 py-3 ps-3.5 pe-10 text-[0.92rem] text-ink focus:border-saffron-2 focus:bg-paper focus:outline-none"
+                  className="w-full appearance-none rounded-lg border border-ink/25 bg-paper-2/50 py-3 ps-3.5 pe-10 text-[0.92rem] text-ink focus:border-ochre focus:bg-paper focus:outline-none dark:border-ink/35 dark:bg-paper-2/70 dark:focus:bg-paper-2"
                 >
                   <option value="" disabled>
                     Choisir…
@@ -165,7 +165,7 @@ export function LeadForm({
                 required={field.required}
                 placeholder={field.placeholder}
                 defaultValue={defaults?.[field.name]}
-                className="mt-2 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3/70 focus:border-saffron-2 focus:bg-paper focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-ink/25 bg-paper-2/50 px-3.5 py-3 text-[0.92rem] text-ink placeholder:text-ink-3 focus:border-ochre focus:bg-paper focus:outline-none dark:border-ink/35 dark:bg-paper-2/70 dark:focus:bg-paper-2"
               />
             )}
           </div>
@@ -175,7 +175,7 @@ export function LeadForm({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-[0.92rem] font-medium text-paper transition-colors hover:bg-sage"
+          className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[0.92rem] font-medium text-paper transition-colors hover:bg-sage"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           {submitLabel}

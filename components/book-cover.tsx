@@ -22,10 +22,10 @@ const tones: Record<
   },
   saffron: {
     surface: "bg-saffron",
-    text: "text-ink",
-    rule: "border-ink/20",
-    fold: "bg-ink/12",
-    spine: "from-ink/18",
+    text: "text-night",
+    rule: "border-night/20",
+    fold: "bg-night/12",
+    spine: "from-night/18",
   },
   clay: {
     surface: "bg-clay",

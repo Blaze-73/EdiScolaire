@@ -48,7 +48,7 @@ export function Plans({
             )}
           >
             {plan.featured ? (
-              <span className="absolute -top-2.5 start-6 rounded-full bg-saffron px-3 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-ink max-sm:start-1/2 max-sm:-translate-x-1/2">
+              <span className="absolute -top-2.5 start-6 rounded-full bg-saffron px-3 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-night max-sm:start-1/2 max-sm:-translate-x-1/2">
                 Recommandé pour les écoles
               </span>
             ) : null}

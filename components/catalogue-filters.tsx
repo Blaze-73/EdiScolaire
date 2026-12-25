@@ -19,8 +19,8 @@ function Pill({
       className={cn(
         "shrink-0 rounded-full border px-3.5 py-1.5 text-[0.8rem] transition-colors duration-200",
         active
-          ? "border-saffron-2 bg-saffron text-ink shadow-[0_1px_0_rgba(18,33,31,0.12)]"
-          : "border-line bg-transparent text-ink-2 hover:border-ink/25 hover:bg-paper-2/60 hover:text-ink",
+          ? "border-saffron-2 bg-saffron text-night shadow-[0_1px_0_rgba(18,33,31,0.12)]"
+          : "border-ink/25 bg-paper/60 text-ink-2 hover:border-ink/50 hover:bg-paper-2 hover:text-ink dark:border-ink/35 dark:bg-paper-2/60 dark:hover:border-ink/60 dark:hover:bg-paper-3/70",
       )}
     >
       {children}
@@ -38,7 +38,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       }}
     >
       <div className="flex items-center gap-2">
-        <span className="me-1 sr-only text-micro uppercase text-ink-3 sm:not-sr-only">
+        <span className="me-1 sr-only text-micro uppercase text-ink-2 sm:not-sr-only">
           {label}
         </span>
         {children}

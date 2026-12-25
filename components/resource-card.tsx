@@ -29,7 +29,7 @@ export function ResourceCard({
         <div className="relative transition-transform duration-500 ease-out-quart group-hover:-translate-y-1.5">
           <BookCover resource={resource} size={size} />
           {free ? (
-            <span className="absolute -top-2.5 -end-2 rounded-full bg-saffron px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm">
+            <span className="absolute -top-2.5 -end-2 rounded-full bg-saffron px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-night shadow-sm">
               Aperçu
             </span>
           ) : null}
@@ -41,7 +41,7 @@ export function ResourceCard({
           <span className="min-w-0">{cycle}</span>
         </div>
 
-        <h3 className="mt-2 font-display text-[1.06rem] leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
+        <h3 className="mt-2 font-display text-[1.06rem] font-semibold leading-snug tracking-[-0.02em] text-ink decoration-saffron-2/60 underline-offset-4 group-hover:underline">
           {titleText(resource.title)}
         </h3>
 

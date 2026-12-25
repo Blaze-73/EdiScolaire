@@ -64,7 +64,7 @@ export default function DemandePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-block text-[0.85rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                  className="mt-4 inline-block text-[0.85rem] font-medium text-ink underline decoration-ochre/70 underline-offset-4 hover:decoration-ochre"
                 >
                   Ou écrire directement sur WhatsApp
                 </a>

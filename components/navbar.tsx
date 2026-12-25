@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { navigation, site, whatsappLink } from "@/lib/site";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -136,6 +137,10 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <div className="hidden items-center md:flex">
+              <ThemeToggle />
+            </div>
+
             <Link
               href={accountHref}
               className="hidden items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[0.875rem] text-ink-2 transition-colors duration-200 hover:bg-paper-2 hover:text-ink md:inline-flex"
@@ -160,7 +165,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/60 text-ink transition-colors hover:bg-paper-2 xl:hidden"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/25 bg-paper/80 text-ink transition-colors hover:border-ink/50 hover:bg-paper-2 dark:border-ink/35 dark:bg-paper-2/70 dark:hover:border-ink/55 xl:hidden"
             >
               {open ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -227,6 +232,10 @@ export function Navbar() {
                 </motion.li>
               ))}
             </motion.ul>
+
+            <div className="mt-6 md:hidden">
+              <ThemeToggle withLabel />
+            </div>
 
             <div className="mt-8 space-y-3">
               <Link

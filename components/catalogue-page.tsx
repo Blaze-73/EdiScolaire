@@ -84,7 +84,7 @@ export async function CataloguePage({
           <label htmlFor="catalogue-recherche" className="sr-only">
             Rechercher dans le catalogue
           </label>
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 transition-colors focus-within:border-saffron-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-ink/25 bg-paper px-3.5 py-2 transition-colors focus-within:border-ochre dark:border-ink/35">
             <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
             <input
               id="catalogue-recherche"

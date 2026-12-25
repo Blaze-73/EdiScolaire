@@ -6,8 +6,6 @@ import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
 import { resourceImageUrl } from "@/lib/seo";
 
-export const revalidate = 300;
-
 export async function generateStaticParams() {
   const items = await byKind("fiche");
   return items.map((resource) => ({ slug: resource.slug }));

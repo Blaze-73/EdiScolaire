@@ -47,7 +47,7 @@ export function Logo({
       className={cn(
         "group inline-flex items-center gap-2.5 transition-opacity hover:opacity-85",
         large && "gap-2.5 sm:gap-3",
-        inverted ? "text-paper" : "text-ink",
+        inverted ? "text-cream" : "text-ink",
         className,
       )}
     >
@@ -66,12 +66,18 @@ export function Logo({
               ? "text-[2.25rem] sm:text-[2.1rem] md:text-[2.25rem]"
               : "text-[1.45rem]",
             inverted
-              ? "text-paper"
-              : "bg-gradient-to-r from-saffron-2 via-clay to-pole-librairie bg-clip-text text-transparent",
+              ? "text-cream"
+              : "bg-gradient-to-r from-saffron-2 via-clay to-pole-librairie bg-clip-text text-transparent dark:to-pole-librairie-bright",
           )}
         >
           Ecolic
-          <span className={inverted ? "text-saffron" : "text-pole-fiches"}>.</span>
+          <span
+            className={
+              inverted ? "text-saffron" : "text-pole-fiches dark:text-pole-fiches-bright"
+            }
+          >
+            .
+          </span>
         </span>
       ) : null}
     </Link>

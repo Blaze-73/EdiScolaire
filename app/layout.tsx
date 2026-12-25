@@ -69,14 +69,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1e5d0",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1e5d0" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a231f" },
+  ],
+  colorScheme: "light dark",
 };
+
+// Applique le thème enregistré (ou celui du système) avant le premier rendu,
+// pour éviter un flash de page claire en thème sombre.
+const themeScript = `(function(){try{var t=localStorage.getItem("ecolic-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${instrument.variable}`}>
+    <html
+      lang="fr"
+      suppressHydrationWarning
+      className={`${fraunces.variable} ${instrument.variable}`}
+    >
       <body className="grain min-h-dvh antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:text-paper"

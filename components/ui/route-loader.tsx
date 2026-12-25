@@ -63,6 +63,9 @@ function RouteLoaderInner() {
 
       // Affiche le voile tout de suite, avant que la navigation ne démarre.
       flushSync(() => setPending(true));
+      // La page suivante s’ouvre en haut : on remonte sous le voile pour que
+      // l’écran d’attente ne s’affiche jamais au bas de la page précédente.
+      window.scrollTo(0, 0);
       if (timer.current) window.clearTimeout(timer.current);
       // Filet de sécurité : le voile ne reste jamais bloqué.
       timer.current = window.setTimeout(() => setPending(false), 12000);

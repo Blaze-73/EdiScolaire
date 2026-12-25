@@ -70,7 +70,7 @@ export default async function LibrairiePage({
           </p>
           <Link
             href="/fiches"
-            className="group inline-flex items-center gap-2 text-[0.82rem] font-medium text-ink"
+            className="group inline-flex items-center gap-2 text-[0.82rem] font-medium text-ink underline decoration-ochre/70 underline-offset-4 hover:decoration-ochre"
           >
             Essayer une fiche gratuite
             <ArrowRight

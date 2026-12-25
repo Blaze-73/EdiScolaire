@@ -209,7 +209,7 @@ export async function ResourceDetail({
                   {isPurchasable && !canRead ? (
                     <Link
                       href={whatsappLink(orderMessage)}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-ochre/70 underline-offset-4 hover:decoration-ochre"
                     >
                       Commander ce livret à l’unité
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -260,7 +260,7 @@ export async function ResourceDetail({
                   {!canRead ? (
                     <Link
                       href={`/contact?ressource=${resource.slug}`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-saffron-2/60 underline-offset-4 hover:decoration-saffron-2"
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-ink underline decoration-ochre/70 underline-offset-4 hover:decoration-ochre"
                     >
                       Poser une question
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -42,7 +42,7 @@ export function OfflineNotice() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-[0.8rem] font-medium text-ink transition-colors hover:bg-paper-2"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/30 bg-paper/60 px-3.5 py-1.5 text-[0.8rem] font-medium text-ink transition-colors hover:border-ink/55 hover:bg-paper-2 dark:border-ink/40 dark:bg-paper-2/60 dark:hover:border-ink/65 dark:hover:bg-paper-3/70"
         >
           <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
           Réessayer

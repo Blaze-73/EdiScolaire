@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const label = "block text-[0.75rem] font-medium uppercase tracking-[0.08em] text-ink-3";
 const field =
-  "mt-1.5 w-full rounded-lg border border-line bg-paper-2/40 px-3.5 py-2.5 text-[0.9rem] text-ink transition-colors focus:border-saffron-2 focus:bg-paper focus:outline-none";
+  "mt-1.5 w-full rounded-lg border border-ink/25 bg-paper-2/50 px-3.5 py-2.5 text-[0.9rem] text-ink transition-colors focus:border-saffron-2 focus:bg-paper focus:outline-none dark:border-ink/35 dark:bg-paper-2/70 dark:focus:bg-paper-2";
 
 export type DocumentFormValues = {
   title: string;
