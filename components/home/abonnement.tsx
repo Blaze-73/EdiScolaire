@@ -201,18 +201,18 @@ function Plaquette() {
                     <axe.icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.9} />
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.05rem] leading-[1.2] tracking-[-0.015em] text-ink">
+                    <h3 className="font-display text-[1.22rem] leading-[1.2] tracking-[-0.015em] text-ink sm:text-[1.12rem]">
                       {axe.title}
                     </h3>
-                    <p className="mt-1 text-[0.78rem] leading-snug text-ink-2">{axe.purpose}</p>
+                    <p className="mt-1.5 text-[0.92rem] leading-snug text-ink-2 sm:text-[0.84rem]">{axe.purpose}</p>
                   </div>
                 </div>
 
                 <div className={cn("mt-3 rounded-[0.6rem] px-3 py-2 ring-1", axe.chip)}>
-                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.13em]">
+                  <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] sm:text-[0.7rem]">
                     {axe.support}
                   </p>
-                  <p className="mt-1 text-[0.76rem] leading-[1.45] text-ink-2">{axe.detail}</p>
+                  <p className="mt-1 text-[0.92rem] leading-[1.5] text-ink-2 sm:text-[0.82rem]">{axe.detail}</p>
                 </div>
               </div>
             </motion.li>
@@ -246,7 +246,7 @@ export function Abonnement() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-[52rem] text-center font-display text-h2 text-balance text-ink"
+          className="mx-auto max-w-[52rem] text-center font-display text-[1.9rem] leading-[1.14] text-balance text-ink sm:text-h2"
         >
           {INTRO}
         </motion.h2>
