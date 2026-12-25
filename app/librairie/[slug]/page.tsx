@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!resource || resource.kind !== "livret") return {};
 
   return {
-    title: `${resource.title} · Livret`,
+    title: resource.title,
     description: resource.summary,
     alternates: { canonical: `/librairie/${resource.slug}` },
     openGraph: {

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/faq-list";
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { faq } from "@/content/faq";
+import { faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Questions fréquentes",
+  title: "Questions fréquentes : abonnement et ressources",
   description:
     "Abonnement, téléchargements, programmes, commandes sur mesure, paiement et résiliation : les réponses aux questions des enseignants et des écoles.",
   alternates: { canonical: "/faq" },
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <main id="contenu">
+      <JsonLd data={faqJsonLd(faq)} />
       <PageHeader
         eyebrow="FAQ"
         title="Les réponses, sans détour."

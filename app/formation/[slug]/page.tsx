@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!resource || resource.kind !== "formation") return {};
 
   return {
-    title: `${resource.title} · Formation`,
+    title: resource.title,
     description: resource.summary,
     alternates: { canonical: `/formation/${resource.slug}` },
     openGraph: {

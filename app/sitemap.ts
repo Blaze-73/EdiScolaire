@@ -25,12 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/confidentialite", priority: 0.3, frequency: "monthly" },
   ];
 
-  const now = new Date();
-
+  // Les pages fixes n’ont pas de date de modification fiable : on l’omet
+  // plutôt que d’annoncer « maintenant » à chaque déploiement.
   return [
     ...routes.map((route) => ({
       url: `${site.url}${route.path}`,
-      lastModified: now,
       changeFrequency: route.frequency,
       priority: route.priority,
     })),

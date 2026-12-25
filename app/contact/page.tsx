@@ -9,7 +9,7 @@ import { contacts, site, whatsappLink } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact : téléphone, WhatsApp et formulaire",
   description:
     "Joignez Ecolic par téléphone ou WhatsApp : abonnement, commande sur mesure, accompagnement d’école.",
   alternates: { canonical: "/contact" },

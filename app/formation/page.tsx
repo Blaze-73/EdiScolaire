@@ -8,7 +8,7 @@ import type { Cycle, Domaine } from "@/content/types";
 import { uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Formation : actualiser et enrichir vos pratiques",
+  title: "Formation enseignants : enrichir ses pratiques",
   description:
     "Des parcours à lire seul ou à animer en équipe : actualiser ses connaissances et affiner ses gestes professionnels, du préscolaire au collège.",
   alternates: { canonical: "/formation" },

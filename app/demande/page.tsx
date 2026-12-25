@@ -6,7 +6,7 @@ import { Eyebrow } from "@/components/ui/section";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Commande sur mesure",
+  title: "Commande sur mesure de livrets et de fiches",
   description:
     "Un livret, une fiche ou un document d’exploitation adapté à votre classe : décrivez votre besoin, nous concevons le support et vous le recevez en PDF.",
   alternates: { canonical: "/demande" },

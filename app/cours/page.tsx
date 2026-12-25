@@ -7,7 +7,7 @@ import type { Cycle, Domaine } from "@/content/types";
 import { uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Documents d’exploitation : supports pour la classe",
+  title: "Documents d’exploitation pour la classe",
   description:
     "Entraînement, projets, ateliers : des documents prêts à photocopier pour faire travailler le français autrement, en classe ou en autonomie.",
   alternates: { canonical: "/cours" },

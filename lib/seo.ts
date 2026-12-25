@@ -8,6 +8,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    "@id": `${site.url}/#organization`,
     name: site.name,
     url: site.url,
     logo: `${site.url}/icon.svg`,
@@ -40,11 +41,28 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${site.url}/#website`,
     name: site.name,
     url: site.url,
     inLanguage: "fr",
     description: site.description,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
+  };
+}
+
+/**
+ * Questions fréquentes : reprend mot pour mot les questions et les réponses
+ * affichées sur la page. Google exige que le balisage corresponde au texte visible.
+ */
+export function faqJsonLd(items: readonly { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 
@@ -72,6 +90,7 @@ export function resourceJsonLd(resource: Resource) {
       brand: { "@type": "Brand", name: site.name },
       category,
       url,
+      audience: { "@type": "EducationalAudience", educationalRole: ["teacher", "parent"] },
       offers: {
         "@type": "Offer",
         price: resource.price,
@@ -91,6 +110,13 @@ export function resourceJsonLd(resource: Resource) {
     url,
     learningResourceType: kinds[resource.kind].label,
     ...(resource.niveau ? { educationalLevel: resource.niveau } : {}),
+    educationalAlignment: {
+      "@type": "AlignmentObject",
+      alignmentType: "educationalSubject",
+      targetName: category,
+    },
+    datePublished: resource.publishedAt,
+    audience: { "@type": "EducationalAudience", educationalRole: ["teacher", "parent"] },
     inLanguage: "fr",
     isAccessibleForFree: isPublic(resource),
     about: resource.domaine ? domaines[resource.domaine] : "Français",

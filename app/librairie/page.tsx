@@ -12,7 +12,7 @@ import { byKind, filterResources, levelsFor, uniqueDomaines } from "@/lib/catalo
 import { plural } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Librairie : livrets de soutien scolaire en français",
+  title: "Livrets de soutien scolaire en français",
   description:
     "Des livrets de soutien en français, du préscolaire au collège : une notion par livret, une progression claire, des exercices et leurs corrigés, en PDF.",
   alternates: { canonical: "/librairie" },

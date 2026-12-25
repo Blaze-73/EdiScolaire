@@ -23,7 +23,7 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.tagline}`,
+    default: `${site.name} · Ressources pédagogiques en français`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

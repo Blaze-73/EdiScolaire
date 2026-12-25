@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "À propos d’Ecolic, maison d’édition pédagogique",
   description:
     "Qui sommes-nous : une structure éditoriale qui écrit pour les enseignants de français et les établissements marocains, du préscolaire au lycée.",
   alternates: { canonical: "/a-propos" },

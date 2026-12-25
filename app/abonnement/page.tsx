@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Abonnement & tarifs",
+  title: "Abonnement enseignant et école : tarifs",
   description:
     "350\u00A0DH par an pour un enseignant ou un parent, 600\u00A0DH par an pour une école : tous les livrets, fiches et documents d’exploitation.",
   alternates: { canonical: "/abonnement" },

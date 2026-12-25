@@ -7,7 +7,7 @@ import { Eyebrow, SectionHeading } from "@/components/ui/section";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Conseil & accompagnement",
+  title: "Conseil pédagogique pour enseignants et écoles",
   description:
     "Faire relire une progression, préparer une inspection, repenser une séance : un consultant pédagogique regarde votre travail avec vous, à distance ou dans votre établissement.",
   alternates: { canonical: "/conseil" },

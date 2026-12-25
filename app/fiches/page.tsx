@@ -7,7 +7,7 @@ import type { Cycle, Domaine } from "@/content/types";
 import { uniqueDomaines } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Fiches : fiches de leçons, posters et cartes",
+  title: "Fiches de leçons en français : posters et cartes",
   description:
     "Fiches de leçons en français : découvrez la première page de chaque fiche en aperçu, puis retrouvez la fiche complète dans l’espace enseignant.",
   alternates: { canonical: "/fiches" },
