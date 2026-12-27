@@ -378,13 +378,74 @@ html.dark .grain::after {
     text-decoration-color: var(--color-saffron-2);
   }
 
-  /* Carte de pôle : élévation et halo teintés de la couleur du pôle. */
+  /* Carte de pôle : fond teinté, élévation et halo dans la couleur du pôle. */
   .pole-card {
+    border-color: color-mix(in oklch, var(--pole) 26%, transparent);
+    background-image: linear-gradient(
+      165deg,
+      color-mix(in oklch, var(--pole) 16%, var(--color-paper)) 0%,
+      var(--color-paper) 52%
+    );
     transition:
       transform 480ms var(--ease-out-quart),
       box-shadow 480ms var(--ease-out-quart),
       border-color 360ms var(--ease-out-quart),
       background-color 360ms var(--ease-out-quart);
+  }
+
+  /* Carte teintée : --accent colore le fond, le bord et l'ombre au survol. */
+  .tint-card {
+    border-color: color-mix(in oklch, var(--accent) 28%, transparent);
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in oklch, var(--accent) 15%, var(--color-paper)) 0%,
+      var(--color-paper) 54%
+    );
+    transition:
+      transform 420ms var(--ease-out-quart),
+      box-shadow 420ms var(--ease-out-quart),
+      border-color 360ms var(--ease-out-quart);
+  }
+
+  .tint-card:hover,
+  .tint-card:focus-within {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklch, var(--accent) 50%, transparent);
+    box-shadow:
+      0 1.3rem 2.2rem -1.5rem color-mix(in oklch, var(--accent) 62%, transparent),
+      0 1px 0 0 color-mix(in oklch, var(--accent) 24%, transparent);
+  }
+
+  /* Reflet clair qui balaie la carte au survol. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: -60% auto -60% -45%;
+    width: 40%;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklch, var(--color-cream) 42%, transparent),
+      transparent
+    );
+    opacity: 0;
+    transform: skewX(-16deg) translateX(-140%);
+    transition:
+      transform 900ms var(--ease-out-quart),
+      opacity 300ms ease;
+  }
+
+  .sheen:hover::after,
+  .sheen:focus-visible::after,
+  .group:hover .sheen::after {
+    opacity: 1;
+    transform: skewX(-16deg) translateX(420%);
   }
 
   .pole-card:hover,

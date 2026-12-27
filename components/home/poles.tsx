@@ -97,18 +97,23 @@ export function Poles() {
           />
         </Reveal>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
           {poles.map((pole, index) => {
             const accent = accents[pole.accent];
             const Icon = accent.icon;
 
             return (
-              <Reveal key={pole.id} delay={index * 0.06} className="h-full">
-                <Link
-                  href={pole.href}
-                  style={{ "--pole": accent.halo } as CSSProperties}
-                  className="pole-card group relative flex h-full flex-col overflow-hidden rounded-[1rem] border border-ink/10 bg-paper/55 p-4 sm:px-4 sm:py-5"
-                >
+              <li
+                key={pole.id}
+                className="min-w-0 max-sm:sticky"
+                style={{ top: `calc(4.6rem + ${index} * 0.55rem)`, zIndex: index + 1 }}
+              >
+                <Reveal delay={index * 0.06} className="h-full">
+                  <Link
+                    href={pole.href}
+                    style={{ "--pole": accent.halo } as CSSProperties}
+                    className="pole-card sheen group relative flex h-full flex-col overflow-hidden rounded-[1rem] border bg-paper p-4 max-sm:shadow-[0_0.9rem_1.6rem_-1.1rem_rgba(18,33,31,0.45)] sm:px-4 sm:py-5"
+                  >
                   <div className="relative z-10 flex items-center gap-2.5">
                     <span
                       className={cn(
@@ -174,11 +179,12 @@ export function Poles() {
                       accent.bar,
                     )}
                   />
-                </Link>
-              </Reveal>
+                  </Link>
+                </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -40,11 +41,16 @@ export function Plans({
         return (
           <div
             key={plan.id}
-            className={cn(
-              "relative flex flex-col rounded-card p-6 max-sm:text-center md:p-8",
+            style={
               plan.featured
-                ? "bg-ink text-paper"
-                : "border border-line bg-paper/60 text-ink",
+                ? undefined
+                : ({ "--accent": "var(--color-saffron-2)" } as CSSProperties)
+            }
+            className={cn(
+              "sheen relative flex flex-col rounded-card p-6 transition-[transform,box-shadow] duration-500 ease-out-quart hover:-translate-y-1.5 max-sm:text-center md:p-8",
+              plan.featured
+                ? "bg-ink text-paper hover:shadow-[0_1.8rem_3rem_-1.8rem_oklch(0.552_0.108_42/0.65)]"
+                : "tint-card border bg-paper text-ink",
             )}
           >
             {plan.featured ? (

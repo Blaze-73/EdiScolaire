@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
@@ -9,16 +10,19 @@ const steps = [
     n: "01",
     title: "Vous décrivez le besoin",
     text: "Cycle, domaine, niveau et délai.",
+    accent: "var(--color-saffron-2)",
   },
   {
     n: "02",
     title: "Nous confirmons le cadre",
     text: "Format, tarif et date de livraison.",
+    accent: "var(--color-pole-documents)",
   },
   {
     n: "03",
     title: "Vous recevez le support",
     text: "Un PDF prêt à imprimer, avec les corrigés.",
+    accent: "var(--color-pole-fiches)",
   },
 ];
 
@@ -41,24 +45,29 @@ export function SurMesure() {
           />
         </Reveal>
 
-        <ol className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-8">
+        <ol className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
           {steps.map((step, index) => (
-            <li key={step.n}>
-              <Reveal
-                delay={index * 0.06}
-                className="flex gap-5 max-sm:flex-col max-sm:items-center max-sm:gap-3 max-sm:text-center md:flex-col md:gap-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-7 shrink-0 font-display text-[1.2rem] leading-none text-ochre tabular-nums"
+            <li key={step.n} className="h-full">
+              <Reveal delay={index * 0.06} className="h-full">
+                <div
+                  style={{ "--accent": step.accent } as CSSProperties}
+                  className="tint-card sheen flex h-full flex-col gap-3 rounded-card border bg-paper p-5 max-sm:items-center max-sm:text-center md:p-6"
                 >
-                  {step.n}
-                </span>
-                <div className="space-y-3">
-                  <p className="font-display text-[1.05rem] tracking-[-0.01em] text-ink">
-                    {step.title}
-                  </p>
-                  <p className="text-[0.9rem] leading-relaxed text-ink-2">{step.text}</p>
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-[1.6rem] leading-none tabular-nums"
+                    style={{
+                      color: "color-mix(in oklch, var(--accent) 76%, var(--color-ink))",
+                    }}
+                  >
+                    {step.n}
+                  </span>
+                  <div className="space-y-2">
+                    <p className="font-display text-[1.1rem] tracking-[-0.01em] text-ink">
+                      {step.title}
+                    </p>
+                    <p className="text-[0.9rem] leading-relaxed text-ink-2">{step.text}</p>
+                  </div>
                 </div>
               </Reveal>
             </li>

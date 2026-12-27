@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 import { ImageZoom } from "@/components/ui/image-zoom";
@@ -22,6 +23,7 @@ type Support = {
   id: string;
   label: string;
   title: string;
+  accent: string;
   files: readonly FilePreview[];
 };
 
@@ -30,6 +32,7 @@ const SUPPORTS: readonly Support[] = [
     id: "fiches-lettre-m",
     label: "Fiches de leçons",
     title: "La lettre m : lecture du code et syllabes · Niveau 2",
+    accent: "var(--color-pole-fiches)",
     files: [
       {
         label: "Fiche enseignant",
@@ -51,6 +54,7 @@ const SUPPORTS: readonly Support[] = [
     id: "fiche-sujet-plan",
     label: "Fiche de leçons",
     title: "Sujet et plan du développement · 1re Bac",
+    accent: "var(--color-pole-librairie)",
     files: [
       {
         label: "Le sujet et la consigne",
@@ -73,6 +77,7 @@ const SUPPORTS: readonly Support[] = [
 const DOCUMENT = {
   label: "Document d’exploitation",
   title: "Les nombres de 1 à 9",
+  accent: "var(--color-pole-documents)",
   image: {
     src: "/images/pages/apercu-document.jpg",
     width: 793,
@@ -84,6 +89,7 @@ const DOCUMENT = {
 const FORMATION = {
   label: "Formation",
   title: "Préscolaire : connaître les besoins de l’enfant",
+  accent: "var(--color-pole-formation)",
   pages: [
     {
       src: "/images/pages/apercu-formation-1.jpg",
@@ -156,12 +162,15 @@ function SupportCard({
 }) {
   return (
     <Reveal delay={delay} className="h-full">
-      <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+      <article
+        style={{ "--accent": support.accent } as CSSProperties}
+        className="tint-card sheen flex h-full flex-col rounded-card border bg-paper p-4 shadow-card sm:p-5"
+      >
         <header className="max-sm:text-center">
-          <p className="text-micro font-semibold uppercase text-ink-2">
+          <p className="inline-flex rounded-full px-2.5 py-1 text-micro font-semibold uppercase text-white" style={{ backgroundColor: "color-mix(in oklch, var(--accent) 82%, black)" }}>
             {support.label}
           </p>
-          <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+          <h3 className="mt-2.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
             {support.title}
           </h3>
         </header>
@@ -203,7 +212,7 @@ export function ApercuLivre() {
             id="apercu-titre"
             className="text-center font-display text-h2 text-ink"
           >
-            Nos supports, page par page.
+            Nos supports, <span className="italic text-clay">page par page</span>.
           </h2>
         </Reveal>
 
@@ -213,12 +222,15 @@ export function ApercuLivre() {
           ))}
 
           <Reveal delay={0.1} className="h-full">
-            <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+            <article
+              style={{ "--accent": DOCUMENT.accent } as CSSProperties}
+              className="tint-card sheen flex h-full flex-col rounded-card border bg-paper p-4 shadow-card sm:p-5"
+            >
               <header className="max-sm:text-center">
-                <p className="text-micro font-semibold uppercase text-ink-2">
+                <p className="inline-flex rounded-full px-2.5 py-1 text-micro font-semibold uppercase text-white" style={{ backgroundColor: "color-mix(in oklch, var(--accent) 82%, black)" }}>
                   {DOCUMENT.label}
                 </p>
-                <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+                <h3 className="mt-2.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
                   {DOCUMENT.title}
                 </h3>
               </header>
@@ -235,12 +247,15 @@ export function ApercuLivre() {
           </Reveal>
 
           <Reveal delay={0.15} className="h-full">
-            <article className="flex h-full flex-col rounded-card border border-line bg-paper p-4 shadow-card sm:p-5">
+            <article
+              style={{ "--accent": FORMATION.accent } as CSSProperties}
+              className="tint-card sheen flex h-full flex-col rounded-card border bg-paper p-4 shadow-card sm:p-5"
+            >
               <header className="max-sm:text-center">
-                <p className="text-micro font-semibold uppercase text-ink-2">
+                <p className="inline-flex rounded-full px-2.5 py-1 text-micro font-semibold uppercase text-white" style={{ backgroundColor: "color-mix(in oklch, var(--accent) 82%, black)" }}>
                   {FORMATION.label}
                 </p>
-                <h3 className="mt-1.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
+                <h3 className="mt-2.5 font-display text-[1.08rem] leading-snug tracking-[-0.01em] text-ink">
                   {FORMATION.title}
                 </h3>
               </header>
