@@ -69,16 +69,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1e5d0" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a231f" },
-  ],
+  themeColor: "#f1e5d0",
   colorScheme: "light dark",
 };
 
-// Applique le thème enregistré (ou celui du système) avant le premier rendu,
-// pour éviter un flash de page claire en thème sombre.
-const themeScript = `(function(){try{var t=localStorage.getItem("ecolic-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+// Le thème clair est le défaut. Seul un choix explicite du visiteur active le sombre,
+// appliqué avant le premier rendu pour éviter un flash de page claire.
+const themeScript = `(function(){try{var t=localStorage.getItem("ecolic-theme");var d=t==="dark";var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

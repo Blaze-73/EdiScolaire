@@ -16,15 +16,6 @@ function applyTheme(theme: Theme) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-function storedTheme(): Theme | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return value === "dark" || value === "light" ? value : null;
-  } catch {
-    return null;
-  }
-}
-
 /** Bouton qui bascule entre le thème clair et le thème sombre. */
 export function ThemeToggle({
   withLabel = false,
@@ -44,17 +35,8 @@ export function ThemeToggle({
 
     window.addEventListener(EVENT, read);
 
-    // Tant que le visiteur n’a rien choisi, le site suit le réglage du système.
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystem = (event: MediaQueryListEvent) => {
-      if (storedTheme()) return;
-      applyTheme(event.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onSystem);
-
     return () => {
       window.removeEventListener(EVENT, read);
-      media.removeEventListener("change", onSystem);
     };
   }, []);
 
