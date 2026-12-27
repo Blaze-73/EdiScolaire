@@ -10,7 +10,7 @@ import { getAccount } from "@/lib/supabase/session";
 const previewPdfPath = "/pdf/livret-3-lecture-7-ans-apercu.pdf";
 const fullPdfPath = "/api/livret";
 const title = "Lecture, méthode syllabique 3 · dès 7 ans";
-const PREVIEW_PAGES = 4;
+const PREVIEW_PAGES = 5;
 const TOTAL_PAGES = 40;
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default async function ExtraitPage({
         lead={
           unlocked
             ? "Lecture, méthode syllabique 3 : révision et consolidation des sons composés, lecture de syllabes, de mots, de phrases et de textes courts. Les 40 pages s’ouvrent ici comme un livre."
-            : "Lecture, méthode syllabique 3 : révision et consolidation des sons composés, lecture de syllabes, de mots, de phrases et de textes courts. Les quatre premières pages s’ouvrent ici comme un livre ; la suite s’obtient sur demande auprès de notre consultant."
+            : "Lecture, méthode syllabique 3 : révision et consolidation des sons composés, lecture de syllabes, de mots, de phrases et de textes courts. Les cinq premières pages s’ouvrent ici comme un livre ; la suite s’obtient sur demande auprès de notre consultant."
         }
       />
 

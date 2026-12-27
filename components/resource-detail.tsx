@@ -14,9 +14,9 @@ import { PdfFlipbook } from "@/components/pdf-flipbook";
 import { ResourceCard } from "@/components/resource-card";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cycles, domaines, kinds } from "@/content/taxonomy";
+import { cycles, kinds } from "@/content/taxonomy";
 import type { Resource } from "@/content/types";
-import { formatDate, priceLabel, related, resourceHref } from "@/lib/catalogue";
+import { priceLabel, related, resourceHref } from "@/lib/catalogue";
 import { isGated } from "@/lib/content-access";
 import { breadcrumbJsonLd, resourceJsonLd } from "@/lib/seo";
 import { getAccount } from "@/lib/supabase/session";
@@ -45,7 +45,7 @@ export async function ResourceDetail({
   const canRead = Boolean(account?.active);
   const isFiche = resource.kind === "fiche";
   const showPreview = Boolean(previewSrc) && !canRead;
-  const previewPages = isFiche ? 1 : 4;
+  const previewPages = isFiche ? 1 : 5;
   const signinHref = `/connexion?suite=${encodeURIComponent(`/espace/lire/${resource.slug}`)}`;
   const subscribeHref = account ? "/espace" : signinHref;
   const isPurchasable = typeof resource.price === "number";
@@ -122,29 +122,6 @@ export async function ResourceDetail({
 
             <h1 className="mt-6 text-h1 text-ink">{titleText(resource.title)}</h1>
             <p className="mt-5 max-w-2xl text-lead text-ink-2">{resource.summary}</p>
-
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
-              <div>
-                <dt className="text-micro uppercase text-ink-3">Domaine</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">
-                  {resource.domaine ? domaines[resource.domaine] : "Français"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-micro uppercase text-ink-3">Niveau</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">
-                  {resource.niveau || "Tous niveaux"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-micro uppercase text-ink-3">Pages</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">{resource.pages}</dd>
-              </div>
-              <div>
-                <dt className="text-micro uppercase text-ink-3">Parution</dt>
-                <dd className="mt-1.5 text-[0.9rem] text-ink">{formatDate(resource.publishedAt)}</dd>
-              </div>
-            </dl>
 
             <div className="mt-8 rounded-card border border-line bg-paper-2/60 p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -288,7 +265,7 @@ export async function ResourceDetail({
             <p className="mt-3 text-center text-[0.9rem] leading-relaxed text-ink-2">
               {isFiche
                 ? `La première page est ouverte à tous. La fiche complète (${resource.pages} pages) s’ouvre dans l’espace enseignant.`
-                : `Les quatre premières pages sont ouvertes à tous. Le livret complet (${resource.pages} pages) s’ouvre dans l’espace enseignant.`}
+                : `Les cinq premières pages sont ouvertes à tous. Le livret complet (${resource.pages} pages) s’ouvre dans l’espace enseignant.`}
             </p>
             <div className="mt-6">
               <PdfFlipbook

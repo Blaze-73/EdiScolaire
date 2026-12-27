@@ -27,11 +27,11 @@ aperçu sur l'accueil (`public/images/pages/`), tirés de « APERCU SITE.docx »
 ## Aperçus publics
 
 Les visiteurs sans abonnement voient seulement la première page d'une fiche et
-les quatre premières pages du livret 3 :
+les cinq premières pages du livret 3 :
 
 - `public/pdf/apercu/<slug>.pdf` : première page de chaque fiche (celle-ci est
   publique, sans la suite) ;
-- `public/pdf/livret-3-lecture-7-ans-apercu.pdf` : les 4 premières pages du
+- `public/pdf/livret-3-lecture-7-ans-apercu.pdf` : les 5 premières pages du
   livret 3 ; le fichier complet est dans `private/` et n'est servi qu'aux
   abonnés actifs par `/api/livret`.
 
