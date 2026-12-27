@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Download, Lock } from "lucide-react";
-import { BookCover } from "@/components/book-cover";
+import { ArrowRight, Download, FileText, Lock } from "lucide-react";
 import type { Resource } from "@/content/types";
-import { kinds } from "@/content/taxonomy";
 import { isPublic } from "@/lib/content-access";
 import { resourceHref } from "@/lib/catalogue";
 
-/** Document de la bibliothèque : couverture, repères, puis actions. */
+/** Document de la bibliothèque : une ligne de fichier, icône PDF, titre, puis actions. */
 export function LibraryCard({
   resource,
   unlocked,
@@ -20,36 +18,31 @@ export function LibraryCard({
   const canOpen = unlocked || free;
 
   return (
-    <article className="card-hover group relative flex flex-col gap-4 rounded-card border border-line bg-paper p-4 shadow-card sm:flex-row sm:items-start sm:gap-5 sm:p-5">
-      <div className="w-16 shrink-0 max-sm:mx-auto sm:w-[4.5rem]">
-        <BookCover resource={resource} size="sm" />
-      </div>
+    <article className="group flex items-center gap-3 rounded-card border border-line bg-paper px-4 py-3 shadow-card transition-colors duration-200 hover:border-ink/25 hover:bg-paper-2/50 sm:gap-4 sm:px-5">
+      <span
+        aria-hidden="true"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.5rem] bg-clay/10 text-clay ring-1 ring-clay/25 transition-colors duration-200 group-hover:bg-clay group-hover:text-white"
+      >
+        <FileText className="h-5 w-5" strokeWidth={1.8} />
+      </span>
 
-      <div className="min-w-0 flex-1 max-sm:text-center">
-        <p className="text-micro uppercase text-ink-3">
-          {kinds[resource.kind].short ?? kinds[resource.kind].label}
-        </p>
-        <h3 className="mt-1.5 font-display text-[1.02rem] leading-snug tracking-[-0.02em] text-ink">
-          <Link href={href} className="decoration-saffron-2/60 underline-offset-4 hover:underline">
-            {resource.title}
-          </Link>
-        </h3>
-        <p className="mt-1 text-[0.78rem] text-ink-3">
-          {[resource.niveau, `${resource.pages} pages`].filter(Boolean).join(" · ")}
-        </p>
-      </div>
+      <h3 className="min-w-0 flex-1 font-display text-[1.02rem] leading-snug tracking-[-0.02em] text-ink">
+        <Link
+          href={href}
+          className="decoration-saffron-2/60 underline-offset-4 hover:underline"
+        >
+          {resource.title}
+        </Link>
+      </h3>
 
       {canOpen ? (
-        <div className="flex shrink-0 items-center gap-2 max-sm:w-full">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href={href}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.82rem] font-medium text-paper transition-colors duration-200 hover:bg-sage sm:flex-none"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[0.8rem] font-medium text-paper transition-colors duration-200 hover:bg-sage"
           >
             {free && !unlocked ? "Aperçu" : "Lire"}
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           {!free ? (
             <a
@@ -62,7 +55,7 @@ export function LibraryCard({
           ) : null}
         </div>
       ) : (
-        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-line px-3 py-1 text-[0.72rem] text-ink-3 max-sm:self-center">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[0.72rem] text-ink-3">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           Abonnement
         </span>
