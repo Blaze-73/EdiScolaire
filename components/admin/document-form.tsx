@@ -187,18 +187,21 @@ export function DocumentForm({
             )}
           >
             <Paperclip className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
-            <span className="truncate">{file?.name ?? "Choisir un PDF (facultatif)"}</span>
+            <span className="truncate">
+              {file?.name ?? (slug ? "Choisir un PDF (facultatif)" : "Choisir un PDF")}
+            </span>
             <input
               id="file"
               type="file"
               name="file"
               accept="application/pdf,.pdf"
+              required={!slug}
               onChange={onChange}
               className="sr-only"
             />
           </label>
           <p className="mt-1.5 text-[0.75rem] text-ink-3">
-            {pdfHint ?? "25 Mo maximum. Sans fichier, le document reste listé comme « sans PDF »."}
+            {pdfHint ?? "25 Mo maximum. Le PDF est obligatoire pour créer le document."}
           </p>
           <CoverPicker
             cover={cover}
