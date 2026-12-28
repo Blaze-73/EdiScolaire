@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ExternalLink, Trash2 } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { deleteEntry, updateDocument } from "../actions";
+import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { DocumentForm } from "@/components/admin/document-form";
-import { buttonClass } from "@/components/ui/button";
 import { documentPath } from "@/lib/content-access";
 import { getResource } from "@/lib/catalogue";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -125,16 +125,13 @@ export default async function EditDocumentPage({
           La fiche quitte le catalogue, sa page publique est retirée, et le PDF est effacé
           du stockage. Cette action ne se défait pas.
         </p>
-        <form action={deleteEntry} className="mt-4">
-          <input type="hidden" name="slug" value={resource.slug} />
-          <button
-            type="submit"
-            className={cn(buttonClass({ variant: "outline", size: "sm" }), "border-clay/40 hover:bg-clay/10")}
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Supprimer définitivement
-          </button>
-        </form>
+        <ConfirmDelete
+          slug={resource.slug}
+          title={resource.title}
+          action={deleteEntry}
+          label="Supprimer définitivement"
+          className="mt-4"
+        />
       </section>
 
       <p className="mt-8 text-[0.82rem] text-ink-3">

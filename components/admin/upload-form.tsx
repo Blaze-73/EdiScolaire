@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2, Paperclip, Upload } from "lucide-react";
+import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { CoverPicker, usePdfCover } from "@/components/admin/pdf-cover";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,14 +13,10 @@ type Action = (formData: FormData) => void | Promise<void>;
 function SubmitButton({
   label,
   pendingLabel,
-  variant = "saffron",
-  icon,
   busy,
 }: {
   label: string;
   pendingLabel: string;
-  variant?: "saffron" | "outline" | "clay";
-  icon?: "upload" | "trash";
   busy?: boolean;
 }) {
   const { pending } = useFormStatus();
@@ -30,15 +27,15 @@ function SubmitButton({
       type="submit"
       disabled={waiting}
       className={cn(
-        buttonClass({ variant, size: "sm" }),
+        buttonClass({ variant: "saffron", size: "sm" }),
         "shrink-0 max-sm:w-full",
       )}
     >
       {waiting ? (
         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-      ) : icon === "upload" ? (
+      ) : (
         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-      ) : null}
+      )}
       {pending ? pendingLabel : busy ? "Préparation…" : label}
     </button>
   );
@@ -48,13 +45,11 @@ function SubmitButton({
 export function UploadForm({
   slug,
   title,
-  isOnline,
   action,
   deleteAction,
 }: {
   slug: string;
   title: string;
-  isOnline: boolean;
   action: Action;
   deleteAction: Action;
 }) {
@@ -91,12 +86,7 @@ export function UploadForm({
               className="sr-only"
             />
           </label>
-          <SubmitButton
-            label={isOnline ? "Remplacer" : "Envoyer"}
-            pendingLabel="Envoi…"
-            icon="upload"
-            busy={cover.loading}
-          />
+          <SubmitButton label="Remplacer" pendingLabel="Envoi…" busy={cover.loading} />
         </div>
         <CoverPicker
           cover={cover}
@@ -104,12 +94,12 @@ export function UploadForm({
         />
       </form>
 
-      {isOnline ? (
-        <form action={deleteAction} className="sm:shrink-0">
-          <input type="hidden" name="slug" value={slug} />
-          <SubmitButton label="Retirer" pendingLabel="Retrait…" variant="clay" />
-        </form>
-      ) : null}
+      <ConfirmDelete
+        slug={slug}
+        title={title}
+        action={deleteAction}
+        className="sm:shrink-0"
+      />
     </div>
   );
 }

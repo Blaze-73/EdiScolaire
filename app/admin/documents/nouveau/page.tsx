@@ -46,8 +46,7 @@ export default async function NouveauDocumentPage() {
         <p className="text-micro font-semibold uppercase text-ink-2">Administration</p>
         <h1 className="mt-3 text-h2 text-ink">Nouveau document.</h1>
         <p className="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-ink-2">
-          La fiche apparaît tout de suite sur le site et dans la bibliothèque des abonnés.
-          Vous pouvez ajouter le PDF maintenant ou plus tard.
+          Le PDF part avec la fiche : le document et son fichier sont en ligne tout de suite.
         </p>
       </header>
 

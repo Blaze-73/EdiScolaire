@@ -181,10 +181,9 @@ export async function createDocument(formData: FormData) {
   }
 
   const file = readFile(formData);
-  if (file) {
-    if (file.size > MAX_BYTES) fail("Fichier trop lourd : 25 Mo maximum.");
-    if (!(await isPdf(file))) fail("Le fichier choisi n’est pas un PDF valide.");
-  }
+  if (!file) fail("Choisissez un fichier PDF.");
+  if (file.size > MAX_BYTES) fail("Fichier trop lourd : 25 Mo maximum.");
+  if (!(await isPdf(file))) fail("Le fichier choisi n’est pas un PDF valide.");
 
   const pages = readPages(formData);
   const { error } = await supabase
@@ -195,18 +194,17 @@ export async function createDocument(formData: FormData) {
     fail(`Création impossible : ${error.message}`);
   }
 
-  if (file) {
-    const { error: uploadError } = await supabase.storage
-      .from(BUCKET)
-      .upload(documentPath({ kind: values.kind, slug }), file, {
-        contentType: "application/pdf",
-        upsert: true,
-      });
-    if (uploadError) {
-      console.error("upload document:", uploadError.message);
-      revalidatePath("/admin/documents");
-      redirect(`/admin/documents?doc=${slug}&nouveau=1&erreur=${encodeURIComponent(`PDF non envoyé : ${uploadError.message}`)}`);
-    }
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET)
+    .upload(documentPath({ kind: values.kind, slug }), file, {
+      contentType: "application/pdf",
+      upsert: true,
+    });
+  if (uploadError) {
+    console.error("upload document:", uploadError.message);
+    // Pas de fiche sans PDF : on annule l'insertion.
+    await supabase.from("documents").delete().eq("slug", slug);
+    fail(`PDF non envoyé : ${uploadError.message}`);
   }
 
   const cover = await saveCover(supabase, slug, formData);
@@ -340,28 +338,6 @@ export async function uploadDocument(formData: FormData) {
   redirect(back(`envoye=${slug}`));
 }
 
-/** Retire le PDF sans toucher à la fiche du document. */
-export async function deleteDocument(formData: FormData) {
-  await requireAdmin();
-
-  const slug = String(formData.get("slug") ?? "");
-  const resource = await getResource(slug);
-  if (!resource) fail("Document inconnu.");
-
-  const supabase = await getServerSupabase();
-  if (!supabase) fail("Espace membre non configuré.");
-
-  const { error } = await supabase.storage.from(BUCKET).remove([documentPath(resource)]);
-
-  if (error) {
-    console.error("delete document:", error.message);
-    fail(`Suppression impossible : ${error.message}`, slug);
-  }
-
-  revalidatePath("/admin/documents");
-  redirect(back(`retire=${slug}`));
-}
-
 /** Supprime le document du catalogue, son PDF et sa couverture. */
 export async function deleteEntry(formData: FormData) {
   await requireAdmin();
@@ -393,5 +369,5 @@ export async function deleteEntry(formData: FormData) {
 
   if (resource) revalidateDocument(resource.kind, slug);
   else revalidatePath("/admin/documents");
-  redirect(back(`supprime=${slug}`));
+  redirect(back(`supprime=${encodeURIComponent(resource?.title ?? slug)}`));
 }

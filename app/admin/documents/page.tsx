@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Pencil, Plus, Search } from "lucide-react";
-import { deleteDocument, uploadDocument } from "./actions";
+import { deleteEntry, uploadDocument } from "./actions";
 import { UploadForm } from "@/components/admin/upload-form";
 import { ButtonLink } from "@/components/ui/button";
 import { kinds } from "@/content/taxonomy";
@@ -38,7 +38,6 @@ export default async function AdminDocumentsPage({
   searchParams: Promise<{
     envoye?: string;
     cree?: string;
-    retire?: string;
     supprime?: string;
     erreur?: string;
     doc?: string;
@@ -62,19 +61,8 @@ export default async function AdminDocumentsPage({
     );
   }
 
-  const { envoye, cree, retire, supprime, erreur, doc, q } = await searchParams;
+  const { envoye, cree, supprime, erreur, doc, q } = await searchParams;
   const allDocuments = await getAllResources();
-  const query = (q ?? "").trim();
-  const needle = query.toLowerCase();
-  // Recherche simple : titre, niveau, slug ou collection.
-  const documents = needle
-    ? allDocuments.filter((item) =>
-        [item.title, item.niveau, item.slug, kinds[item.kind].label]
-          .join(" ")
-          .toLowerCase()
-          .includes(needle),
-      )
-    : allDocuments;
   const supabase = await getServerSupabase();
 
   // Un PDF est « en ligne » dès qu'un objet porte son chemin dans le bucket.
@@ -95,9 +83,21 @@ export default async function AdminDocumentsPage({
     listingFailed = true;
   }
 
+  // La page ne montre que les documents dont le PDF a été envoyé.
+  const withFile = allDocuments.filter((item) => online.has(documentPath(item)));
+  const query = (q ?? "").trim();
+  const needle = query.toLowerCase();
+  // Recherche simple : titre, niveau, slug ou collection.
+  const documents = needle
+    ? withFile.filter((item) =>
+        [item.title, item.niveau, item.slug, kinds[item.kind].label]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle),
+      )
+    : withFile;
+
   const total = documents.length;
-  const uploaded = documents.filter((item) => online.has(documentPath(item))).length;
-  const percent = total ? Math.round((uploaded / total) * 100) : 0;
 
   const sections = ORDER.map((kind) => ({
     kind,
@@ -129,8 +129,9 @@ export default async function AdminDocumentsPage({
       </header>
 
       <p className="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-ink-2">
-        Créez une fiche, modifiez son titre ou son niveau, envoyez son PDF. Le site et la
-        bibliothèque des abonnés se mettent à jour tout de suite.
+        Seuls les documents dont le PDF a été envoyé figurent ici. Remplacez un PDF,
+        modifiez une fiche ou supprimez-la : le site et la bibliothèque des abonnés
+        se mettent à jour tout de suite.
       </p>
 
       <form
@@ -175,23 +176,10 @@ export default async function AdminDocumentsPage({
 
       <div className="rise rise-2 mt-6 rounded-card border border-saffron-2/25 bg-saffron-3/60 p-5 shadow-card">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-[0.92rem] font-medium text-ink">
-            {uploaded} PDF en ligne · {total - uploaded} sans fichier
+          <p className="text-[0.92rem] font-medium text-ink">{total} PDF en ligne</p>
+          <p className="text-[0.78rem] text-ink-2">
+            Les documents sans PDF n’apparaissent pas ici.
           </p>
-          <p className="text-[0.78rem] font-medium text-ochre">{percent} %</p>
-        </div>
-        <div
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={uploaded}
-          aria-label="Documents en ligne"
-          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-line-soft"
-        >
-          <div
-            className="h-full rounded-full bg-saffron-2 transition-[width] duration-500 ease-out-quart"
-            style={{ width: `${percent}%` }}
-          />
         </div>
       </div>
 
@@ -203,7 +191,7 @@ export default async function AdminDocumentsPage({
 
       {cree ? (
         <p className="mt-6 rounded-card border border-sage/40 bg-sage/10 px-4 py-3 text-[0.85rem] text-ink">
-          « {titleOf(cree)} » est créé. Vous pouvez lui envoyer son PDF.
+          « {titleOf(cree)} » est créé et en ligne.
         </p>
       ) : null}
 
@@ -213,15 +201,9 @@ export default async function AdminDocumentsPage({
         </p>
       ) : null}
 
-      {retire ? (
-        <p className="mt-6 rounded-card border border-line bg-paper-2 px-4 py-3 text-[0.85rem] text-ink">
-          Le PDF de « {titleOf(retire)} » a été retiré. La fiche reste dans le catalogue.
-        </p>
-      ) : null}
-
       {supprime ? (
         <p className="mt-6 rounded-card border border-line bg-paper-2 px-4 py-3 text-[0.85rem] text-ink">
-          « {titleOf(supprime)} » a été supprimé du catalogue.
+          « {supprime} » a été supprimé du catalogue.
         </p>
       ) : null}
 
@@ -254,12 +236,12 @@ export default async function AdminDocumentsPage({
       {!total ? (
         <div className="mt-8 rounded-card border border-line bg-paper p-6 text-center shadow-card">
           <p className="font-display text-[1.2rem] text-ink">
-            {query ? `Aucun document ne correspond à « ${query} ».` : "Le catalogue est vide."}
+            {query ? `Aucun document ne correspond à « ${query} ».` : "Aucun PDF en ligne."}
           </p>
           <p className="mt-2 text-[0.88rem] text-ink-2">
             {query
               ? "Essayez le nom d’une collection, un niveau ou un mot du titre."
-              : "Créez le premier document : il s’affiche tout de suite sur le site."}
+              : "Créez un document avec son PDF : il apparaît ici tout de suite."}
           </p>
           <div className="mt-5 flex justify-center gap-2">
             {query ? (
@@ -290,7 +272,6 @@ export default async function AdminDocumentsPage({
                 slug={item.slug}
                 title={item.title}
                 meta={`${item.niveau || "Sans niveau"} · ${documentPath(item)}`}
-                isOnline={online.has(documentPath(item))}
                 highlighted={doc === item.slug}
               />
             ))}
@@ -312,14 +293,12 @@ function DocumentRow({
   slug,
   title,
   meta,
-  isOnline,
   highlighted,
 }: {
   kind: ResourceKind;
   slug: string;
   title: string;
   meta: string;
-  isOnline: boolean;
   highlighted: boolean;
 }) {
   return (
@@ -327,7 +306,7 @@ function DocumentRow({
       className={cn(
         "rounded-card border border-l-4 bg-paper p-5 shadow-card transition-colors duration-200",
         kindStyle[kind].bar,
-        highlighted && !isOnline ? "border-clay/50" : "border-line",
+        highlighted ? "border-clay/50" : "border-line",
       )}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -336,19 +315,11 @@ function DocumentRow({
           <p className="mt-0.5 break-all text-[0.78rem] text-ink-3">{meta}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.08em]",
-              isOnline ? "bg-sage/20 text-ink" : "bg-saffron-3 text-ink",
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className={cn("h-1.5 w-1.5 rounded-full", isOnline ? "bg-sage" : "bg-ochre")}
-            />
-            {isOnline ? "En ligne" : "Sans PDF"}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sage/20 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.08em] text-ink">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sage" />
+            En ligne
           </span>
-                      <Link
+          <Link
             href={`/admin/documents/${slug}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-2/60 px-3 py-1 text-[0.75rem] text-ink transition-colors hover:border-saffron-2 hover:bg-saffron-3/60"
           >
@@ -361,9 +332,8 @@ function DocumentRow({
       <UploadForm
         slug={slug}
         title={title}
-        isOnline={isOnline}
         action={uploadDocument}
-        deleteAction={deleteDocument}
+        deleteAction={deleteEntry}
       />
     </li>
   );
