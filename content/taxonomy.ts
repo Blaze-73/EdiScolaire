@@ -1,4 +1,4 @@
-import type { CycleInfo, Domaine, ResourceKind } from "./types";
+import type { CycleInfo, Domaine, Resource, ResourceKind } from "./types";
 
 export const cycles: CycleInfo[] = [
   {
@@ -75,6 +75,23 @@ export const kinds: Record<
 };
 
 export type PillId = "prescolaire" | "primaire" | "college" | "lycee";
+
+/** Les deux familles de fiches du préscolaire (Niveau 1 et Niveau 2). */
+export type FicheCategorie = "lettre-et-son" | "lecture-syllabique";
+
+export const ficheCategories: { id: FicheCategorie; label: string }[] = [
+  { id: "lettre-et-son", label: "Lettre et son" },
+  { id: "lecture-syllabique", label: "Lecture syllabique" },
+];
+
+/** Une fiche parle de syllabes si son titre ou son adresse contient « syllab ». */
+export function ficheCategorie(
+  resource: Pick<Resource, "slug" | "title">,
+): FicheCategorie {
+  return /syllab/i.test(`${resource.slug} ${resource.title}`)
+    ? "lecture-syllabique"
+    : "lettre-et-son";
+}
 
 /**
  * Les cinq pôles, dans l’ordre de la plaquette « NOM SITE ».

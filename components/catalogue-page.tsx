@@ -6,7 +6,13 @@ import { ResourceCard } from "@/components/resource-card";
 import { ResourceRow } from "@/components/resource-row";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { cycles, domaines, kinds } from "@/content/taxonomy";
+import {
+  cycles,
+  domaines,
+  ficheCategorie,
+  ficheCategories,
+  kinds,
+} from "@/content/taxonomy";
 import type { Cycle, Domaine, ResourceKind } from "@/content/types";
 import { filterResources, levelsFor } from "@/lib/catalogue";
 import { plural } from "@/lib/utils";
@@ -60,6 +66,7 @@ export async function CataloguePage({
     : all;
 
   const label = plural(items.length, kinds[kind].label.toLowerCase(), kinds[kind].plural.toLowerCase());
+  const showFicheCategories = kind === "fiche" && cycle === "prescolaire";
 
   return (
     <main id="contenu">
@@ -125,15 +132,58 @@ export async function CataloguePage({
 
         {items.length ? (
           kind === "fiche" ? (
-            <ul className="mt-8 grid gap-3">
-              {items.map((resource, index) => (
-                <li key={resource.slug}>
-                  <Reveal delay={Math.min(index, 6) * 0.04}>
-                    <ResourceRow resource={resource} />
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+            showFicheCategories ? (
+              <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-x-6">
+                {ficheCategories.map((category) => {
+                  const group = items.filter(
+                    (resource) => ficheCategorie(resource) === category.id,
+                  );
+                  return (
+                    <section
+                      key={category.id}
+                      aria-labelledby={`fiche-categorie-${category.id}`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
+                        <h3
+                          id={`fiche-categorie-${category.id}`}
+                          className="font-display text-[1.15rem] font-semibold tracking-[-0.02em] text-ink"
+                        >
+                          {category.label}
+                        </h3>
+                        <span className="shrink-0 text-[0.78rem] text-ink-3">
+                          {group.length} {plural(group.length, "fiche", "fiches")}
+                        </span>
+                      </div>
+                      {group.length ? (
+                        <ul className="mt-4 grid gap-3">
+                          {group.map((resource, index) => (
+                            <li key={resource.slug}>
+                              <Reveal delay={Math.min(index, 6) * 0.04}>
+                                <ResourceRow resource={resource} />
+                              </Reveal>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-4 text-[0.88rem] text-ink-2">
+                          Aucune fiche pour l’instant.
+                        </p>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
+              <ul className="mt-8 grid gap-3">
+                {items.map((resource, index) => (
+                  <li key={resource.slug}>
+                    <Reveal delay={Math.min(index, 6) * 0.04}>
+                      <ResourceRow resource={resource} />
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            )
           ) : (
             <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
               {items.map((resource, index) => (
