@@ -6,6 +6,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Award, BookOpen, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ImageZoom } from "@/components/ui/image-zoom";
+import { cn } from "@/lib/utils";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -79,12 +80,18 @@ const COLLECTIONS = [
     ],
   },
   {
-    title: "Le français facile",
-    count: "6 livres",
+    title: "Je rédige",
+    count: "3 livres",
     covers: [
-      { src: "francais-facile-1", caption: "Des mots à la phrase" },
-      { src: "francais-facile-2", caption: "De la phrase au texte" },
-      { src: "francais-facile-3", caption: "Du texte à l’expression" },
+      { src: "je-redige-1", caption: "Des mots à la phrase" },
+      { src: "je-redige-2", caption: "De la phrase au texte" },
+      { src: "je-redige-3", caption: "Du texte à l’expression" },
+    ],
+  },
+  {
+    title: "Lecture suivie · Collège",
+    count: "3 livres",
+    covers: [
       { src: "lecture-suivie-1", caption: "Les sept voyages de Sinbad" },
       { src: "lecture-suivie-2", caption: "L’île au trésor" },
       { src: "lecture-suivie-3", caption: "Robinson Crusoé" },
@@ -93,6 +100,7 @@ const COLLECTIONS = [
   {
     title: "Livret de l’élève",
     count: "1 livre, 1ère année Bac",
+    centered: true,
     covers: [
       {
         src: "livret-eleve-bac",
@@ -138,7 +146,13 @@ function Counter({ to }: { to: number }) {
  * livre une seule fois, avec un espacement calculé pour couvrir la largeur
  * disponible : aucune couverture n’apparaît en double à l’écran.
  */
-function CoverMarquee({ collection }: { collection: (typeof COLLECTIONS)[number] }) {
+function CoverMarquee({
+  collection,
+  centered = false,
+}: {
+  collection: (typeof COLLECTIONS)[number];
+  centered?: boolean;
+}) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [gap, setGap] = useState(12);
@@ -173,7 +187,7 @@ function CoverMarquee({ collection }: { collection: (typeof COLLECTIONS)[number]
 
   if (reduce || count === 1) {
     return (
-      <ul className="flex flex-wrap gap-3">
+      <ul className={cn("flex flex-wrap gap-3", centered && "justify-center")}>
         {collection.covers.map((cover, i) => (
           <Cover
             key={cover.src}
@@ -454,25 +468,32 @@ export function Equipe() {
 
       <div className="shell relative mt-12 space-y-9 md:mt-14 md:space-y-11">
         <h3 className="sr-only">Publications du consultant</h3>
-        {COLLECTIONS.map((collection, cIndex) => (
-          <Reveal
-            key={collection.title}
-            delay={cIndex * 0.05}
-            y={20}
-            className="lg:grid lg:grid-cols-[10.5rem_1fr] lg:items-center lg:gap-8"
-          >
-            <div className="mb-3 max-sm:text-center lg:mb-0">
-              <p className="font-display text-[1.05rem] leading-tight tracking-[-0.01em] text-ink">
-                {collection.title}
-              </p>
-              <p className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink-3">
-                {collection.count}
-              </p>
-            </div>
+        {COLLECTIONS.map((collection, cIndex) => {
+          const centered = "centered" in collection && collection.centered;
+          return (
+            <Reveal
+              key={collection.title}
+              delay={cIndex * 0.05}
+              y={20}
+              className={
+                centered
+                  ? "flex flex-col items-center text-center"
+                  : "lg:grid lg:grid-cols-[10.5rem_1fr] lg:items-center lg:gap-8"
+              }
+            >
+              <div className={centered ? "mb-3" : "mb-3 max-sm:text-center lg:mb-0"}>
+                <p className="font-display text-[1.05rem] leading-tight tracking-[-0.01em] text-ink">
+                  {collection.title}
+                </p>
+                <p className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink-3">
+                  {collection.count}
+                </p>
+              </div>
 
-            <CoverMarquee collection={collection} />
-          </Reveal>
-        ))}
+              <CoverMarquee collection={collection} centered={centered} />
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
