@@ -118,6 +118,9 @@ export default async function AdminDocumentsPage({
           <ButtonLink href="/admin" variant="outline" size="md">
             Les comptes
           </ButtonLink>
+          <ButtonLink href="/admin/documents/importer" variant="outline" size="md">
+            Plusieurs PDF
+          </ButtonLink>
           <ButtonLink href="/admin/documents/nouveau" variant="saffron" size="md" className="group">
             <Plus
               className="h-4 w-4 transition-transform duration-300 ease-out-quart group-hover:rotate-90"

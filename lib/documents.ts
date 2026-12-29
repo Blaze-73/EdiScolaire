@@ -71,6 +71,18 @@ export function rowToResource(row: DocumentRow): Resource {
  * `lecture-et-comprehension-ce1`. Le slug ne bouge plus ensuite, sinon le
  * chemin du PDF et les liens déjà partagés changeraient.
  */
+/**
+ * Titre d'un document importé en lot : le nom du fichier, sans « .pdf »,
+ * avec les tirets bas remplacés par des espaces.
+ */
+export function titleFromFileName(name: string): string {
+  return name
+    .replace(/\.pdf$/i, "")
+    .replace(/_+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function slugify(value: string): string {
   return value
     .normalize("NFD")

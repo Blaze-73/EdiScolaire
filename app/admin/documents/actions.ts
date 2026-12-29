@@ -7,7 +7,7 @@ import { cycles, kinds } from "@/content/taxonomy";
 import type { Cycle, ResourceKind } from "@/content/types";
 import { getResource } from "@/lib/catalogue";
 import { documentPath } from "@/lib/content-access";
-import { slugify } from "@/lib/documents";
+import { slugify, titleFromFileName } from "@/lib/documents";
 import { SUPABASE_URL } from "@/lib/supabase/env";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { getAccount } from "@/lib/supabase/session";
@@ -222,6 +222,107 @@ export async function createDocument(formData: FormData) {
 
   revalidateDocument(values.kind, slug);
   redirect(back(`cree=${slug}`));
+}
+
+export type ImportResult =
+  | { ok: true; title: string; slug: string }
+  | { ok: false; title: string; error: string };
+
+/**
+ * Crée un document depuis un seul PDF, sans quitter la page d'import en lot.
+ * Le titre et l'adresse viennent du nom du fichier.
+ */
+export async function importDocument(formData: FormData): Promise<ImportResult> {
+  const account = await getAccount();
+  if (account?.profile.role !== "admin") {
+    return { ok: false, title: "", error: "Session expirée. Reconnectez-vous." };
+  }
+
+  const file = readFile(formData);
+  if (!file) return { ok: false, title: "", error: "Choisissez un fichier PDF." };
+
+  const title = titleFromFileName(file.name);
+  if (title.length < 3) {
+    return {
+      ok: false,
+      title: file.name,
+      error: "Le nom du fichier est trop court pour servir de titre.",
+    };
+  }
+
+  const kindRaw = String(formData.get("kind") ?? "");
+  const cycleRaw = String(formData.get("cycle") ?? "");
+  if (!KIND_IDS.includes(kindRaw as ResourceKind)) {
+    return { ok: false, title, error: "Choisissez un type de document." };
+  }
+  if (!CYCLE_IDS.includes(cycleRaw as Cycle)) {
+    return { ok: false, title, error: "Choisissez un cycle." };
+  }
+  const kind = kindRaw as ResourceKind;
+  const cycle = cycleRaw as Cycle;
+  const niveau = String(formData.get("niveau") ?? "").trim();
+  const allowed = cycles.find((item) => item.id === cycle)?.levels ?? [];
+  if (niveau && !allowed.includes(niveau)) {
+    return { ok: false, title, error: "Choisissez un niveau du cycle." };
+  }
+
+  if (file.size > MAX_BYTES) {
+    return { ok: false, title, error: "Fichier trop lourd : 25 Mo maximum." };
+  }
+  if (!(await isPdf(file))) {
+    return { ok: false, title, error: "Ce fichier n’est pas un PDF valide." };
+  }
+
+  const slug = slugify(title);
+  if (slug.length < 3) {
+    return {
+      ok: false,
+      title,
+      error: "Le nom du fichier ne donne pas une adresse valide.",
+    };
+  }
+
+  const supabase = await getServerSupabase();
+  if (!supabase) return { ok: false, title, error: "Espace membre non configuré." };
+
+  const { data: existing } = await supabase
+    .from("documents")
+    .select("slug")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (existing) {
+    return { ok: false, title, error: `L’adresse « ${slug} » est déjà prise.` };
+  }
+
+  const pages = readPages(formData);
+  const { error } = await supabase.from("documents").insert({
+    slug,
+    title,
+    kind,
+    cycle,
+    niveau,
+    ...(pages !== null ? { pages } : {}),
+  });
+  if (error) {
+    console.error("import document:", error.message);
+    return { ok: false, title, error: `Création impossible : ${error.message}` };
+  }
+
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET)
+    .upload(documentPath({ kind, slug }), file, {
+      contentType: "application/pdf",
+      upsert: true,
+    });
+  if (uploadError) {
+    console.error("upload document:", uploadError.message);
+    // Pas de fiche sans PDF : on annule l'insertion.
+    await supabase.from("documents").delete().eq("slug", slug);
+    return { ok: false, title, error: `PDF non envoyé : ${uploadError.message}` };
+  }
+
+  revalidateDocument(kind, slug);
+  return { ok: true, title, slug };
 }
 
 export async function updateDocument(formData: FormData) {
