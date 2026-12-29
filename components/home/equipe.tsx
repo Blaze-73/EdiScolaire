@@ -78,6 +78,28 @@ const COLLECTIONS = [
       { src: "conjugaison-6", caption: "6e" },
     ],
   },
+  {
+    title: "Le français facile",
+    count: "6 livres",
+    covers: [
+      { src: "francais-facile-1", caption: "Des mots à la phrase" },
+      { src: "francais-facile-2", caption: "De la phrase au texte" },
+      { src: "francais-facile-3", caption: "Du texte à l’expression" },
+      { src: "lecture-suivie-1", caption: "Les sept voyages de Sinbad" },
+      { src: "lecture-suivie-2", caption: "L’île au trésor" },
+      { src: "lecture-suivie-3", caption: "Robinson Crusoé" },
+    ],
+  },
+  {
+    title: "Livret de l’élève",
+    count: "1 livre, 1ère année Bac",
+    covers: [
+      {
+        src: "livret-eleve-bac",
+        caption: "Soutien scolaire, 1ère année Bac",
+      },
+    ],
+  },
 ] as const;
 
 /** Compteur qui monte de 0 au nombre affiché quand le bloc entre dans l'écran. */
@@ -149,7 +171,7 @@ function CoverMarquee({ collection }: { collection: (typeof COLLECTIONS)[number]
     };
   }, [count, reduce]);
 
-  if (reduce) {
+  if (reduce || count === 1) {
     return (
       <ul className="flex flex-wrap gap-3">
         {collection.covers.map((cover, i) => (
