@@ -155,7 +155,7 @@ export async function CataloguePage({
                         </span>
                       </div>
                       {group.length ? (
-                        <ul className="mt-4 grid gap-3">
+                        <ul className="mt-3 grid gap-2">
                           {group.map((resource, index) => (
                             <li key={resource.slug}>
                               <Reveal delay={Math.min(index, 6) * 0.04}>
@@ -174,7 +174,7 @@ export async function CataloguePage({
                 })}
               </div>
             ) : (
-              <ul className="mt-8 grid gap-3">
+              <ul className="mt-6 grid gap-2">
                 {items.map((resource, index) => (
                   <li key={resource.slug}>
                     <Reveal delay={Math.min(index, 6) * 0.04}>

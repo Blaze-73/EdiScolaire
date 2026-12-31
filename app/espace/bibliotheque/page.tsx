@@ -97,7 +97,7 @@ export default async function BibliothequePage() {
               </span>
             </div>
 
-            <ul className="mt-4 grid gap-3">
+            <ul className="mt-3 grid gap-2">
               {items.map((resource) => (
                 <li key={resource.slug}>
                   <LibraryCard resource={resource} unlocked={unlocked} />
