@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Pencil, Plus, Search } from "lucide-react";
-import { deleteEntry, uploadDocument } from "./actions";
+import { deleteEntry, refreshPreview, uploadDocument } from "./actions";
+import { MissingPreviews } from "@/components/admin/missing-previews";
 import { UploadForm } from "@/components/admin/upload-form";
 import { ButtonLink } from "@/components/ui/button";
 import { kinds } from "@/content/taxonomy";
@@ -98,6 +99,8 @@ export default async function AdminDocumentsPage({
     : withFile;
 
   const total = documents.length;
+  // Documents envoyés sans couverture : l'aperçu manque aussi sur le site.
+  const missingPreview = withFile.filter((item) => !item.image);
 
   const sections = ORDER.map((kind) => ({
     kind,
@@ -185,6 +188,15 @@ export default async function AdminDocumentsPage({
           </p>
         </div>
       </div>
+
+      <MissingPreviews
+        items={missingPreview.map((item) => ({
+          slug: item.slug,
+          kind: item.kind,
+          title: item.title,
+        }))}
+        action={refreshPreview}
+      />
 
       {erreur ? (
         <p className="mt-6 rounded-card border border-clay/40 bg-clay/10 px-4 py-3 text-[0.85rem] text-ink">

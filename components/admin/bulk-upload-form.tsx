@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Loader2, Paperclip, Upload } from "lucide-react";
 import type { ImportResult } from "@/app/admin/documents/actions";
+import { extractPdfPreview } from "@/components/admin/pdf-cover";
 import { buttonClass } from "@/components/ui/button";
 import { cycles, kinds } from "@/content/taxonomy";
 import type { Cycle, ResourceKind } from "@/content/types";
@@ -12,22 +13,6 @@ import { cn, plural } from "@/lib/utils";
 const label = "block text-[0.75rem] font-medium uppercase tracking-[0.08em] text-ink-3";
 const field =
   "mt-1.5 w-full rounded-lg border border-ink/25 bg-paper-2/50 px-3.5 py-2.5 text-[0.9rem] text-ink transition-colors focus:border-saffron-2 focus:bg-paper focus:outline-none disabled:opacity-60 dark:border-ink/35 dark:bg-paper-2/70 dark:focus:bg-paper-2";
-
-/** Nombre de pages du PDF, lu dans le navigateur avant l'envoi. */
-async function pdfPageCount(file: File): Promise<number | null> {
-  try {
-    const pdfjs = await import("pdfjs-dist");
-    pdfjs.GlobalWorkerOptions.workerSrc = "/pdf/pdf.worker.min.mjs";
-    const data = new Uint8Array(await file.arrayBuffer());
-    const task = pdfjs.getDocument({ data });
-    const doc = await task.promise;
-    const count = doc.numPages;
-    await task.destroy();
-    return count > 0 ? count : null;
-  } catch {
-    return null;
-  }
-}
 
 type Outcome = { name: string; ok: boolean; error?: string };
 
@@ -84,12 +69,27 @@ export function BulkUploadForm({
       const file = files[index];
       setProgress({ done: index, total: files.length, name: file.name });
 
-      const pages = await pdfPageCount(file);
+      // Couverture et aperçu tirés du PDF avant l'envoi ; si la lecture échoue,
+      // le PDF part quand même et l'administration pourra régénérer l'aperçu.
+      let pages: number | null = null;
+      let cover: File | null = null;
+      let extra: { name: string; file: File }[] = [];
+      try {
+        const preview = await extractPdfPreview(file, kind);
+        pages = preview.pages > 0 ? preview.pages : null;
+        cover = preview.cover;
+        extra = preview.extra;
+      } catch (error) {
+        console.error("apercu:", error);
+      }
+
       const formData = new FormData();
       formData.set("kind", kind);
       formData.set("cycle", cycle);
       formData.set("niveau", niveau);
       if (pages) formData.set("pages", String(pages));
+      if (cover) formData.set("cover", cover);
+      for (const item of extra) formData.set(item.name, item.file);
       formData.set("file", file);
 
       let result: ImportResult;
@@ -218,7 +218,7 @@ export function BulkUploadForm({
             </label>
             <p className="mt-1.5 text-[0.75rem] text-ink-3">
               25 Mo maximum par fichier. Le nom de chaque fichier (sans « .pdf ») devient le
-              titre du document sur le site.
+              titre du document. La première page devient la couverture et l’aperçu public.
             </p>
 
             {files.length ? (

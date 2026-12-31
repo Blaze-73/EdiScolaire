@@ -1,10 +1,9 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
-import { resourceImageUrl } from "@/lib/seo";
+import { previewSrcFor } from "@/lib/preview";
+import { resourceDescription, resourceImageUrl } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const items = await byKind("fiche");
@@ -22,11 +21,11 @@ export async function generateMetadata({
 
   return {
     title: resource.title,
-    description: resource.summary,
+    description: resourceDescription(resource),
     alternates: { canonical: `/fiches/${resource.slug}` },
     openGraph: {
       title: resource.title,
-      description: resource.summary,
+      description: resourceDescription(resource),
       type: "article",
       images: [resourceImageUrl(resource)],
     },
@@ -39,16 +38,7 @@ export default async function FicheDetailPage({ params }: { params: Promise<{ sl
 
   if (!resource || resource.kind !== "fiche") notFound();
 
-  const previewPath = path.join(
-    process.cwd(),
-    "public",
-    "pdf",
-    "apercu",
-    `${resource.slug}.pdf`,
-  );
-  const previewSrc = existsSync(previewPath)
-    ? `/pdf/apercu/${resource.slug}.pdf`
-    : undefined;
+  const previewSrc = previewSrcFor(resource);
 
   return (
     <ResourceDetail

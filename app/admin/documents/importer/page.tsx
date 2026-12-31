@@ -48,7 +48,8 @@ export default async function ImporterDocumentsPage() {
         <p className="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-ink-2">
           Choisissez le type, le cycle et le niveau une fois, puis ajoutez tous vos PDF.
           Chaque fichier crée son document, avec le nom du fichier comme titre, et il
-          apparaît tout de suite sur le site.
+          apparaît tout de suite sur le site. Sa première page devient la couverture et
+          l’aperçu public.
         </p>
       </header>
 

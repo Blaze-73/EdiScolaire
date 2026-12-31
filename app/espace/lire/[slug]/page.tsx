@@ -90,7 +90,7 @@ export default async function LirePage({
                   {resource.niveau}
                 </span>
               ) : null}
-              <span>{resource.pages} pages</span>
+              {resource.pages > 0 ? <span>{resource.pages} pages</span> : null}
               <span aria-hidden="true">·</span>
               <span>PDF</span>
             </p>

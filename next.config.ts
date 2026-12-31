@@ -52,11 +52,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // Les formulaires admin envoient le PDF complet (livret de plusieurs Mo)
-  // dans une action serveur : la limite par défaut de 1 Mo est trop basse.
+  // Les formulaires admin envoient le PDF complet (livret de plusieurs Mo),
+  // sa couverture et ses pages d'aperçu : la limite par défaut de 1 Mo est
+  // trop basse, et 25 Mo de PDF + les images dépassent 26 Mo.
   experimental: {
     serverActions: {
-      bodySizeLimit: "26mb",
+      bodySizeLimit: "32mb",
     },
   },
   // Le livret complet vit hors de /public : il est lu par la route /api/livret.

@@ -97,7 +97,8 @@ export async function ResourceDetail({
               <Reveal>
                 <BookCover resource={resource} size="lg" zoomable />
                 <p className="mt-4 text-center text-[0.72rem] text-ink-3">
-                  PDF · {resource.pages} pages · prêt à imprimer
+                  {resource.pages > 0 ? `PDF · ${resource.pages} pages` : "PDF"} · prêt à
+                  imprimer
                 </p>
               </Reveal>
             </div>
@@ -121,7 +122,9 @@ export async function ResourceDetail({
             </div>
 
             <h1 className="mt-6 text-h1 text-ink">{titleText(resource.title)}</h1>
-            <p className="mt-5 max-w-2xl text-lead text-ink-2">{resource.summary}</p>
+            {resource.summary ? (
+              <p className="mt-5 max-w-2xl text-lead text-ink-2">{resource.summary}</p>
+            ) : null}
 
             <div className="mt-8 rounded-card border border-line bg-paper-2/60 p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-3">

@@ -74,6 +74,25 @@ export function resourceImageUrl(resource: Pick<Resource, "image">): string {
   return new URL(resource.image ?? "/opengraph-image", site.url).toString();
 }
 
+/**
+ * Description factuelle d'un document : son résumé, sinon son type, son cycle
+ * et son niveau. Un document importé sans résumé garde une description utile.
+ */
+export function resourceDescription(
+  resource: Pick<Resource, "summary" | "kind" | "cycle" | "niveau">,
+): string {
+  const summary = resource.summary.trim();
+  if (summary) return summary;
+  const cycle = cycles.find((item) => item.id === resource.cycle)?.label ?? "";
+  return [
+    `${kinds[resource.kind].label} de français`,
+    cycle,
+    resource.niveau,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 export function resourceJsonLd(resource: Resource) {
   const url = `${site.url}${resourceHref(resource)}`;
   const category = `${resource.domaine ? domaines[resource.domaine] : "Français"} · ${
@@ -85,7 +104,7 @@ export function resourceJsonLd(resource: Resource) {
       "@context": "https://schema.org",
       "@type": "Product",
       name: resource.title,
-      description: resource.summary,
+      description: resourceDescription(resource),
       image: [resourceImageUrl(resource)],
       brand: { "@type": "Brand", name: site.name },
       category,
@@ -106,7 +125,7 @@ export function resourceJsonLd(resource: Resource) {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name: resource.title,
-    description: resource.summary,
+    description: resourceDescription(resource),
     url,
     learningResourceType: kinds[resource.kind].label,
     ...(resource.niveau ? { educationalLevel: resource.niveau } : {}),

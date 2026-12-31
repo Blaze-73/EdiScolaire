@@ -45,9 +45,11 @@ export function ResourceCard({
           {titleText(resource.title)}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-[0.85rem] leading-relaxed text-ink-2">
-          {resource.summary}
-        </p>
+        {resource.summary ? (
+          <p className="mt-1.5 line-clamp-2 text-[0.85rem] leading-relaxed text-ink-2">
+            {resource.summary}
+          </p>
+        ) : null}
 
         <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-3 text-[0.8rem] max-sm:justify-center">
           <span className="font-medium text-ink">{priceLabel(resource)}</span>

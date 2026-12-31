@@ -18,6 +18,8 @@ const COVER_BUCKET = "couvertures";
 const MAX_BYTES = 25 * 1024 * 1024;
 /** L'image de couverture est une petite page JPEG. */
 const MAX_COVER_BYTES = 5 * 1024 * 1024;
+/** Pages d'aperçu envoyées avec la couverture : page 1 + pages 2 à 5. */
+const PREVIEW_PAGE_LIMIT = 5;
 
 const KIND_IDS = Object.keys(kinds) as ResourceKind[];
 const CYCLE_IDS = cycles.map((cycle) => cycle.id) as Cycle[];
@@ -137,13 +139,63 @@ async function saveCover(
   return { url: coverUrl(slug) };
 }
 
+/**
+ * Envoie les pages d'aperçu (2 à 5) dans le bucket public des couvertures.
+ * Sans page envoyée, les anciennes pages d'aperçu du document sont retirées.
+ */
+async function savePreviewPages(
+  supabase: SupabaseClient,
+  slug: string,
+  formData: FormData,
+): Promise<{ ok: true } | { error: string }> {
+  const items: { page: number; file: File }[] = [];
+  for (let page = 2; page <= PREVIEW_PAGE_LIMIT; page++) {
+    const raw = formData.get(`apercu-${page}`);
+    if (!(raw instanceof File) || raw.size === 0) continue;
+    if (raw.size > MAX_COVER_BYTES) {
+      return { error: "Image d’aperçu trop lourde : 5 Mo maximum." };
+    }
+    if (!(await isJpeg(raw))) {
+      return { error: "L’image d’aperçu doit être un fichier JPEG." };
+    }
+    items.push({ page, file: raw });
+  }
+
+  for (const item of items) {
+    const { error } = await supabase.storage
+      .from(COVER_BUCKET)
+      .upload(`${slug}-p${item.page}.jpg`, item.file, {
+        contentType: "image/jpeg",
+        upsert: true,
+      });
+    if (error) {
+      console.error("upload preview:", error.message);
+      return { error: `Aperçu non envoyé : ${error.message}` };
+    }
+  }
+
+  // Retire les pages d'aperçu qui ne font plus partie du document.
+  const stale: string[] = [];
+  for (let page = 2; page <= PREVIEW_PAGE_LIMIT; page++) {
+    if (!items.some((item) => item.page === page)) stale.push(`${slug}-p${page}.jpg`);
+  }
+  if (stale.length) {
+    const { error } = await supabase.storage.from(COVER_BUCKET).remove(stale);
+    if (error) console.error("remove preview:", error.message);
+  }
+  return { ok: true };
+}
+
 /** Met à jour les pages publiques d'un document, tout de suite. */
 function revalidateDocument(kind: ResourceKind, slug: string) {
+  const base = `/${kind === "fiche" ? "fiches" : kind === "livret" ? "librairie" : kind}`;
   revalidatePath("/admin/documents");
   revalidatePath("/espace");
   revalidatePath("/espace/bibliotheque");
   revalidatePath("/espace/lire/" + slug);
-  revalidatePath(`/${kind === "fiche" ? "fiches" : kind === "livret" ? "librairie" : kind}`);
+  revalidatePath(base);
+  // La page du document est pré-rendue : elle doit être refaite après un changement.
+  revalidatePath(`${base}/${slug}`);
   revalidatePath("/sitemap.xml");
 }
 
@@ -218,6 +270,8 @@ export async function createDocument(formData: FormData) {
       console.error("cover url:", coverError.message);
       fail(`Couverture non enregistrée : ${coverError.message}`, slug);
     }
+    const preview = await savePreviewPages(supabase, slug, formData);
+    if ("error" in preview) console.error("preview pages:", preview.error);
   }
 
   revalidateDocument(values.kind, slug);
@@ -321,8 +375,68 @@ export async function importDocument(formData: FormData): Promise<ImportResult> 
     return { ok: false, title, error: `PDF non envoyé : ${uploadError.message}` };
   }
 
+  // Couverture et pages d'aperçu tirées du PDF par le navigateur.
+  const cover = await saveCover(supabase, slug, formData);
+  if (cover && "error" in cover) {
+    console.error("import cover:", cover.error);
+  } else if (cover && "url" in cover) {
+    const preview = await savePreviewPages(supabase, slug, formData);
+    if ("error" in preview) console.error("import preview:", preview.error);
+    const { error: coverError } = await supabase
+      .from("documents")
+      .update({ image: cover.url, updated_at: new Date().toISOString() })
+      .eq("slug", slug);
+    if (coverError) console.error("import cover url:", coverError.message);
+  }
+
   revalidateDocument(kind, slug);
   return { ok: true, title, slug };
+}
+
+/**
+ * Crée la couverture et l'aperçu d'un document déjà en ligne, depuis son PDF.
+ * Sert aux documents envoyés sans image de couverture.
+ */
+export async function refreshPreview(formData: FormData): Promise<ImportResult> {
+  const account = await getAccount();
+  if (account?.profile.role !== "admin") {
+    return { ok: false, title: "", error: "Session expirée. Reconnectez-vous." };
+  }
+
+  const slug = String(formData.get("slug") ?? "").trim();
+  const resource = await getResource(slug);
+  if (!resource) return { ok: false, title: slug, error: "Document inconnu." };
+
+  const supabase = await getServerSupabase();
+  if (!supabase) return { ok: false, title: resource.title, error: "Espace membre non configuré." };
+
+  const cover = await saveCover(supabase, slug, formData);
+  if (!cover) return { ok: false, title: resource.title, error: "Image de couverture manquante." };
+  if ("error" in cover) return { ok: false, title: resource.title, error: cover.error };
+
+  const preview = await savePreviewPages(supabase, slug, formData);
+  if ("error" in preview) return { ok: false, title: resource.title, error: preview.error };
+
+  const pages = readPages(formData);
+  const { error } = await supabase
+    .from("documents")
+    .update({
+      image: cover.url,
+      ...(pages !== null ? { pages } : {}),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("slug", slug);
+  if (error) {
+    console.error("refresh preview:", error.message);
+    return {
+      ok: false,
+      title: resource.title,
+      error: `Couverture non enregistrée : ${error.message}`,
+    };
+  }
+
+  revalidateDocument(resource.kind, slug);
+  return { ok: true, title: resource.title, slug };
 }
 
 export async function updateDocument(formData: FormData) {
@@ -383,6 +497,8 @@ export async function updateDocument(formData: FormData) {
       console.error("cover url:", coverError.message);
       fail(`Couverture non enregistrée : ${coverError.message}`, slug);
     }
+    const preview = await savePreviewPages(supabase, slug, formData);
+    if ("error" in preview) console.error("preview pages:", preview.error);
   }
 
   revalidateDocument(values.kind, slug);
@@ -421,7 +537,11 @@ export async function uploadDocument(formData: FormData) {
 
   const cover = await saveCover(supabase, slug, formData);
   if (cover && "error" in cover) fail(cover.error, slug);
-  if (cover && "url" in cover) updates.image = cover.url;
+  if (cover && "url" in cover) {
+    updates.image = cover.url;
+    const preview = await savePreviewPages(supabase, slug, formData);
+    if ("error" in preview) console.error("preview pages:", preview.error);
+  }
 
   if (Object.keys(updates).length) {
     updates.updated_at = new Date().toISOString();
@@ -457,9 +577,9 @@ export async function deleteEntry(formData: FormData) {
     if (storageError) console.error("delete file:", storageError.message);
   }
 
-  const { error: coverError } = await supabase.storage
-    .from(COVER_BUCKET)
-    .remove([`${slug}.jpg`]);
+  const covers = [`${slug}.jpg`];
+  for (let page = 2; page <= PREVIEW_PAGE_LIMIT; page++) covers.push(`${slug}-p${page}.jpg`);
+  const { error: coverError } = await supabase.storage.from(COVER_BUCKET).remove(covers);
   if (coverError) console.error("delete cover:", coverError.message);
 
   const { error } = await supabase.from("documents").delete().eq("slug", slug);

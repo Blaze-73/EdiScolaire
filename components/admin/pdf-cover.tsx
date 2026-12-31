@@ -3,7 +3,83 @@
 import { useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { ChevronLeft, ChevronRight, Image as ImageIcon, Loader2 } from "lucide-react";
+import type { ResourceKind } from "@/content/types";
 import { cn } from "@/lib/utils";
+
+/** Largeur de l'image rendue : 720 px suffisent pour une couverture et un aperçu. */
+const PAGE_WIDTH = 720;
+/** Pages d'aperçu envoyées : la couverture (page 1) + les pages 2 à 5. */
+export const PREVIEW_PAGE_LIMIT = 5;
+
+async function loadPdfjs() {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf/pdf.worker.min.mjs";
+  return pdfjs;
+}
+
+/** Dessine une page du PDF dans un canvas et renvoie l'image JPEG. */
+async function renderPageBlob(doc: PDFDocumentProxy, pageNumber: number): Promise<Blob> {
+  const pdfPage = await doc.getPage(pageNumber);
+  const base = pdfPage.getViewport({ scale: 1 });
+  const viewport = pdfPage.getViewport({ scale: PAGE_WIDTH / base.width });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D indisponible");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  await pdfPage.render({ canvasContext: context, viewport, canvas }).promise;
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.85),
+  );
+  if (!blob) throw new Error("Image vide");
+  return blob;
+}
+
+export type PdfPreviewAssets = {
+  pages: number;
+  cover: File | null;
+  extra: { name: string; file: File }[];
+};
+
+/**
+ * Prépare la couverture et les pages d'aperçu d'un PDF envoyé en lot : la
+ * première page devient la couverture, les suivantes complètent l'aperçu.
+ * Une fiche n'a qu'une page d'aperçu ; les autres documents en ont cinq.
+ */
+export async function extractPdfPreview(
+  file: File,
+  kind: ResourceKind,
+): Promise<PdfPreviewAssets> {
+  const pdfjs = await loadPdfjs();
+  const data = new Uint8Array(await file.arrayBuffer());
+  const task = pdfjs.getDocument({ data });
+  const doc = await task.promise;
+  const pages = doc.numPages;
+  const limit = Math.min(pages, kind === "fiche" ? 1 : PREVIEW_PAGE_LIMIT);
+  const extra: { name: string; file: File }[] = [];
+  let cover: File | null = null;
+
+  try {
+    for (let number = 1; number <= limit; number++) {
+      const blob = await renderPageBlob(doc, number);
+      if (number === 1) {
+        cover = new File([blob], "couverture.jpg", { type: "image/jpeg" });
+      } else {
+        const name = `apercu-${number}.jpg`;
+        extra.push({
+          name,
+          file: new File([blob], name, { type: "image/jpeg" }),
+        });
+      }
+    }
+  } finally {
+    release(doc);
+  }
+
+  return { pages, cover, extra };
+}
 
 /** Libère un document PDF, quelle que soit la version de pdf.js. */
 function release(doc: PDFDocumentProxy | null) {
@@ -61,8 +137,7 @@ export function usePdfCover(file: File | null): PdfCover {
     setLoading(true);
     (async () => {
       try {
-        const pdfjs = await import("pdfjs-dist");
-        pdfjs.GlobalWorkerOptions.workerSrc = "/pdf/pdf.worker.min.mjs";
+        const pdfjs = await loadPdfjs();
         const data = await file.arrayBuffer();
         const task = pdfjs.getDocument({ data });
         const loaded = await task.promise;
@@ -103,24 +178,8 @@ export function usePdfCover(file: File | null): PdfCover {
 
     (async () => {
       try {
-        const pdfPage = await doc.getPage(page);
+        const blob = await renderPageBlob(doc, page);
         if (cancelled) return;
-        const base = pdfPage.getViewport({ scale: 1 });
-        const viewport = pdfPage.getViewport({ scale: 720 / base.width });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.ceil(viewport.width);
-        canvas.height = Math.ceil(viewport.height);
-        const context = canvas.getContext("2d");
-        if (!context) throw new Error("Canvas 2D indisponible");
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        await pdfPage.render({ canvasContext: context, viewport, canvas }).promise;
-        if (cancelled) return;
-
-        const blob = await new Promise<Blob | null>((resolve) =>
-          canvas.toBlob(resolve, "image/jpeg", 0.85),
-        );
-        if (!blob || cancelled) throw new Error("Image vide");
 
         const url = URL.createObjectURL(blob);
         if (previewRef.current) URL.revokeObjectURL(previewRef.current);

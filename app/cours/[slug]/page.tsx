@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/resource-detail";
 import { byKind, getResource } from "@/lib/catalogue";
-import { resourceImageUrl } from "@/lib/seo";
+import { previewSrcFor } from "@/lib/preview";
+import { resourceDescription, resourceImageUrl } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const items = await byKind("cours");
@@ -20,11 +21,11 @@ export async function generateMetadata({
 
   return {
     title: resource.title,
-    description: resource.summary,
+    description: resourceDescription(resource),
     alternates: { canonical: `/cours/${resource.slug}` },
     openGraph: {
       title: resource.title,
-      description: resource.summary,
+      description: resourceDescription(resource),
       type: "article",
       images: [resourceImageUrl(resource)],
     },
@@ -37,5 +38,12 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ sl
 
   if (!resource || resource.kind !== "cours") notFound();
 
-  return <ResourceDetail resource={resource} backHref="/cours" backLabel="Documents d’exploitation" />;
+  return (
+    <ResourceDetail
+      resource={resource}
+      backHref="/cours"
+      backLabel="Documents d’exploitation"
+      previewSrc={previewSrcFor(resource)}
+    />
+  );
 }
